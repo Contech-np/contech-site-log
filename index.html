@@ -267,7 +267,7 @@ body{padding-bottom:40px}
 .lbl{font-size:.9rem;margin:12px 0 6px}
 .prev b{font-size:1.25rem}.calc b{font-size:1.2rem}
 .blk{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:16px;margin-bottom:16px;scroll-margin-top:122px}
-.blk.err{box-shadow:0 0 0 3px var(--bad),var(--sh)}
+.blk.blkerr{box-shadow:0 0 0 3px var(--bad),var(--sh)}
 .bh{display:flex;align-items:center;gap:10px;margin:-2px 0 4px;padding-bottom:10px;border-bottom:2px solid var(--brand2)}
 .bh .ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--brand2)}
 .bh .ico svg{width:24px;height:24px}
@@ -313,6 +313,90 @@ body{padding-bottom:40px}
 .hide{display:none!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media(max-width:380px){html{font-size:15px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* compact layout */
+.wrap{padding:10px 10px 0}
+.blk{padding:12px;margin-bottom:12px;scroll-margin-top:110px}
+.bh{margin:0;padding-bottom:8px}.bh .ico{width:32px;height:32px;border-radius:10px}.bh .ico svg{width:20px;height:20px}.bh b{font-size:1rem}
+.lbl{font-size:.8rem;margin:10px 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lbl .req,.lbl .opt{font-size:.62rem;padding:1px 6px}
+.field input,.field select,.field textarea,input.plain{min-height:44px;font-size:.98rem;padding:8px 10px;border-radius:12px}
+.field select{padding-right:32px;background-position:right 8px center;background-size:18px;text-overflow:ellipsis}
+.field input.bignum{font-size:1.2rem;padding-right:40px}
+.field .unit{right:10px;font-size:.78rem}
+.seg{gap:6px}.seg button{min-height:44px;font-size:.84rem;border-radius:12px;padding:0 4px;line-height:1.15}
+.cond{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.cond button{min-height:46px;font-size:.76rem;flex-direction:column;gap:3px;border-radius:12px;padding:2px;line-height:1.1}.cond button i{width:10px;height:10px}
+.chips{gap:6px;margin-top:6px}.chip{min-height:34px;min-width:40px;padding:0 9px;font-size:.82rem}
+.photos{gap:8px}.ph{min-height:76px;padding:6px;gap:3px;border-width:2px}.ph.has img{height:76px}.ph svg{width:24px;height:24px}.ph b{font-size:.78rem}.ph small{font-size:.68rem}
+.calc{padding:7px 10px;margin-top:6px;font-size:.88rem}.calc b{font-size:1.02rem}
+.blk .btn.save{min-height:48px;margin-top:12px;font-size:1rem}
+.r2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.tags{margin-top:6px;gap:4px}.tag{font-size:.7rem;padding:2px 7px}
+.hellocard{padding:12px}.hello{gap:10px}.avatar{width:40px;height:40px;font-size:.9rem}.hellocard .hello b{font-size:1rem}.prog{margin-top:8px}.prog .big{font-size:1.3rem}.meter{height:9px}.left{font-size:.78rem;margin-top:6px}.stock{margin-top:8px;gap:6px}.stock span{font-size:.74rem;padding:4px 8px}
+.hint{font-size:.76rem;margin-top:4px}.emsg{font-size:.8rem;margin-top:4px}
+.banner{padding:8px 12px;font-size:.85rem;margin-bottom:10px}
+.cond{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px}
+.cond button{min-height:40px!important;flex-direction:row!important;gap:5px!important;font-size:.76rem!important;padding:2px 4px!important;border-radius:11px;line-height:1.1;text-align:left;justify-content:center}
+.cond button i{width:9px!important;height:9px!important;flex:none}
+.hrow{margin-top:8px;align-items:start}.hrow .chips{margin-top:0;gap:4px;flex-wrap:nowrap}.hrow .chip{min-width:0;flex:1;padding:0 4px;min-height:44px}
+.hrow .field input.bignum{font-size:1.05rem}
+@media(max-width:480px){.cond button{flex-direction:column!important;gap:3px!important;font-size:.72rem!important;padding:3px 2px!important;text-align:center;min-height:44px!important}}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0 8px}
+.steps button{min-height:50px;border-radius:12px;border:2px solid var(--line2);background:#fff;font-weight:800;font-size:.76rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.1;padding:2px}
+.steps button span{font-size:1rem}
+.steps button.on{background:var(--blue2);border-color:var(--blue2);color:#fff}
+.cond.c3{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.bh .ico.ltr{background:var(--blue2);color:#fff;font-weight:800;font-size:1.05rem}
+.jump .jl{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--blue2);color:#fff;font-size:.7rem;margin-right:2px}
+.steps button span{font-size:.72rem;font-weight:800;opacity:.75}
+.stk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:8px;background:var(--bluebg2);border-radius:12px;padding:8px 6px;text-align:center}
+.stk span{display:block;font-size:.68rem;color:var(--mute);font-weight:700}.stk b{font-size:.95rem;font-weight:800}.stk small{font-size:.68rem;color:var(--mute)}
+.vg{color:var(--green)}.vr{color:var(--bad)}
+.stbl td,.stbl th{padding:6px 4px;font-size:.8rem}
+.r3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.r3 .lbl{white-space:normal;line-height:1.15;min-height:2.4em;display:flex;align-items:flex-end}
+.lr{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px}
+.sumk{grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 0 4px;gap:6px}.sumk .kpi{padding:8px;box-shadow:none}.sumk .kpi span{font-size:.68rem}.sumk .kpi b{font-size:1.15rem}
+.sumh{font-weight:800;font-size:.84rem;margin:14px 0 4px;padding-bottom:3px;border-bottom:2px solid var(--brand2);text-transform:uppercase;letter-spacing:.3px;color:var(--ink2)}
+.sl{margin:4px 0 0;padding-left:18px;font-size:.84rem}.sl li{margin:3px 0}
+.stbl .pill{font-size:.68rem;padding:3px 7px}
+.btn.sendall{min-height:54px;font-size:1.05rem;margin-top:12px}
+.rep{margin-top:8px}
+.bh .dl2{display:block;white-space:nowrap;line-height:1.25;font-size:.72rem}
+.rk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.rk>div{border:1px solid var(--line2);border-radius:9px;padding:3px 7px 4px;background:#FFFCF0;min-width:0}
+.rk span{display:block;font-size:.6rem;font-weight:700;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+.rk b{display:block;font-size:1.05rem;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums;line-height:1.2}
+.rk b small{font-size:.66rem;color:var(--mute);font-weight:700;margin-left:1px}
+.rk .bad b{color:var(--bad)}
+.rh{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.4px;color:var(--ink2);margin:7px 0 1px;padding-bottom:2px;border-bottom:1.5px solid var(--brand2)}
+.rh small{font-weight:700;color:var(--mute);text-transform:none;letter-spacing:0}
+.rt{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.76rem;font-variant-numeric:tabular-nums}
+.rt th{font-size:.62rem;font-weight:700;color:var(--mute);text-align:left;padding:2px 3px;border-bottom:1px solid var(--line2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rt td{padding:1px 3px;border-bottom:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.35}
+.rt tr.tt td{font-weight:800;border-bottom:0;border-top:1.5px solid var(--line2);background:#FFFCF0}
+.rt .n{text-align:right}
+.rt td small{font-size:.62rem;color:var(--mute)}
+.rt .pill{font-size:.6rem;padding:1px 6px;line-height:1.4}
+.rt tr.na td{color:var(--mute);font-size:.7rem}
+.rm{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;margin-top:3px}
+.rm>div{text-align:center;border:1px solid var(--line);border-radius:7px;padding:2px 1px;min-width:0}
+.rm span{display:block;font-size:.58rem;font-weight:700;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rm b{font-size:.88rem;font-weight:800}
+.rm small{font-size:.62rem;color:var(--mute);margin-left:1px}
+.rm .tot{background:var(--brand2);border-color:var(--line2)}
+.rx{font-size:.72rem;color:var(--ink2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rn{margin:2px 0 0;padding-left:15px;font-size:.74rem;line-height:1.3}
+.rn li{margin:1px 0}
+.rn li.more{list-style:none;color:var(--mute);margin-left:-15px}
+.rep .field{margin-top:3px}
+.rep .field textarea{min-height:42px;height:42px;padding:5px 8px;font-size:.85rem;border-radius:10px;line-height:1.3}
+.blk .btn.sendall{margin-top:8px;min-height:48px}
+.sentl{font-size:.72rem;font-weight:700;color:var(--green);text-align:center;margin-top:4px}
+.needsave{box-shadow:0 0 0 3px var(--bad)!important}
+.thx{position:fixed;inset:0;background:rgba(31,27,15,.55);z-index:60;display:grid;place-items:center;padding:20px}
+.thxc{background:#fff;border-radius:22px;padding:26px 22px;max-width:360px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.thxi{font-size:3rem;line-height:1}.thxc h2{margin:10px 0 6px;font-size:1.4rem;font-weight:800;color:var(--green)}.thxc p{margin:0 0 4px}
+.field textarea#rmk{min-height:42px;height:42px}
 </style>
 </head>
 <body>
@@ -355,6 +439,8 @@ ne: {hello: 'नमस्ते', logged: 'लग भयो', left: 'बाँ�
   typeEnd: 'अन्तिम रिडिङ लेख्ने', typeHrs: 'काम गरेको घण्टा लेख्ने', typeKm: 'हिँडेको कि.मि. लेख्ने', hrsWorked: 'काम गरेको घण्टा', kmRun: 'हिँडेको कि.मि.', hourMeter: 'घण्टा मिटर', kmMeter: 'कि.मि. मिटर', normalUse: 'सामान्य', activity: 'के काम गर्‍यो?', choose: 'छान्नुहोस्…', pickOne: 'एउटा छान्नुहोस्', place: 'चेनेज / ठाउँ', placePh: 'जस्तै: चेनेज २+४५० देखि २+६००', operator: 'अपरेटर / चालक', operatorPh: 'नाम', idleWhy: 'किन खाली बस्यो?', faultType: 'के समस्या छ?', faultMore: 'थप विवरण', total: 'जम्मा', suppPh: 'छान्नुहोस् वा लेख्नुहोस्', measHint: 'डिप स्टिकले नापेर लिटर लेख्नुहोस्',
   sdate: 'सर्भिस गरेको मिति', stype: 'कामको प्रकार', sdet: 'विवरण', sdetPh: 'जस्तै: इन्जिन आयल र ३ वटा फिल्टर फेरियो', scost: 'जम्मा खर्च (रु.)', svend: 'वर्कसप / पसल', sbill: 'बिल नम्बर', smeter: 'सर्भिस गर्दाको मिटर रिडिङ', sphoto: 'बिलको फोटो', noM: 'यो साइटमा अहिले मेसिन छैन। CEO ले EQUIPMENT ट्याबमा थप्नुहुन्छ।', none: 'अहिलेसम्म केही पठाइएको छैन'}
 };
+Object.assign(W.en, {typeEndS: 'End reading', typeHrsS: 'Hours worked', typeKmS: 'Km run', endS: 'Reading now', fuelS: 'Fuel given (L)', placeS: 'Chainage / place', placePhS: 'Ch 2+450', rateS: 'Rate (Rs/L)', billS: 'Bill / challan no', measS: 'Measured now', faultPhS: 'e.g. hose burst', sdetPhS: 'e.g. oil + filters', smeterS: 'Meter at service', etaS: 'Repair by', svendS: 'Workshop', bdhS: 'Down hours', stepStart: 'Start', stepFuel: 'Refuel', stepHold: 'Hold', stepClose: 'Close', startR2: 'Start reading', lastClose: 'Last closing', startHint: 'change only if the meter shows a different number', saveStart: 'Start work', saveFuelS: 'Save refuel', saveHold: 'Save hold / breakdown', saveClose: 'Close day', refR: 'Reading now', holdHint: 'Once a day. Saving again replaces the earlier status.', closedMsg: 'Day closed for this machine', started: 'Started', closedT: 'Closed', closedL: 'closed', fuelToday: 'Fuel today', allDone: 'All machines closed today ✓', leftL: 'Still to close', days: 'days', typeName: 'Type another name', svcS2: 'Service cost', endR3: 'End reading', twoBoxHint: 'Type either box – the other fills itself.', inv: 'Inventory', mat: 'Material', entryType: 'Entry', recv: 'Received', issued: 'Issued', opening: 'Yesterday stock', inT: 'In', outT: 'Out', bal: 'Balance', qtyIn: 'Qty received', qtyOut: 'Qty issued', rateU: 'Rate (Rs/unit)', usedFor: 'Issued to / used for', usedForPh: 'e.g. Sub-base Ch 2+450', recvBy: 'Received by', stockToday: 'Today\'s stock', fuelNote: 'Fuel put in machines is entered in A2 Refuel – not here', billPhoto: 'Bill / challan photo', notEnough: 'Not enough stock', saveIn: 'Save B · Received', saveOut: 'Save B · Issued', openS: 'Yesterday', man: 'Manpower', summary: 'Summary', mpEng: 'PM / Engr / Supervisor', mpStaff: 'Other staff', mpOps: 'Operators / drivers', mpSk: 'Skilled labour', mpUn: 'Unskilled labour', workOn: 'working on', workOnPh: 'e.g. Drain, sub-base', yestT: 'yesterday', totalT: 'Total', saveMan: 'Save D · Manpower', mpSaved: 'Saved', mpHint: 'Numbers only. Yesterday\'s number in ( ).', eqT: 'Equipment', stockT: 'Stock (quantity only)', downT: 'Downtime & breakdown', notesT: 'Points to note', rmk: 'Remarks (your own words)', rmkPh: 'Anything the office should know – rain, local issue, material short…', sendAll: 'Send all – today\'s report', thanks: 'Thank you', thanksS: 'Today\'s report is sent to the office.', sentAt: 'Report sent at', sendAgain: 'You can still update and send again', fixMissing: 'Please complete the red items – nothing you typed is lost', notDone: 'Not closed / no status yet', notSaved: 'Typed but not saved – tap Save', closedOf: 'Machines closed', workedT: 'Worked', downK: 'Down / idle', fuelIss: 'Fuel to machines', allEnt: 'All entries today', noMove: 'No stock movement today', nothingNote: 'Nothing unusual', statusT: 'Status', ok: 'OK', billsToday: 'Service bills today', lowStock: 'Stock finished', fuelHigh: 'Fuel use outside normal', stockMoves: 'Stock items moved', notStarted: 'Not started', manMissing: 'Manpower not entered yet (D)', machT: 'Machine', fuelT: 'Fuel', kClosed: 'Closed', kDown: 'Down / idle', kDownH: 'Down', kStock: 'Stock moved', more: 'more', mpS_eng: 'Engr/Sup', mpS_staff: 'Staff', mpS_ops: 'Operator', mpS_sk: 'Skilled', mpS_un: 'Unskilled'});
+Object.assign(W.ne, {typeEndS: 'अन्तिम रिडिङ', typeHrsS: 'काम घण्टा', typeKmS: 'हिँडेको कि.मि.', endS: 'अहिलेको रिडिङ', fuelS: 'दिएको इन्धन (लि.)', placeS: 'चेनेज / ठाउँ', placePhS: 'चे. २+४५०', rateS: 'दर (रु./लि.)', billS: 'बिल / चलान नं.', measS: 'अहिले नापेको', faultPhS: 'जस्तै: पाइप फुट्यो', sdetPhS: 'जस्तै: आयल + फिल्टर', smeterS: 'सर्भिसको मिटर', etaS: 'कहिले बन्छ', svendS: 'वर्कसप', bdhS: 'बिग्रेको घण्टा', stepStart: 'सुरु', stepFuel: 'इन्धन', stepHold: 'रोकियो', stepClose: 'बन्द', startR2: 'सुरुको रिडिङ', lastClose: 'अघिल्लो बन्द रिडिङ', startHint: 'मिटरमा फरक नम्बर भए मात्र बदल्नुहोस्', saveStart: 'काम सुरु', saveFuelS: 'इन्धन सेभ', saveHold: 'रोकिएको / बिग्रिएको सेभ', saveClose: 'दिन बन्द', refR: 'अहिलेको रिडिङ', holdHint: 'दिनमा एक पटक। फेरि सेभ गरे पुरानो बदलिन्छ।', closedMsg: 'यो मेसिनको आजको काम बन्द भयो', started: 'सुरु', closedT: 'बन्द', closedL: 'बन्द', fuelToday: 'आजको इन्धन', allDone: 'आज सबै मेसिन बन्द भयो ✓', leftL: 'बन्द गर्न बाँकी', days: 'दिन', typeName: 'अर्को नाम लेख्नुहोस्', svcS2: 'सर्भिस खर्च', endR3: 'अन्तिम रिडिङ', twoBoxHint: 'कुनै एउटा बाकस भर्नुहोस् – अर्को आफैं भरिन्छ।', inv: 'भण्डार (स्टक)', mat: 'सामान', entryType: 'प्रविष्टि', recv: 'आएको', issued: 'दिइएको', opening: 'हिजोको मौज्दात', inT: 'आयो', outT: 'गयो', bal: 'बाँकी', qtyIn: 'आएको परिमाण', qtyOut: 'दिइएको परिमाण', rateU: 'दर (रु./एकाइ)', usedFor: 'कहाँ / केमा प्रयोग', usedForPh: 'जस्तै: सबबेस चे. २+४५०', recvBy: 'बुझ्ने व्यक्ति', stockToday: 'आजको स्टक', fuelNote: 'मेसिनमा हालेको इन्धन A2 मा लेख्नुहोस् – यहाँ होइन', billPhoto: 'बिल / चलानको फोटो', notEnough: 'स्टक पुगेन', saveIn: 'सेभ B · आएको', saveOut: 'सेभ B · दिइएको', openS: 'हिजो', man: 'जनशक्ति', summary: 'सारांश', mpEng: 'पिएम / इन्जि. / सुपरभाइजर', mpStaff: 'अन्य कर्मचारी', mpOps: 'अपरेटर / चालक', mpSk: 'दक्ष कामदार', mpUn: 'अदक्ष कामदार', workOn: 'के काममा', workOnPh: 'जस्तै: नाली, सबबेस', yestT: 'हिजो', totalT: 'जम्मा', saveMan: 'सेभ D · जनशक्ति', mpSaved: 'सेभ भयो', mpHint: 'संख्या मात्र। हिजोको संख्या ( ) मा।', eqT: 'मेसिन', stockT: 'स्टक (परिमाण मात्र)', downT: 'बन्द / बिग्रिएको', notesT: 'ध्यान दिनुपर्ने', rmk: 'कैफियत (आफ्नै शब्दमा)', rmkPh: 'अफिसले थाहा पाउनुपर्ने कुरा – पानी, स्थानीय समस्या, सामान कमी…', sendAll: 'सबै पठाउनुहोस् – आजको रिपोर्ट', thanks: 'धन्यवाद', thanksS: 'आजको रिपोर्ट अफिसमा पुग्यो।', sentAt: 'रिपोर्ट पठाइएको', sendAgain: 'अझै सच्याएर फेरि पठाउन सकिन्छ', fixMissing: 'रातो भएका कुरा पूरा गर्नुहोस् – लेखेको कुरा मेटिँदैन', notDone: 'बन्द वा अवस्था बाँकी', notSaved: 'लेखेको तर सेभ भएको छैन – सेभ थिच्नुहोस्', closedOf: 'बन्द भएका मेसिन', workedT: 'काम', downK: 'बन्द / खाली', fuelIss: 'मेसिनमा इन्धन', allEnt: 'आजका सबै प्रविष्टि', noMove: 'आज स्टक आउजाउ छैन', nothingNote: 'विशेष केही छैन', statusT: 'अवस्था', ok: 'ठीक छ', billsToday: 'आजका सर्भिस बिल', lowStock: 'स्टक सकियो', fuelHigh: 'इन्धन खपत असामान्य', stockMoves: 'स्टक आउजाउ भएका सामान', notStarted: 'सुरु भएको छैन', manMissing: 'जनशक्ति अझै लेखिएको छैन (D)', machT: 'मेसिन', fuelT: 'इन्धन', kClosed: 'बन्द मेसिन', kDown: 'बिग्रि / खाली', kDownH: 'रोकिएको', kStock: 'स्टक आउजाउ', more: 'थप', mpS_eng: 'इन्जि/सुप', mpS_staff: 'स्टाफ', mpS_ops: 'अपरेटर', mpS_sk: 'दक्ष', mpS_un: 'अदक्ष'});
 const LISTS = {
   heavy: [['Excavation / cutting', 'खन्ने / काट्ने'], ['Embankment filling', 'भराइ (फिलिङ)'], ['Loading tippers', 'टिपरमा लोड'], ['Spreading / grading', 'फैलाउने / ग्रेडिङ'], ['Compaction / rolling', 'रोलिङ / कम्प्याक्सन'], ['Sub-base / base course', 'सबबेस / बेस कोर्स'], ['Drain / ditch work', 'नाली काम'], ['Site clearing', 'साइट सफाइ'], ['Shifting to other site', 'अर्को साइट सार्ने'], ['Other', 'अन्य']],
   haul: [['Soil / earth carrying', 'माटो ढुवानी'], ['Aggregate / sand carrying', 'गिट्टी / बालुवा ढुवानी'], ['Boulder / stone carrying', 'ढुङ्गा ढुवानी'], ['Water sprinkling', 'पानी छर्ने'], ['Material from quarry / crusher', 'खानी / क्रसरबाट सामान'], ['Other', 'अन्य']],
@@ -382,18 +468,22 @@ function dateLine(d) { const b = toBS(d), ad = d.toLocaleDateString('en-GB', {we
 const MOCK = (() => {
   const T = iso(new Date()), Y = isoAdd(T, -1), RATE = {Diesel: 160, Petrol: 175};
   const db = {
-    projects: [{code: 'PRJ001', name: 'Siraha Pkg 10 – Jamadah–Lagadi–Gadayani Road', short: 'Siraha Pkg 10', active: 'Yes', diesel: 438, petrol: 16.5}, {code: 'PRJ002', name: 'Suketar–Deurali–Kaphlepati Road', short: 'Suketar Road', active: 'Yes', diesel: 910, petrol: 40}, {code: 'PRJ003', name: 'Sindhulimadi–Udaypur–Katari Road', short: 'Sindhulimadi Road', active: 'Yes', diesel: 260, petrol: 22}, {code: 'PRJ004', name: 'Mirchaiya–Katari–Ghurmi Road', short: 'Mirchaiya Road', active: 'Yes', diesel: 120, petrol: 8}],
+    projects: [{code: 'PRJ001', name: 'Siraha Pkg 10 – Jamadah–Lagadi–Gadayani Road', short: 'Siraha Pkg 10', active: 'Yes', diesel: 438, petrol: 16.5, mats: {Bitumen: 4200, Cement: 340, 'TMT rod': 5200, Base: 310, 'Sub-base': 180, Aggregate: 95, Sand: 62, Boulder: 40}}, {code: 'PRJ002', name: 'Suketar–Deurali–Kaphlepati Road', short: 'Suketar Road', active: 'Yes', diesel: 910, petrol: 40}, {code: 'PRJ003', name: 'Sindhulimadi–Udaypur–Katari Road', short: 'Sindhulimadi Road', active: 'Yes', diesel: 260, petrol: 22}, {code: 'PRJ004', name: 'Mirchaiya–Katari–Ghurmi Road', short: 'Mirchaiya Road', active: 'Yes', diesel: 120, petrol: 8}],
     users: [{u: '01', name: 'Prakash Bohara', project: 'ALL', role: 'CEO', code: '0000', active: 'Yes'}, {u: '02', name: 'Ram Yadav', project: 'PRJ001', role: 'Site', code: '1234', active: 'Yes'}, {u: '03', name: 'Sita Mahato', project: 'PRJ001', role: 'Site', code: '5521', active: 'Yes'}, {u: '04', name: 'Hari Gurung', project: 'PRJ002', role: 'Site', code: '7788', active: 'Yes'}, {u: '05', name: 'Bikash Chaudhary', project: 'PRJ003', role: 'Site', code: '4410', active: 'Yes'}],
-    machines: [], days: {}, svc: []
+    man: {}, sent: {},
+    machines: [], days: {}, svc: [], moves: {PRJ001: {Diesel: {in: 400, out: 96}, Cement: {in: 200, out: 60}, Aggregate: {in: 0, out: 12}}},
+    operators: [{project: 'PRJ001', name: 'Ram Bahadur Thapa'}, {project: 'PRJ001', name: 'Shyam Mahato'}, {project: 'PRJ001', name: 'Dil Bahadur Rai'}, {project: 'PRJ001', name: 'Suresh Yadav'}, {project: 'PRJ002', name: 'Bir Bahadur Gurung'}, {project: 'PRJ003', name: 'Kiran Chaudhary'}]
   };
   const mk = (p, id, name, cat, meter, fuel, min, max, last, tw, tf, tb) => db.machines.push({project: p, id, name, cat, meter, fuel, min, max, last, active: 'Yes', own: 'Owned', totWork: tw, totFuel: tf, totBd: tb, days: Math.round(tw / (meter === 'Hour' ? 7 : 120))});
   mk('PRJ001', 'SMP-EXC-01', 'Excavator 20 t', 'Heavy machine', 'Hour', 'Diesel', 12, 17, 4236, 412, 5980, 18); mk('PRJ001', 'SMP-LDR-01', 'Wheel loader', 'Heavy machine', 'Hour', 'Diesel', 9, 14, 1057, 365, 4210, 0); mk('PRJ001', 'SMP-GRD-01', 'Motor grader', 'Heavy machine', 'Hour', 'Diesel', 10, 15, 6133, 290, 3770, 6); mk('PRJ001', 'SMP-ROL-01', 'Vibratory roller 10 t', 'Heavy machine', 'Hour', 'Diesel', 6, 10, 2311, 310, 2480, 0); mk('PRJ001', 'SMP-TIP-01', 'Tipper 10-wheel', 'Tipper', 'Km', 'Diesel', 2.5, 4, 58508, 6420, 2050, 0); mk('PRJ001', 'SMP-PKP-01', 'Pickup (site)', 'Light vehicle', 'Km', 'Diesel', 9, 13, 84763, 3900, 340, 0); mk('PRJ001', 'SMP-MCY-01', 'Motorbike (survey)', 'Motorbike', 'Km', 'Petrol', 35, 50, 22455, 2100, 48, 0);
   mk('PRJ002', 'EXC-02', 'Excavator PC210', 'Heavy machine', 'Hour', 'Diesel', 12, 17, 8120, 520, 8840, 22); mk('PRJ002', 'GRD-02', 'Motor grader', 'Heavy machine', 'Hour', 'Diesel', 10, 15, 5290, 300, 3900, 0); mk('PRJ002', 'ROL-02', 'Roller 12 t', 'Heavy machine', 'Hour', 'Diesel', 6, 10, 3001, 280, 2240, 0); mk('PRJ002', 'TIP-21', 'Tipper Na 3 Kha 4410', 'Tipper', 'Km', 'Diesel', 2.5, 4, 91200, 7100, 2400, 0); mk('PRJ002', 'TIP-22', 'Tipper Na 3 Kha 4411', 'Tipper', 'Km', 'Diesel', 2.5, 4, 77310, 6600, 2300, 12);
   mk('PRJ003', 'EXC-03', 'Excavator 14 t', 'Heavy machine', 'Hour', 'Diesel', 9, 13, 2210, 260, 2860, 41); mk('PRJ003', 'LDR-03', 'Backhoe loader', 'Heavy machine', 'Hour', 'Diesel', 6, 9, 4120, 330, 2410, 0); mk('PRJ003', 'TIP-31', 'Tipper 6-wheel', 'Tipper', 'Km', 'Diesel', 3, 5, 40115, 4100, 1100, 0);
   mk('PRJ004', 'EXC-04', 'Excavator 20 t', 'Heavy machine', 'Hour', 'Diesel', 12, 17, 1550, 180, 2640, 0); mk('PRJ004', 'DOZ-04', 'Dozer D6', 'Heavy machine', 'Hour', 'Diesel', 14, 20, 3320, 150, 2700, 8);
+  [['SMP-EXC-01', 'Ram Bahadur Thapa', 42], ['SMP-LDR-01', 'Shyam Mahato', 12], ['SMP-GRD-01', 'Dil Bahadur Rai', 87], ['SMP-TIP-01', 'Suresh Yadav', 5]].forEach(([id, op, d]) => { const m = db.machines.find(x => x.id === id); m.op = op; m.opDays = d });
+  db.man.PRJ001 = {[Y]: {eng: 3, staff: 2, ops: 6, sk: 12, un: 28, skw: 'Sub-base / base', unw: 'Drain / culvert'}};
   const day = d => db.days[d] || (db.days[d] = []);
   const now = () => new Date().toTimeString().slice(0, 5);
-  const log = (d, p, id, worked, fuel, cond, idle, bdh, by, tm, work) => { const m = db.machines.find(x => x.project === p && x.id === id); let eff = '', check = ''; if (fuel > 0 && worked > 0) { if (m.meter === 'Hour') { eff = +(fuel / worked).toFixed(1); check = eff > m.max ? 'High' : 'Normal' } else { eff = +(worked / fuel).toFixed(1); check = eff < m.min ? 'Low' : 'Normal' } } else if (fuel > 0) check = 'Fuel, no work'; day(d).push({time: tm, prj: p, type: 'Log', id, name: m.name, meter: m.meter, worked, fuel, eff, check, cond, idle, bdh, work: work || '', by}) };
+  const log = (d, p, id, worked, fuel, cond, idle, bdh, by, tm, work) => { const m = db.machines.find(x => x.project === p && x.id === id); let eff = '', check = ''; if (fuel > 0 && worked > 0) { if (m.meter === 'Hour') { eff = +(fuel / worked).toFixed(1); check = eff > m.max ? 'High' : 'Normal' } else { eff = +(worked / fuel).toFixed(1); check = eff < m.min ? 'Low' : 'Normal' } } else if (fuel > 0) check = 'Fuel, no work'; day(d).push({time: tm, prj: p, type: 'Log', id, name: m.name, meter: m.meter, worked, fuel, eff, check, cond, idle, bdh, work: work || '', by, status: 'Closed', start: m.last - worked, end: m.last, startAt: '07:30'}) };
   log(Y, 'PRJ001', 'SMP-EXC-01', 8, 110, 'Working', 1, 0, 'Ram Yadav', '17:40', 'Excavation / cutting · At Ch 3+100–3+220'); log(Y, 'PRJ001', 'SMP-GRD-01', 6, 80, 'Working', 2, 0, 'Ram Yadav', '17:44'); log(Y, 'PRJ001', 'SMP-TIP-01', 142, 45, 'Working', 0, 0, 'Sita Mahato', '18:02');
   log(Y, 'PRJ002', 'EXC-02', 9, 180, 'Working', 0, 0, 'Hari Gurung', '18:10', 'Cutting Ch 6+400'); log(Y, 'PRJ002', 'GRD-02', 5, 60, 'Working', 3, 0, 'Hari Gurung', '18:12'); log(Y, 'PRJ002', 'TIP-21', 180, 70, 'Working', 0, 0, 'Hari Gurung', '18:15');
   log(Y, 'PRJ003', 'EXC-03', 0, 0, 'Breakdown', 0, 8, 'Bikash Chaudhary', '16:30', 'Track chain broken');
@@ -418,7 +508,8 @@ const MOCK = (() => {
       const s = {code: p.code, name: p.name, short: p.short, machines: ms.length, logged: 0, hrs: 0, km: 0, idle: 0, bdh: 0, fuel: 0, recv: 0, fuelAlerts: 0, dip: '', entries: mine.length, last: '', alerts: [], down: 0, downNames: [], users: db.users.filter(u => u.project === p.code).length};
       const down = {}, lid = {}; let fH = 0, hF = 0;
       mine.forEach(r => { if (r.time > s.last) s.last = r.time;
-        if (r.type === 'Log') { s.logged++; lid[r.id] = 1; if (r.meter === 'Km') s.km += r.worked; else { s.hrs += r.worked; s.idle += +r.idle || 0; if (r.fuel > 0 && r.worked > 0) { fH += r.fuel; hF += r.worked } } s.bdh += +r.bdh || 0; s.fuel += r.fuel; if (r.cond === 'Breakdown' || r.bdh > 0) down[r.id] = r.name; if (r.check && r.check !== 'Normal') { s.fuelAlerts++; s.alerts.push({sev: 'Watch', kind: 'Fuel', text: `${r.name} (${r.id}): fuel ${r.check}` + (r.eff !== '' ? ` – ${r.eff} ${r.meter === 'Km' ? 'km/L' : 'L/hr'}` : ` – ${r.fuel} L`)}) } }
+        if (r.type === 'Log' && r.status === 'Open') { s.open = (s.open || 0) + 1; s.fuel += +r.fuel || 0; s.bdh += +r.bdh || 0; if (r.cond === 'Breakdown') down[r.id] = r.name }
+        else if (r.type === 'Log') { s.logged++; lid[r.id] = 1; if (r.meter === 'Km') s.km += r.worked; else { s.hrs += r.worked; s.idle += +r.idle || 0; if (r.fuel > 0 && r.worked > 0) { fH += r.fuel; hF += r.worked } } s.bdh += +r.bdh || 0; s.fuel += r.fuel; if (r.cond === 'Breakdown' || r.bdh > 0) down[r.id] = r.name; if (r.check && r.check !== 'Normal') { s.fuelAlerts++; s.alerts.push({sev: 'Watch', kind: 'Fuel', text: `${r.name} (${r.id}): fuel ${r.check}` + (r.eff !== '' ? ` – ${r.eff} ${r.meter === 'Km' ? 'km/L' : 'L/hr'}` : ` – ${r.fuel} L`)}) } }
         else if (r.type === 'Fuel in') s.recv += r.recv;
         else if (r.type === 'Tank check') { s.dip = r.diff; if (Math.abs(r.diff) > 20) s.alerts.push({sev: 'Action', kind: 'Tank', text: `${r.ftype} tank ${r.diff > 0 ? '+' : ''}${r.diff} L vs book`}) }
         else if (r.type === 'Breakdown') { down[r.id] = r.name; s.alerts.push({sev: 'Action', kind: 'Breakdown', text: `Breakdown: ${r.name} (${r.id}) – ${r.work}`}) } });
@@ -442,12 +533,29 @@ const MOCK = (() => {
   return {
     login: (a, au) => { const u = me(au); return {u: u.u, name: u.name, role: u.role, project: u.project, pname: u.role === 'CEO' ? 'All projects' : prj(u.project).name} },
     init: (a, au) => { const u = me(au, a); if (u.role === 'CEO' && !u.ceo) throw new Error('Not allowed for this user'); const p = prj(u.project), dd = u.ceo && a.date ? a.date : T, logged = {};
-      [T, Y].forEach(d => (db.days[d] || []).forEach(r => { if (r.prj === u.project && r.type === 'Log') logged[d + '|' + r.id] = 1 }));
+      const st = {}; [T, Y].forEach(d => (db.days[d] || []).forEach(r => { if (r.prj === u.project && r.type === 'Log') { if (r.status !== 'Open') logged[d + '|' + r.id] = 1; if (d === T) st[r.id] = {start: r.start, startAt: r.startAt, fuel: r.fuel, cond: r.cond, idle: r.idle, bdh: r.bdh, end: r.end, worked: r.worked, note: r.status === 'Open' ? r.work : '', closed: r.status !== 'Open'} } }));
       const entries = (db.days[dd] || []).filter(r => r.prj === p.code).concat(db.svc.filter(x => x.prj === p.code && x.at === dd)).sort((x, y) => x.time.localeCompare(y.time)).reverse();
-      const out = {project: p.code, pname: p.name, short: p.short, name: u.name, u: u.u, machines: db.machines.filter(m => m.project === p.code && m.active === 'Yes').map(m => ({...m})), logged, entries, stock: {Diesel: p.diesel, Petrol: p.petrol}, today: T, day: dd};
+      const out = {project: p.code, pname: p.name, short: p.short, name: u.name, u: u.u, machines: db.machines.filter(m => m.project === p.code && m.active === 'Yes').map(m => ({...m})), logged, st, operators: db.operators.filter(o => o.project === p.code), entries, stock: {Diesel: p.diesel, Petrol: p.petrol, ...(p.mats || {})}, moves: JSON.parse(JSON.stringify(db.moves[p.code] || {})), man: {today: (db.man[p.code] || {})[T] || null, yest: (db.man[p.code] || {})[Y] || null}, sent: db.sent[p.code + T] || null, today: T, day: dd};
       if (u.ceo) { out.costs = costRows(p.code); out.services = db.svc.filter(x => x.prj === p.code).slice().reverse() }
       return out },
     saveLog: (r, au) => { const u = me(au, r), m = db.machines.find(x => x.project === u.project && x.id === r.id); if ((db.days[r.date] || []).some(x => x.prj === u.project && x.type === 'Log' && x.id === r.id)) throw new Error('Already logged for this date. Ask the office to correct it.'); const w = +(r.end - r.start).toFixed(1); log(r.date, u.project, r.id, w, +r.fuel || 0, r.cond, r.idle, r.bdh, u.name, now(), r.work); m.last = Math.max(m.last ?? 0, r.end); m.totWork += w; m.totFuel += +r.fuel || 0; prj(u.project)[m.fuel === 'Petrol' ? 'petrol' : 'diesel'] -= +r.fuel || 0; return {ok: true} },
+    saveStep: (r, au) => { const u = me(au, r), m = db.machines.find(x => x.project === u.project && x.id === r.id), p = prj(u.project), tm = now();
+      let row = day(T).find(x => x.prj === u.project && x.type === 'Log' && x.id === m.id);
+      if (row && row.status !== 'Open') throw new Error('Day already closed for this machine. Ask the office to correct it.');
+      if (!row) { row = {time: tm, prj: u.project, type: 'Log', id: m.id, name: m.name, meter: m.meter, status: 'Open', start: m.last, startAt: tm, fuel: 0, cond: 'Working', idle: '', bdh: '', worked: '', work: '', by: u.name}; day(T).push(row) }
+      row.time = tm;
+      if (r.step === 'start') { if (m.last != null && r.start < m.last) throw new Error('Start reading is less than last closing (' + m.last + ')'); row.start = r.start; row.startAt = tm; if (r.operator) row.operator = r.operator }
+      if (r.step === 'fuel') { row.fuel = +(row.fuel + r.qty).toFixed(1); p[m.fuel === 'Petrol' ? 'petrol' : 'diesel'] -= r.qty; const mvs = db.moves[u.project] = db.moves[u.project] || {}, x = mvs[m.fuel] = mvs[m.fuel] || {in: 0, out: 0}; x.out += r.qty }
+      if (r.step === 'hold') { row.cond = r.cond; row.idle = r.idle; row.bdh = r.bdh; row.work = [r.fault, r.why && 'Idle: ' + r.why].filter(Boolean).join(' · ') }
+      if (r.step === 'close') { if (r.start !== '' && r.start != null) row.start = r.start; if (r.end < row.start) throw new Error('End reading is less than start reading (' + row.start + ').'); row.end = r.end; row.worked = +(r.end - row.start).toFixed(1); if (row.fuel > 0 && row.worked > 0) { row.eff = m.meter === 'Hour' ? +(row.fuel / row.worked).toFixed(1) : +(row.worked / row.fuel).toFixed(1); row.check = m.meter === 'Hour' ? (row.eff > m.max ? 'High' : 'Normal') : (row.eff < m.min ? 'Low' : 'Normal') } row.work = [row.work, r.work].filter(Boolean).join(' · '); row.status = 'Closed'; m.last = r.end; const op = r.operator || row.operator; if (op) { row.operator = op; if (op === m.op) m.opDays = (+m.opDays || 0) + 1; else { m.op = op; m.opDays = 1 } } m.totWork += row.worked; m.totFuel += row.fuel }
+      return {ok: true} },
+    saveMan: (r, au) => { const u = me(au, r); (db.man[u.project] = db.man[u.project] || {})[T] = {...r.man, at: now()}; day(T).push({time: now(), prj: u.project, type: 'Manpower', man: r.man, by: u.name}); return {ok: true} },
+    sendDay: (r, au) => { const u = me(au, r); if (r.man) (db.man[u.project] = db.man[u.project] || {})[T] = {...r.man, at: now()}; db.sent[u.project + T] = {at: now(), remarks: r.remarks}; day(T).push({time: now(), prj: u.project, type: 'Day report', work: r.remarks, by: u.name}); return {ok: true} },
+    saveStock: (r, au) => { const u = me(au, r), p = prj(u.project); p.mats = p.mats || {}; const get = n => n === 'Diesel' ? p.diesel : n === 'Petrol' ? p.petrol : (p.mats[n] || 0), set = (n, v) => { if (n === 'Diesel') p.diesel = v; else if (n === 'Petrol') p.petrol = v; else p.mats[n] = v };
+      const mvs = db.moves[u.project] = db.moves[u.project] || {}, x = mvs[r.mat] = mvs[r.mat] || {in: 0, out: 0};
+      if (r.kind === 'out' && r.qty > get(r.mat)) throw new Error('Not enough stock (' + get(r.mat) + ' ' + r.unit + ')');
+      if (r.kind === 'in') { x.in += r.qty; set(r.mat, get(r.mat) + r.qty) } else { x.out += r.qty; set(r.mat, +(get(r.mat) - r.qty).toFixed(2)) }
+      day(T).push({time: now(), prj: u.project, type: r.kind === 'in' ? 'Receive' : 'Issue', mat: r.mat, unit: r.unit, qty: r.qty, supp: r.supp, bill: r.bill, use: r.use, by: u.name}); return {ok: true} },
     saveFuel: (r, au) => { const u = me(au, r); day(T).push({time: now(), prj: u.project, type: 'Fuel in', ftype: r.fuel, recv: r.qty, by: u.name}); prj(u.project)[r.fuel === 'Petrol' ? 'petrol' : 'diesel'] += r.qty; return {ok: true} },
     saveDip: (r, au) => { const u = me(au, r), p = prj(u.project), b = r.fuel === 'Petrol' ? p.petrol : p.diesel; day(T).push({time: now(), prj: u.project, type: 'Tank check', ftype: r.fuel, meas: r.meas, diff: +(r.meas - b).toFixed(1), by: u.name}); return {ok: true} },
     saveBreakdown: (r, au) => { const u = me(au, r), m = db.machines.find(x => x.project === u.project && x.id === r.id); day(T).push({time: now(), prj: u.project, type: 'Breakdown', id: m.id, name: m.name, cond: 'Breakdown', work: r.fault + (r.eta ? ' · repair expected ' + r.eta : ''), by: u.name}); return {ok: true} },
@@ -457,7 +565,7 @@ const MOCK = (() => {
 })();
 
 const auth = () => store.get(KEY + 'auth', null);
-const SITE_FNS = ['init', 'saveLog', 'saveFuel', 'saveDip', 'saveBreakdown', 'saveService'];
+const SITE_FNS = ['init', 'saveLog', 'saveFuel', 'saveDip', 'saveBreakdown', 'saveService', 'saveStep', 'saveStock', 'saveMan', 'sendDay'];
 const call = (fn, arg = {}) => new Promise((res, rej) => {
   const au = auth() || {};
   if (isCEO() && siteCode && SITE_FNS.includes(fn) && arg.as === undefined) arg = {...arg, as: siteCode};
@@ -510,7 +618,7 @@ function header(title, sub) {
 }
 function jumpBar(show) {
   const j = $('#jump'); j.classList.toggle('hide', !show); if (!show) return;
-  j.innerHTML = [['log', t('log')], ['fuel', t('fuelin')], ['tank', t('dip')], ['bd', t('bd')], ['svc', t('svc')], ['list', t('list')]].map(([k, v]) => `<button data-jump="${k}">${esc(v)}</button>`).join('');
+  j.innerHTML = [['log', 'A', t('log')], ['fuel', 'B', t('inv')], ['svc', 'C', t('svc')], ['man', 'D', t('man')], ['list', 'E', t('summary')]].map(([k, l, v]) => `<button data-jump="${k}"><b class="jl">${l}</b> ${esc(v)}</button>`).join('');
 }
 function netLine() { const n = $('#net'); n.textContent = t('offline'); n.classList.toggle('show', !navigator.onLine) }
 const loading = () => `<div class="load"><span class="spin"></span>${L === 'ne' ? 'खुल्दैछ…' : 'Opening…'}</div>`;
@@ -520,8 +628,8 @@ const demoHint = () => LIVE ? '' : `<div class="banner demo">${t('demo')}</div>`
 const reqT = () => `<span class="req">${t('needed')}</span>`, optT = () => `<span class="opt">${t('optional')}</span>`;
 const emsg = id => `<div class="emsg" id="e_${id}">${I.warn.replace('<svg', '<svg width="18" height="18"')}<span></span></div>`;
 const lab = (id, text, tag) => `<label class="lbl" for="${id}">${esc(text)} ${tag || ''}</label>`;
-const numField = (id, unit, ph) => `<div class="field" id="w_${id}"><input id="${id}" class="bignum" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" value="${esc(F[id] ?? '')}" placeholder="${esc(ph ?? '')}"><span class="unit">${esc(unit)}</span></div>${emsg(id)}`;
-const textField = (id, ph, list) => `<div class="field" id="w_${id}"><input id="${id}" type="text" autocomplete="off" ${list ? `list="dl_${id}"` : ''} value="${esc(F[id] ?? '')}" placeholder="${esc(ph || '')}">${list ? `<datalist id="dl_${id}">${list.map(x => `<option value="${esc(x)}">`).join('')}</datalist>` : ''}</div>${emsg(id)}`;
+const numField = (id, unit, ph) => `<div class="field" id="w_${id}"><input id="${id}" class="bignum" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="next" value="${esc(F[id] ?? '')}" placeholder="${esc(ph ?? '')}"><span class="unit">${esc(unit)}</span></div>${emsg(id)}`;
+const textField = (id, ph, list) => `<div class="field" id="w_${id}"><input id="${id}" type="text" autocomplete="off" enterkeyhint="next" ${list ? `list="dl_${id}"` : ''} value="${esc(F[id] ?? '')}" placeholder="${esc(ph || '')}">${list ? `<datalist id="dl_${id}">${list.map(x => `<option value="${esc(x)}">`).join('')}</datalist>` : ''}</div>${emsg(id)}`;
 const chips = (id, vals, unit) => `<div class="chips">${vals.map(v => `<button type="button" class="chip ${String(F[id] ?? '') === String(v) ? 'on' : ''}" data-chip="${id}" data-v="${v}">${v}${unit ? ' ' + unit : ''}</button>`).join('')}</div>`;
 const sel = (id, list, first) => `<div class="field" id="w_${id}"><select id="${id}">${first ? `<option value="">${esc(first)}</option>` : ''}${list.map(([en, ne]) => `<option value="${esc(en)}" ${F[id] === en ? 'selected' : ''}>${esc(L === 'ne' ? ne : en)}</option>`).join('')}</select></div>${emsg(id)}`;
 const seg = (id, opts) => `<div class="seg" data-seg="${id}">${opts.map(([v, txt]) => `<button type="button" data-v="${v}" class="${F[id] === v ? 'on' : ''}">${esc(txt)}</button>`).join('')}</div>`;
@@ -530,97 +638,146 @@ function photoBox(name, label, sub) {
   const has = F[name];
   return `<label class="ph ${has ? 'has' : ''}" id="box_${name}">${has ? `<img src="${F[name]}" alt=""><span class="tick">${I.check}</span><span class="retake">${t('retake')}</span>` : `${I.cam}<b>${esc(label)}</b><small>${esc(sub || t('tap'))}</small>`}<input type="file" accept="image/*" capture="environment" data-ph="${name}" aria-label="${esc(label)}"></label>`;
 }
-const bh = (icon, cls, title, right) => `<div class="bh"><span class="ico ${cls}">${icon}</span><b>${esc(title)}</b>${right ? `<small>${right}</small>` : ''}</div>`;
-const saveBtn = (k, red) => `<button class="btn ${red ? 'red' : 'go'} save" data-save="${k}">${I.send}${t('save')}</button>`;
+const bh = (icon, cls, title, right) => `<div class="bh"><span class="ico ltr">${icon}</span><b>${esc(title)}</b>${right ? `<small>${right}</small>` : ''}</div>`;
+const saveBtn = (k, red, label) => `<button class="btn ${red ? 'red' : 'go'} save" data-save="${k}">${I.send}${esc(label || t('save'))}</button>`;
 
 /* ================= the site page: one long scroll ================= */
 const SEC_IDS = {
-  log: ['lstart', 'lend', 'lwk', 'lfuel', 'lbdh', 'lidle', 'liwhy', 'lact', 'lplace', 'lop', 'mp', 'fp', 'lcond', 'lrm'],
-  fuel: ['fqty', 'frate', 'fsupp', 'fbill', 'bp'], tank: ['tmeas', 'dp'], bd: ['bft', 'bfault', 'beta', 'bdp'],
-  svc: ['stype', 'sdet', 'scost', 'svend', 'sbill', 'smeter', 'sp']
+  log: ['lst', 'lend', 'lwk', 'lfq', 'lfr', 'lbdh', 'lidle', 'liwhy', 'lact', 'lplace', 'lopsel', 'lopNew', 'mp', 'fp', 'lsp', 'lhc', 'lrm', 'lstep', 'bft', 'bfault', 'beta', 'bdp'],
+  fuel: ['iqty', 'irate', 'isupp', 'ibill', 'iuse', 'iby', 'bp'], tank: ['tmeas', 'dp'],
+  svc: ['stype', 'sdet', 'scost', 'svend', 'sbill', 'smeter', 'sp'], man: []
 };
 const curM = () => D.machines.find(m => m.id === F.lm);
-function pendingFirst() { const p = D.machines.filter(m => !loggedToday(m.id)); return p.length ? p[0].id : (D.machines[0] && D.machines[0].id) }
-
-function secLog() {
-  if (!D.machines.length) return bh(I.log, '', t('log')) + `<div class="empty">${t('noM')}</div>`;
-  if (!curM()) F.lm = pendingFirst();
-  const m = curM(), u = unitOf(m), hasLast = hasLastR(m), hr = m.meter === 'Hour';
-  F.lday = F.lday || 'tdy'; F.lcond = F.lcond || 'W'; F.lrm = hasLast ? (F.lrm || 'end') : 'end';
-  if (F.lop == null) F.lop = store.get(KEY + 'op_' + m.id, '');
-  const pend = D.machines.filter(x => !loggedToday(x.id)), done = loggedToday(m.id);
-  const opts = pend.concat(D.machines.filter(x => loggedToday(x.id)));
-  return bh(I.log, '', t('log'), pend.length ? `${pend.length} ${t('left')}` : '✓')
-  + lab('lm', t('whichM')) + `<div class="field" id="w_lm"><select id="lm">${opts.map(x => `<option value="${esc(x.id)}" ${x.id === m.id ? 'selected' : ''}>${loggedToday(x.id) ? '✓ ' : ''}${esc(x.name)} – ${esc(x.id)}</option>`).join('')}</select></div>
-    <div class="tags"><span class="tag tb">${esc(m.fuel)}</span><span class="tag tg">${hr ? t('hourMeter') : t('kmMeter')}</span>${m.max ? `<span class="tag">${t('normalUse')} ${hr ? `≤ ${m.max} ${t('lhr')}` : `≥ ${m.min ?? '—'} km/L`}</span>` : ''}${done ? `<span class="tag tg">✓ ${t('logged')}</span>` : ''}</div>`
-  + lab('', t('day')) + seg('lday', [['tdy', t('tdy')], ['yst', t('yst')]])
-  + `<div class="lbl h2">${t('reading')} ${reqT()}</div>`
-  + (hasLast ? `<div class="prev"><span>${t('prevR')}</span><b class="num">${esc(fmtN(+m.last))} <small style="font-size:.85rem">${u}</small></b></div><div style="margin-top:10px">${seg('lrm', [['end', t('typeEnd')], ['wk', hr ? t('typeHrs') : t('typeKm')]])}</div>`
-             : lab('lstart', t('startR')) + numField('lstart', u))
-  + (F.lrm === 'wk' ? lab('lwk', hr ? t('hrsWorked') : t('kmRun')) + numField('lwk', u) + chips('lwk', hr ? [1, 2, 4, 6, 8, 10] : [10, 20, 50, 100, 150], '')
-                    : lab('lend', t('endR')) + numField('lend', u))
-  + `<div id="lcalc1"></div>`
-  + `<div class="lbl h2">${t('fuel')}</div>` + lab('lfuel', t('fuelL')) + numField('lfuel', 'L', '0') + chips('lfuel', [0, 20, 40, 60, 100, 150, 200], 'L') + `<div id="lcalc2"></div>`
-  + `<div class="lbl h2">${t('cond')}</div><div class="cond" data-seg="lcond">${['W', 'I', 'B', 'N'].map(v => `<button type="button" data-v="${v}" class="${F.lcond === v ? 'on' : ''}"><i></i>${t(v)}</button>`).join('')}</div>`
-  + (F.lcond === 'B' ? lab('lbdh', t('bdh')) + numField('lbdh', t('hrs')) + chips('lbdh', [1, 2, 4, 8, 10], '') : '')
-  + (hr && (F.lcond === 'W' || F.lcond === 'I') ? lab('lidle', t('idle'), optT()) + numField('lidle', t('hrs')) + chips('lidle', [0, 1, 2, 4, 8], '') + lab('liwhy', t('idleWhy'), optT()) + sel('liwhy', LISTS.idle, t('choose')) : '')
-  + `<div class="lbl h2">${t('work')} ${F.lcond === 'W' ? reqT() : optT()}</div>` + lab('lact', t('activity')) + sel('lact', actList(m), t('choose'))
-  + lab('lplace', t('place'), optT()) + textField('lplace', t('placePh'))
-  + lab('lop', t('operator'), optT()) + textField('lop', t('operatorPh'), store.get(KEY + 'ops', []))
-  + `<div class="lbl h2">${t('photos')} ${reqT()}</div><div class="photos">${photoBox('mp', t('mphoto'), t('needed'))}${photoBox('fp', t('fphoto'), numOf(F.lfuel) > 0 ? t('needed') : t('ifFuel'))}</div>${emsg('ph_log')}`
-  + saveBtn('log');
+const ST = id => (D.st && D.st[id]) || {};
+const isStarted = id => { const s = ST(id); return s.start != null && s.start !== '' };
+const startOf = m => isStarted(m.id) ? +ST(m.id).start : (hasLastR(m) ? +m.last : NaN);
+function pendingFirst(forStart) {
+  const p = D.machines.filter(m => !loggedToday(m.id) && (!forStart || !isStarted(m.id)));
+  const q = p.length ? p : D.machines.filter(m => !loggedToday(m.id));
+  return q.length ? q[0].id : (D.machines[0] && D.machines[0].id);
 }
+const HOLD = {I: 'Idle', B: 'Breakdown', N: 'Not at site'};
+const opVal = () => F.lopsel === '__new' ? String(F.lopNew || '').trim() : String(F.lopsel || '').trim();
+function opField(m) {
+  if (F.lopsel == null) F.lopsel = m.op || '';
+  const names = [...new Set((D.operators || []).map(o => o.name).concat(m.op ? [m.op] : []))];
+  return lab('lopsel', t('operator'), optT()) + `<div class="field" id="w_lopsel"><select id="lopsel"><option value="">${esc(t('choose'))}</option>${names.map(n => `<option value="${esc(n)}" ${F.lopsel === n ? 'selected' : ''}>${esc(n)}${n === m.op && m.opDays ? ` (${m.opDays} ${t('days')})` : ''}</option>`).join('')}<option value="__new" ${F.lopsel === '__new' ? 'selected' : ''}>+ ${esc(t('typeName'))}</option></select></div>`
+    + (F.lopsel === '__new' ? `<div style="margin-top:6px">${textField('lopNew', t('operatorPh'))}</div>` : '');
+}
+function secLog() {
+  if (!D.machines.length) return bh('A', '', t('log')) + `<div class="empty">${t('noM')}</div>`;
+  if (!curM()) F.lm = pendingFirst(true);
+  const m = curM(), s = ST(m.id), u = unitOf(m), hr = m.meter === 'Hour', hasLast = hasLastR(m), started = isStarted(m.id), closed = loggedToday(m.id);
+  if (!F.lstep) F.lstep = started ? 'close' : 'start';
+  const pend = D.machines.filter(x => !loggedToday(x.id));
+  const mark = x => loggedToday(x.id) ? '■ ' : isStarted(x.id) ? '▶ ' : '';
+  const opts = pend.concat(D.machines.filter(x => loggedToday(x.id)));
+  const tags = [`<span class="tag tb">${esc(m.fuel)}</span>`, `<span class="tag tg">${hr ? t('hourMeter') : t('kmMeter')}</span>`];
+  if (m.max) tags.push(`<span class="tag">${t('normalUse')} ${hr ? `≤ ${m.max} ${t('lhr')}` : `≥ ${m.min ?? '—'} km/L`}</span>`);
+  if (m.op) tags.push(`<span class="tag">👷 ${esc(m.op)}${m.opDays ? ` (${m.opDays} ${t('days')})` : ''}</span>`);
+  if (hasLast && !started) tags.push(`<span class="tag">${t('lastClose')} <b>${esc(fmtN(+m.last))}</b> ${u}</span>`);
+  const today = [];
+  if (started) today.push(`<span class="tag tg">▶ ${t('started')} ${esc(s.startAt || '')} · ${esc(fmtN(+s.start))}</span>`);
+  if (+s.fuel) today.push(`<span class="tag tb">⛽ ${t('fuelToday')} ${esc(fmtN(+s.fuel))} L</span>`);
+  if (s.cond && s.cond !== 'Working') today.push(`<span class="tag" style="background:var(--warnbg);color:var(--warn)">⏸ ${esc(s.cond)}${+s.bdh ? ' ' + s.bdh + 'h' : ''}${+s.idle ? ' · ' + s.idle + 'h idle' : ''}</span>`);
+  if (closed) today.push(`<span class="tag tg">■ ${t('closedT')} ${esc(fmtN(+s.end))} · ${esc(fmtN(+s.worked))} ${u}</span>`);
+  let body = '';
+  if (closed) body = `<div class="calc c-ok"><span>${t('closedMsg')}</span><b class="num">${esc(fmtN(+s.worked))} ${u}</b></div>`;
+  else if (F.lstep === 'start') {
+    if (F.lst == null && hasLast) F.lst = String(m.last);
+    body = lab('lst', t('startR2'), reqT()) + numField('lst', u)
+      + (hasLast ? `<div class="hint">${t('lastClose')}: <b>${esc(fmtN(+m.last))}</b> ${u} · ${t('startHint')}</div>` : '')
+      + opField(m)
+      + lab('', t('mphoto'), optT()) + `<div class="photos one">${photoBox('lsp', t('mphoto'), t('optional'))}</div>`
+      + saveBtn('log', false, 'A1 · ' + t('saveStart'));
+  } else if (F.lstep === 'fuel') {
+    body = `<div class="r2"><div>${lab('lfq', t('fuelS'), reqT())}${numField('lfq', 'L')}</div><div>${lab('lfr', t('refR'), optT())}${numField('lfr', u)}</div></div>`
+      + lab('', t('fphoto'), reqT()) + `<div class="photos one">${photoBox('fp', t('fphoto'), t('needed'))}</div>${emsg('ph_log')}`
+      + saveBtn('log', false, 'A2 · ' + t('saveFuelS'));
+  } else if (F.lstep === 'hold') {
+    if (!F.lhc) F.lhc = s.cond === 'Breakdown' ? 'B' : s.cond === 'Not at site' ? 'N' : 'I';
+    body = `<div class="cond c3" data-seg="lhc" style="margin-top:10px">${['I', 'B', 'N'].map(v => `<button type="button" data-v="${v}" class="${F.lhc === v ? 'on' : ''}"><i></i>${t(v)}</button>`).join('')}</div>`
+      + (F.lhc === 'I' ? `<div class="r2 hrow"><div>${numField('lidle', t('hrs'), t('idle'))}</div><div>${sel('liwhy', LISTS.idle, t('idleWhy'))}</div></div>` : '')
+      + (F.lhc === 'B' ? `<div class="r2 hrow"><div>${numField('lbdh', t('hrs'), t('bdhS'))}</div><div class="chips">${[2, 4, 8, 10].map(v => `<button type="button" class="chip ${String(F.lbdh ?? '') === String(v) ? 'on' : ''}" data-chip="lbdh" data-v="${v}">${v}h</button>`).join('')}</div></div>`
+          + `<div class="r2"><div>${lab('bft', t('faultType'), reqT())}${sel('bft', LISTS.fault, t('choose'))}</div><div>${lab('beta', t('etaS'), optT())}${sel('beta', LISTS.eta, t('choose'))}</div></div>`
+          + lab('bfault', t('faultMore'), optT()) + textField('bfault', t('faultPhS'))
+          + lab('', t('bdphoto'), optT()) + `<div class="photos one">${photoBox('bdp', t('bdphoto'), t('optional'))}</div>` : '')
+      + `<div class="hint">${t('holdHint')}</div>`
+      + saveBtn('log', F.lhc === 'B', 'A3 · ' + t('saveHold'));
+  } else {
+    const st0 = startOf(m);
+    body = (isNaN(st0) ? lab('lst', t('startR2'), reqT()) + numField('lst', u) : `<div class="prev"><span>${started ? t('startR2') : t('lastClose')}</span><b class="num">${esc(fmtN(st0))} <small style="font-size:.8rem">${u}</small></b></div>`)
+      + `<div class="r2"><div>${lab('lend', t('endR3'), reqT())}${numField('lend', u)}</div><div>${lab('lwk', hr ? t('hrsWorked') : t('kmRun'), reqT())}${numField('lwk', u)}</div></div>`
+      + `<div class="hint">${t('twoBoxHint')}</div><div id="lcalc1"></div><div id="lcalc2"></div>`
+      + lab('lact', t('activity'), s.cond === 'Breakdown' || s.cond === 'Not at site' ? optT() : reqT()) + sel('lact', actList(m), t('choose'))
+      + lab('lplace', t('placeS'), optT()) + textField('lplace', t('placePhS')) + opField(m)
+      + lab('', t('mphoto'), reqT()) + `<div class="photos one">${photoBox('mp', t('mphoto'), t('needed'))}</div>${emsg('ph_log')}`
+      + saveBtn('log', false, 'A4 · ' + t('saveClose'));
+  }
+  return bh('A', '', t('log'), pend.length ? `${pend.length} ${t('left')}` : '✓')
+  + `<div class="field" id="w_lm" style="margin-top:8px"><select id="lm" aria-label="${esc(t('whichM'))}">${opts.map(x => `<option value="${esc(x.id)}" ${x.id === m.id ? 'selected' : ''}>${mark(x)}${esc(x.name)} – ${esc(x.id)}</option>`).join('')}</select></div>${emsg('lm')}
+    <div class="tags">${tags.join('')}</div>${today.length ? `<div class="tags">${today.join('')}</div>` : ''}`
+  + (closed ? '' : `<div class="steps" data-seg="lstep">${[['start', 'A1', t('stepStart')], ['fuel', 'A2', t('stepFuel')], ['hold', 'A3', t('stepHold')], ['close', 'A4', t('stepClose')]].map(([v, ic, tx]) => `<button type="button" data-v="${v}" class="${F.lstep === v ? 'on' : ''}"><span>${ic}</span>${esc(tx)}</button>`).join('')}</div>`)
+  + body;
+}
+const MATS = [['Diesel', 'डिजेल', 'L'], ['Petrol', 'पेट्रोल', 'L'], ['Furnace oil', 'फर्नेस आयल', 'L'], ['Bitumen', 'बिटुमिन', 'kg'], ['Cement', 'सिमेन्ट', 'bag'], ['TMT rod', 'टिएमटी छड', 'kg'],
+  ['Base', 'बेस', 'm³'], ['Sub-base', 'सबबेस', 'm³'], ['Gravel', 'ग्राभेल', 'm³'], ['Aggregate', 'गिट्टी', 'm³'], ['Sand', 'बालुवा', 'm³'], ['Boulder', 'बोल्डर', 'm³'], ['Stone', 'ढुङ्गा', 'm³']];
+const matOf = n => (D.mats || MATS.map(([en, ne, u]) => ({name: en, ne, unit: u}))).find(x => x.name === n) || {name: n, ne: n, unit: ''};
+const matName = x => L === 'ne' && x.ne ? x.ne : x.name;
+const mv = n => (D.moves && D.moves[n]) || {in: 0, out: 0};
+const balOf = n => +(D.stock[n] ?? 0);
+const openOf = n => +(balOf(n) - mv(n).in + mv(n).out).toFixed(2);
 function secFuel() {
-  F.fft = F.fft || 'Diesel'; if (F.frate == null) F.frate = store.get(KEY + 'rate_' + F.fft, '');
-  return bh(I.fuel, 'b', t('fuelin'), `${t('stock')}: ${fmtN(+(D.stock[F.fft] ?? 0))} L`)
-  + lab('', t('fueltype')) + seg('fft', [['Diesel', 'Diesel'], ['Petrol', 'Petrol']])
-  + lab('fqty', t('qty'), reqT()) + numField('fqty', 'L') + chips('fqty', [200, 500, 1000, 2000, 3000], 'L')
-  + lab('frate', t('rate'), optT()) + numField('frate', 'Rs') + `<div id="fcalc"></div>`
-  + lab('fsupp', t('supp'), optT()) + textField('fsupp', t('suppPh'), [...new Set(store.get(KEY + 'supps', []).concat(SUPPLIERS))])
-  + lab('fbill', t('bill'), optT()) + textField('fbill', '')
-  + `<div class="lbl h2">${t('bphoto')} ${reqT()}</div><div class="photos one">${photoBox('bp', t('bphoto'), t('needed'))}</div>${emsg('ph_fuel')}`
-  + saveBtn('fuel');
+  const mats = D.mats || MATS.map(([en, ne, u]) => ({name: en, ne, unit: u}));
+  F.imat = F.imat || mats[0].name; F.ikind = F.ikind || 'in';
+  const M = matOf(F.imat), u = M.unit, rin = F.ikind === 'in', fuel = F.imat === 'Diesel' || F.imat === 'Petrol';
+  if (rin && F.irate == null) F.irate = store.get(KEY + 'rate_' + F.imat, '');
+  const used = mats.filter(x => balOf(x.name) || mv(x.name).in || mv(x.name).out);
+  return bh('B', 'b', t('inv'))
+  + `<div class="r2" style="margin-top:8px"><div>${lab('imat', t('mat'))}<div class="field" id="w_imat"><select id="imat">${mats.map(x => `<option value="${esc(x.name)}" ${x.name === F.imat ? 'selected' : ''}>${esc(matName(x))} (${esc(x.unit)})</option>`).join('')}</select></div></div>`
+  + `<div>${lab('', t('entryType'))}${seg('ikind', [['in', t('recv')], ['out', t('issued')]])}</div></div>`
+  + `<div class="stk"><div><span>${t('opening')}</span><b>${fmtN(openOf(F.imat))}</b></div><div><span>${t('inT')}</span><b class="vg">+${fmtN(mv(F.imat).in)}</b></div><div><span>${t('outT')}</span><b class="vr">−${fmtN(mv(F.imat).out)}</b></div><div><span>${t('bal')}</span><b>${fmtN(balOf(F.imat))} <small>${esc(u)}</small></b></div></div>`
+  + (rin
+    ? `<div class="r2"><div>${lab('iqty', t('qtyIn'), reqT())}${numField('iqty', u)}</div><div>${lab('irate', t('rateU'), optT())}${numField('irate', 'Rs')}</div></div><div id="fcalc"></div>`
+      + `<div class="r2"><div>${lab('isupp', t('supp'), optT())}${textField('isupp', t('suppPh'), [...new Set(store.get(KEY + 'supps', []).concat(fuel ? SUPPLIERS : []))])}</div><div>${lab('ibill', t('billS'), optT())}${textField('ibill', '')}</div></div>`
+      + lab('', t('billPhoto'), reqT()) + `<div class="photos one">${photoBox('bp', t('billPhoto'), t('needed'))}</div>${emsg('ph_fuel')}`
+    : (fuel ? `<div class="hint" style="margin-top:8px">⛽ ${t('fuelNote')}</div>` : '')
+      + `<div class="r2"><div>${lab('iqty', t('qtyOut'), reqT())}${numField('iqty', u)}</div><div>${lab('iuse', t('usedFor'), reqT())}${textField('iuse', t('usedForPh'), store.get(KEY + 'uses', []))}</div></div>`
+      + lab('iby', t('recvBy'), optT()) + textField('iby', t('operatorPh')))
+  + saveBtn('fuel', false, rin ? t('saveIn') : t('saveOut'))
+  + (used.length ? `<div class="lbl h2" style="margin-top:14px">${t('stockToday')}</div><table class="tbl stbl"><tr><th>${t('mat')}</th><th class="n">${t('openS')}</th><th class="n">${t('inT')}</th><th class="n">${t('outT')}</th><th class="n">${t('bal')}</th></tr>${used.map(x => `<tr><td><b>${esc(matName(x))}</b> <small style="display:inline">${esc(x.unit)}</small></td><td class="n">${fmtN(openOf(x.name))}</td><td class="n vg">${mv(x.name).in ? '+' + fmtN(mv(x.name).in) : '—'}</td><td class="n vr">${mv(x.name).out ? '−' + fmtN(mv(x.name).out) : '—'}</td><td class="n"><b>${fmtN(balOf(x.name))}</b></td></tr>`).join('')}</table>` : '');
 }
 function secTank() {
   F.tft = F.tft || 'Diesel';
-  return bh(I.dip, 't', t('dip'))
-  + lab('', t('fueltype')) + seg('tft', [['Diesel', 'Diesel'], ['Petrol', 'Petrol']])
-  + `<div class="prev" style="margin-top:12px"><span>${t('book')}</span><b class="num">${esc(fmtN(+(D.stock[F.tft] ?? 0)))} L</b></div>`
-  + lab('tmeas', t('meas'), reqT()) + numField('tmeas', 'L') + `<div class="hint">${t('measHint')}</div><div id="tcalc"></div>`
-  + `<div class="lbl h2">${t('dphoto')} ${reqT()}</div><div class="photos one">${photoBox('dp', t('dphoto'), t('needed'))}</div>${emsg('ph_tank')}`
+  return bh(I.dip, 't', t('dip'), `${t('book')}: ${fmtN(+(D.stock[F.tft] ?? 0))} L`)
+  + `<div class="r2"><div>${lab('', t('fueltype'))}${seg('tft', [['Diesel', 'Diesel'], ['Petrol', 'Petrol']])}</div><div>${lab('tmeas', t('measS'), reqT())}${numField('tmeas', 'L')}</div></div>`
+  + `<div class="hint">${t('measHint')}</div><div id="tcalc"></div>`
+  + lab('', t('dphoto'), reqT()) + `<div class="photos one">${photoBox('dp', t('dphoto'), t('needed'))}</div>${emsg('ph_tank')}`
   + saveBtn('tank');
 }
-function secBd() {
-  if (!D.machines.length) return bh(I.bd, 'r', t('bd')) + `<div class="empty">${t('noM')}</div>`;
-  if (!F.bm || !D.machines.find(m => m.id === F.bm)) F.bm = D.machines[0].id;
-  return bh(I.bd, 'r', t('bd'))
-  + lab('bm', t('whichM')) + mSel('bm')
-  + lab('bft', t('faultType'), reqT()) + sel('bft', LISTS.fault, t('choose'))
-  + lab('bfault', t('faultMore'), `<span class="opt" id="bmoreTag">${F.bft === 'Other' ? t('needed') : t('optional')}</span>`) + `<div class="field" id="w_bfault"><textarea id="bfault" placeholder="${esc(t('faultPh'))}">${esc(F.bfault ?? '')}</textarea></div>${emsg('bfault')}`
-  + lab('beta', t('eta'), optT()) + sel('beta', LISTS.eta, t('choose'))
-  + `<div class="lbl h2">${t('bdphoto')} ${optT()}</div><div class="photos one">${photoBox('bdp', t('bdphoto'), t('optional'))}</div>`
-  + saveBtn('bd', true);
-}
 function secSvc() {
-  if (!D.machines.length) return bh(I.svc, 'y', t('svc')) + `<div class="empty">${t('noM')}</div>`;
+  if (!D.machines.length) return bh('C', 'y', t('svc')) + `<div class="empty">${t('noM')}</div>`;
   if (!F.sm || !D.machines.find(m => m.id === F.sm)) F.sm = D.machines[0].id;
   const T = iso(new Date()); F.sdate = F.sdate || T;
-  return bh(I.svc, 'y', t('svc'))
-  + lab('sm', t('whichM')) + mSel('sm')
-  + lab('sdate', t('sdate')) + `<div class="field" id="w_sdate"><input id="sdate" type="date" value="${esc(F.sdate)}" max="${T}" min="${isoAdd(T, -60)}"></div>${emsg('sdate')}`
-  + lab('stype', t('stype'), reqT()) + sel('stype', LISTS.svc, t('choose'))
-  + lab('sdet', t('sdet'), optT()) + textField('sdet', t('sdetPh'))
-  + lab('scost', t('scost'), reqT()) + numField('scost', 'Rs')
-  + lab('svend', t('svend'), optT()) + textField('svend', t('suppPh'), store.get(KEY + 'vends', []))
-  + `<div class="two"><div>${lab('sbill', t('sbill'), optT())}${textField('sbill', '')}</div><div>${lab('smeter', t('smeter'), optT())}${numField('smeter', '')}</div></div>`
-  + `<div class="lbl h2">${t('sphoto')} ${reqT()}</div><div class="photos one">${photoBox('sp', t('sphoto'), t('needed'))}</div>${emsg('ph_svc')}`
-  + saveBtn('svc');
+  return bh('C', 'y', t('svc'))
+  + `<div class="r2"><div>${lab('sm', t('whichM'))}${mSel('sm')}</div><div>${lab('sdate', t('sdate'))}<div class="field" id="w_sdate"><input id="sdate" type="date" value="${esc(F.sdate)}" max="${T}" min="${isoAdd(T, -60)}"></div>${emsg('sdate')}</div></div>`
+  + `<div class="r2"><div>${lab('stype', t('stype'), reqT())}${sel('stype', LISTS.svc, t('choose'))}</div><div>${lab('scost', t('scost'), reqT())}${numField('scost', 'Rs')}</div></div>`
+  + `<div class="r2"><div>${lab('svend', t('svendS'), optT())}${textField('svend', t('suppPh'), store.get(KEY + 'vends', []))}</div><div>${lab('sbill', t('sbill'), optT())}${textField('sbill', '')}</div></div>`
+  + `<div class="r2"><div>${lab('sdet', t('sdet'), optT())}${textField('sdet', t('sdetPhS'))}</div><div>${lab('smeter', t('smeterS'), optT())}${numField('smeter', '')}</div></div>`
+  + lab('', t('sphoto'), reqT()) + `<div class="photos one">${photoBox('sp', t('sphoto'), t('needed'))}</div>${emsg('ph_svc')}`
+  + saveBtn('svc', false, t('save') + ' C · ' + t('svcS2'));
 }
 function entRow(r) {
   const unit = r.meter === 'Km' ? 'km' : 'hrs';
   let main = '', sub = '';
-  if (r.type === 'Log') { main = `${r.name} · ${fmtN(r.worked)} ${unit}`; sub = `${r.cond}${r.fuel ? ` · ${r.fuel} L fuel` : ''}${r.check && r.check !== 'Normal' ? ` · fuel ${r.check}` : ''}${r.work ? ' · ' + r.work : ''}` }
-  else if (r.type === 'Fuel in') { main = `${t('fuelin')} · ${r.ftype} ${fmtN(r.recv)} L` }
+  if (r.type === 'Step') { main = r.name; sub = r.work }
+  else if (r.type === 'Manpower') { main = `${t('man')} · ${manSum(r.man)}`; sub = MPK.map(([k, key]) => `${t(key)} ${r.man[k]}`).join(' · ') }
+  else if (r.type === 'Day report') { main = '✓ ' + t('sentAt'); sub = r.work || '' }
+  else if (r.type === 'Log' && r.status === 'Open') { main = `${r.name} · ▶ ${t('started')} ${fmtN(r.start)}`; sub = `${r.cond || 'Working'}${r.fuel ? ` · ${r.fuel} L fuel` : ''}${r.work ? ' · ' + r.work : ''}` }
+  else if (r.type === 'Log') { main = `${r.name} · ■ ${fmtN(r.worked)} ${unit}`; sub = `${r.cond}${r.fuel ? ` · ${r.fuel} L fuel` : ''}${r.check && r.check !== 'Normal' ? ` · fuel ${r.check}` : ''}${r.work ? ' · ' + r.work : ''}` }
+  else if (r.type === 'Fuel in') { main = `${t('recv')} · ${r.ftype} ${fmtN(r.recv)} L` }
+  else if (r.type === 'Receive') { main = `${t('recv')} · ${matName(matOf(r.mat))} ${fmtN(r.qty)} ${r.unit}`; sub = [r.supp, r.bill && 'Bill ' + r.bill].filter(Boolean).join(' · ') }
+  else if (r.type === 'Issue') { main = `${t('issued')} · ${matName(matOf(r.mat))} ${fmtN(r.qty)} ${r.unit}`; sub = r.use ? '→ ' + r.use : '' }
   else if (r.type === 'Tank check') { main = `${t('dip')} · ${r.ftype} ${fmtN(r.meas)} L`; sub = `${t('diff')} ${r.diff > 0 ? '+' : ''}${r.diff} L` }
   else if (r.type === 'Service') { main = `${t('svc')} · ${r.name} · ${rs(r.cost)}`; sub = [lbl(LISTS.svc, r.stype), r.work, r.vendor, r.sdate && r.sdate !== D.day ? 'done ' + r.sdate : ''].filter(Boolean).join(' · ') }
   else { main = `${t('bd')} · ${r.name}`; sub = r.work }
@@ -628,23 +785,106 @@ function entRow(r) {
   const ph = [r.ph1, r.ph2].filter(Boolean).map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener">photo ${i + 1}</a>`).join(' · ');
   return `<div class="ent"><time>${esc(r.time)}</time><div class="tx"><b style="${bad ? 'color:var(--bad)' : ''}">${esc(main)}</b><small>${esc(sub)}${sub ? ' · ' : ''}${esc(r.by || '')}${ph ? ' · ' + ph : ''}</small></div></div>`;
 }
+const MPK = [['eng', 'mpEng'], ['staff', 'mpStaff'], ['ops', 'mpOps'], ['sk', 'mpSk'], ['un', 'mpUn']];
+const WORKS = ['Earthwork', 'Sub-base / base', 'Drain / culvert', 'Retaining wall / gabion', 'Blacktop / bitumen', 'Concrete work', 'Bar bending', 'Loading / unloading', 'Site cleaning'];
+const manT = () => D.man && D.man.today, manYd = () => D.man && D.man.yest;
+const manY = k => { const y = manYd(); return y && y[k] !== '' && y[k] != null ? y[k] : '–' };
+const manSum = o => o ? MPK.reduce((a, [k]) => a + (+o[k] || 0), 0) : 0;
+const manRec = () => ({eng: numOf(F.hr_eng), staff: numOf(F.hr_staff), ops: numOf(F.hr_ops), sk: numOf(F.hr_sk), un: numOf(F.hr_un), skw: String(F.hr_skw || '').trim(), unw: String(F.hr_unw || '').trim()});
+function secMan() {
+  const T = manT();
+  if (T && !F.hrInit) { MPK.forEach(([k]) => { if (F['hr_' + k] == null) F['hr_' + k] = String(T[k] ?? '') }); if (F.hr_skw == null) F.hr_skw = T.skw || ''; if (F.hr_unw == null) F.hr_unw = T.unw || ''; F.hrInit = 1 }
+  const tot = MPK.reduce((a, [k]) => a + (numOf(F['hr_' + k]) || 0), 0), yt = manYd() ? manSum(manYd()) : '–';
+  const nb = k => `<div>${lab('hr_' + k, `${t(MPK.find(x => x[0] === k)[1])} (${manY(k)})`)}${numField('hr_' + k, '', '0')}</div>`;
+  const lr = (k, w) => `${lab('hr_' + k, `${t(MPK.find(x => x[0] === k)[1])} (${manY(k)}) · ${t('workOn')}`)}<div class="lr"><div>${numField('hr_' + k, '', '0')}</div><div>${textField(w, t('workOnPh'), [...new Set(store.get(KEY + 'works', []).concat(WORKS))])}</div></div>`;
+  return bh('D', '', t('man'), `${t('totalT')} <b id="hrtot">${tot}</b> (${yt})`)
+  + `<div class="hint" style="margin-top:6px">${t('mpHint')}${T ? ` · <b style="color:var(--green)">✓ ${t('mpSaved')} ${esc(T.at || '')}</b>` : ''}</div>`
+  + `<div class="r3">${nb('eng')}${nb('staff')}${nb('ops')}</div>`
+  + lr('sk', 'hr_skw') + lr('un', 'hr_unw')
+  + saveBtn('man', false, t('saveMan'));
+}
 function secList() {
-  const isToday = D.day === iso(new Date());
-  return bh(I.list, 't', isToday ? t('list') : 'Entries on ' + D.day, String(D.entries.length))
-   + (D.entries.length ? D.entries.map(entRow).join('') : `<div class="empty">${t('none')}</div>`);
+  const T = iso(new Date());
+  if (D.day !== T) return bh('E', 't', 'Entries on ' + D.day, String(D.entries.length)) + (D.entries.length ? D.entries.map(entRow).join('') : `<div class="empty">${t('none')}</div>`);
+  const ms = D.machines, u = m => m.meter === 'Hour' ? 'h' : 'km';
+  let hrs = 0, km = 0, fuel = 0, closedN = 0, downN = 0, downH = 0; const nd = [], na = [], notes = [], rows = [];
+  ms.forEach(m => {
+    const s = ST(m.id), closed = loggedToday(m.id), hold = s.cond && s.cond !== 'Working' ? s.cond : '';
+    if (closed) { closedN++; if (m.meter === 'Hour') hrs += +s.worked || 0; else km += +s.worked || 0 }
+    fuel += +s.fuel || 0;
+    if (hold && hold !== 'Breakdown' && hold !== 'Idle') { na.push(m.name); return }
+    const dh = hold === 'Breakdown' ? +s.bdh || 0 : +s.idle || 0;
+    if (hold || dh) downN++; downH += dh;
+    if (hold === 'Breakdown') notes.push(`<span class="vr">🔧 <b>${esc(m.name)}</b>${s.note ? ': ' + esc(s.note) : ''}</span>`);
+    else if (hold === 'Idle' && s.note) notes.push(`⏸ <b>${esc(m.name)}</b>: ${esc(s.note)}`);
+    if (!closed && !hold) nd.push(m.name);
+    if (closed && +s.fuel > 0 && +s.worked > 0) { const e = m.meter === 'Hour' ? s.fuel / s.worked : s.worked / s.fuel; if ((m.meter === 'Hour' && m.max && e > m.max) || (m.meter !== 'Hour' && m.min && e < m.min)) notes.push(`⛽ ${t('fuelHigh')}: <b>${esc(m.name)}</b> ${e.toFixed(1)} ${m.meter === 'Hour' ? 'L/hr' : 'km/L'}`) }
+    const st = hold === 'Breakdown' ? ['p-bad', t('B')] : hold === 'Idle' ? ['p-mute', t('I')] : closed ? ['p-ok', t('closedT')] : isStarted(m.id) ? ['p-y', t('started')] : ['p-pend', t('notStarted')];
+    rows.push(`<tr><td>${esc(m.name)}</td><td><span class="pill ${st[0]}">${esc(st[1])}</span></td><td class="n">${closed && s.worked !== '' && s.worked != null ? fmtN(+s.worked) + ' ' + u(m) : '–'}</td><td class="n">${+s.fuel ? fmtN(+s.fuel) : '–'}</td><td class="n${hold === 'Breakdown' ? ' vr' : ''}">${dh ? fmtN(dh) + ' h' : '–'}</td></tr>`);
+  });
+  if (na.length) rows.push(`<tr class="na"><td colspan="5">${t('N')} (${na.length}): ${esc(na.join(', '))}</td></tr>`);
+  if (nd.length) notes.unshift(`<span class="vr">⚠ ${t('notDone')}: <b>${esc(nd.join(', '))}</b></span>`);
+  const mats = (D.mats || MATS.map(([en, ne, un]) => ({name: en, ne, unit: un})));
+  const moved = mats.filter(x => mv(x.name).in || mv(x.name).out);
+  mats.filter(x => (mv(x.name).in || mv(x.name).out || balOf(x.name)) && balOf(x.name) <= 0).forEach(x => notes.push(`<span class="vr">📦 ${t('lowStock')}: <b>${esc(matName(x))}</b></span>`));
+  const bills = D.entries.filter(e => e.type === 'Service'); if (bills.length) notes.push(`🧾 ${t('billsToday')}: <b>${bills.length}</b> (${esc(bills.map(b => b.name).join(', '))})`);
+  const mt = manT() || (MPK.every(([k]) => String(F['hr_' + k] ?? '') !== '') ? manRec() : null), my = manYd();
+  const sent = D.sent;
+  if (F.rmk == null) F.rmk = sent && sent.remarks || '';
+  const NMAX = 4, nShow = notes.slice(0, NMAX);
+  const k = (l, v, cls) => `<div class="${cls || ''}"><span>${l}</span><b>${v}</b></div>`;
+  return bh('E', 't', `${t('summary')} (${D.short || D.pname || D.project})`, `<span class="dl2">${dateLine(new Date()).split(' · ').map(esc).join('<br>')}</span>`)
+  + `<div class="rep">`
+  + `<div class="rk">${k(t('kClosed'), `${closedN}<small>/${ms.length}</small>`)}${k(t('kDown'), downN, downN ? 'bad' : '')}${k(t('fuelT'), `${fmtN(fuel)}<small>L</small>`)}${k(t('man'), `${mt ? manSum(mt) : '–'}<small>(${my ? manSum(my) : '–'})</small>`, mt ? '' : 'bad')}</div>`
+  + `<div class="rh">${t('eqT')}</div><table class="rt"><colgroup><col style="width:35%"><col style="width:24%"><col style="width:16%"><col style="width:12%"><col style="width:13%"></colgroup><tr><th>${t('machT')}</th><th>${t('statusT')}</th><th class="n">${t('workedT')}</th><th class="n">${t('fuelT')} L</th><th class="n">${t('kDownH')}</th></tr>${rows.join('')}<tr class="tt"><td>${t('totalT')}</td><td class="n" colspan="2">${fmtN(hrs)} h${km ? ' · ' + fmtN(km) + ' km' : ''}</td><td class="n">${fmtN(fuel)}</td><td class="n">${downH ? fmtN(downH) + ' h' : '–'}</td></tr></table>`
+  + `<div class="rh">${t('stockT')}</div>${moved.length ? `<table class="rt"><colgroup><col style="width:34%"><col><col><col><col></colgroup><tr><th>${t('mat')}</th><th class="n">${t('openS')}</th><th class="n">${t('inT')}</th><th class="n">${t('outT')}</th><th class="n">${t('bal')}</th></tr>${moved.map(x => `<tr><td>${esc(matName(x))} <small>${esc(x.unit)}</small></td><td class="n">${fmtN(openOf(x.name))}</td><td class="n vg">${mv(x.name).in ? '+' + fmtN(mv(x.name).in) : '–'}</td><td class="n vr">${mv(x.name).out ? '−' + fmtN(mv(x.name).out) : '–'}</td><td class="n"><b>${fmtN(balOf(x.name))}</b></td></tr>`).join('')}</table>` : `<div class="rx">${t('noMove')}</div>`}`
+  + `<div class="rh">${t('man')} <small>( ) = ${t('yestT')}</small></div>${mt ? `<div class="rm">${MPK.map(([k2]) => `<div><span>${t('mpS_' + k2)}</span><b>${mt[k2]}</b><small>(${manY(k2)})</small></div>`).join('')}<div class="tot"><span>${t('totalT')}</span><b>${manSum(mt)}</b><small>(${my ? manSum(my) : '–'})</small></div></div>${mt.skw || mt.unw ? `<div class="rx">${[mt.skw ? `${t('mpS_sk')}: ${esc(mt.skw)}` : '', mt.unw ? `${t('mpS_un')}: ${esc(mt.unw)}` : ''].filter(Boolean).join(' · ')}</div>` : ''}` : `<div class="rx vr">${t('manMissing')}</div>`}`
+  + `<div class="rh">${t('notesT')}</div>${nShow.length ? `<ul class="rn">${nShow.map(x => `<li>${x}</li>`).join('')}${notes.length > NMAX ? `<li class="more">+${notes.length - NMAX} ${t('more')}</li>` : ''}</ul>` : `<div class="rx">✓ ${t('nothingNote')}</div>`}`
+  + `<div class="rh">${t('rmk')} <small>${t('optional')}</small></div><div class="field" id="w_rmk"><textarea id="rmk" rows="2" placeholder="${esc(t('rmkPh'))}">${esc(F.rmk || '')}</textarea></div>`
+  + `</div>`
+  + `<button class="btn go save sendall" id="sendall">${I.send}${t('sendAll')}</button>`
+  + (sent ? `<div class="sentl">✓ ${t('sentAt')} ${esc(sent.at)} · ${t('sendAgain')}</div>` : '')
+  + `<details class="fold" style="margin-top:10px"><summary><span>${t('allEnt')}</span><span class="pill p-y">${D.entries.length}</span></summary>${D.entries.length ? D.entries.map(entRow).join('') : `<div class="empty">${t('none')}</div>`}</details>`;
+}
+const UNSAVED = {log: ['lend', 'lwk', 'lfq', 'lbdh'], fuel: ['iqty'], svc: ['scost']};
+async function sendAll() {
+  if (busy.send) return;
+  ['log', 'fuel', 'svc', 'man', 'list'].forEach(clearErr); document.querySelectorAll('.needsave').forEach(x => x.classList.remove('needsave'));
+  const probs = [];
+  Object.entries(UNSAVED).forEach(([k, ids]) => { const typed = ids.filter(id => String(F[id] ?? '').trim() !== ''); if (typed.length) { typed.forEach(id => flag(id, t('notSaved'))); $(`[data-save="${k}"]`)?.classList.add('needsave'); probs.push(k) } });
+  const nd = D.machines.filter(m => !loggedToday(m.id) && !(ST(m.id).cond && ST(m.id).cond !== 'Working'));
+  if (nd.length) { flag('lm', t('notDone') + ': ' + nd.map(m => m.name).join(', ')); probs.push('log') }
+  let man = null;
+  if (!manT()) { const empt = MPK.filter(([k]) => String(F['hr_' + k] ?? '').trim() === ''); if (empt.length) { empt.forEach(([k]) => flag('hr_' + k, t('req'))); probs.push('man') } else man = manRec() }
+  if (probs.length) { [...new Set(probs)].forEach(k => $('#sec_' + k)?.classList.add('blkerr')); toast(t('fixMissing'), 5000); const first = document.querySelector('.field.bad, .needsave'); (first || $('#sec_' + probs[0])).scrollIntoView({behavior: 'smooth', block: 'center'}); return }
+  const T = iso(new Date()), now = new Date().toTimeString().slice(0, 5), remarks = String(F.rmk || '').trim();
+  busy.send = true; const b = $('#sendall'); b.disabled = true; b.innerHTML = `<span class="spin"></span>${t('saving')}`;
+  const rec = {gps, at: new Date().toISOString(), date: T, remarks, man};
+  try { await call('sendDay', rec) }
+  catch (e) {
+    if (failed(e)) { busy.send = false; return }
+    if (e && e.srv) { toast(String(e.message || e), 5000); busy.send = false; b.disabled = false; b.innerHTML = `${I.send}${t('sendAll')}`; return }
+    const qq = queue(); qq.push({fn: 'sendDay', rec, as: isCEO() ? siteCode : ''}); store.set(KEY + 'queue', qq);
+  }
+  busy.send = false;
+  D.sent = {at: now, remarks}; if (man) { D.man = D.man || {}; D.man.today = {...man, at: now}; remember('works', man.skw); remember('works', man.unw) }
+  drawSec('man'); drawSec('list'); drawHello();
+  const d = document.createElement('div'); d.className = 'thx';
+  d.innerHTML = `<div class="thxc"><div class="thxi">🙏</div><h2>${t('thanks')}, ${esc(String(D.name).split(' ')[0])}!</h2><p>${t('thanksS')}</p><p class="sub">${esc(brief({code: D.project, short: D.short, name: D.pname}))} · ${esc(now)}</p><button class="btn go" id="thxok" style="width:100%;margin-top:14px">${t('ok')}</button></div>`;
+  document.body.appendChild(d);
 }
 function helloCard() {
   const ms = D.machines, pend = ms.filter(m => !loggedToday(m.id)), n = ms.length - pend.length, tot = ms.length, pct = tot ? Math.round(n / tot * 100) : 0, qn = queue().length;
   return (qn ? `<div class="banner">${I.warn.replace('<svg', '<svg width="22" height="22"')}<span>${qn} ${t('waiting')}</span><button id="flush">${t('sendNow')}</button></div>` : '')
   + `<div class="card hellocard"><div class="hello"><span class="avatar">${esc(initials(D.name))}</span><div style="flex:1"><b>${t('hello')}, ${esc(D.name)}</b><p class="sub">${isCEO() ? 'CEO' : 'User ' + esc(D.u)} · ${esc(brief({code: D.project, short: D.short, name: D.pname}))}</p></div>${isCEO() || (ME && ME.dev) ? '' : `<button class="btn sec sm" id="lo">${t('logout')}</button>`}</div>
-   <div class="prog"><div class="row"><div class="big num">${n}<span> / ${tot} ${t('logged')}</span></div><b style="color:${pend.length ? 'var(--warn)' : 'var(--ok)'}">${pend.length ? pend.length + ' ' + t('left') : t('allDone')}</b></div>
+   <div class="prog"><div class="row"><div class="big num">${n}<span> / ${tot} ${t('closedL')}</span></div><b style="color:${pend.length ? 'var(--warn)' : 'var(--ok)'}">${pend.length ? pend.length + ' ' + t('left') : t('allDone')}</b></div>
    <div class="meter ${pct === 100 ? 'full' : ''}"><i style="width:${pct}%"></i></div></div>
    ${pend.length ? `<div class="left">${t('leftL')}: ${esc(pend.map(m => m.name).slice(0, 8).join(', '))}${pend.length > 8 ? '…' : ''}</div>` : ''}
    <div class="stock"><span>Diesel ${t('stock')} ${fmtN(D.stock.Diesel)} L</span><span>Petrol ${t('stock')} ${fmtN(D.stock.Petrol)} L</span></div></div>`;
 }
-const SECS = {log: secLog, fuel: secFuel, tank: secTank, bd: secBd, svc: secSvc, list: secList};
+const SECS = {log: secLog, fuel: secFuel, svc: secSvc, man: secMan, list: secList};
 function siteBlocks() {
-  return `<div id="hello">${helloCard()}</div>` + ['log', 'fuel', 'tank', 'bd', 'svc', 'list'].map(k => `<section class="blk" id="sec_${k}">${SECS[k]()}</section>`).join('');
+  return `<div id="hello">${helloCard()}</div>` + ['log', 'fuel', 'svc', 'man', 'list'].map(k => `<section class="blk" id="sec_${k}">${SECS[k]()}</section>`).join('');
 }
 function drawSec(k) { const el = $('#sec_' + k); if (el) el.innerHTML = SECS[k](); afterDraw() }
 function drawHello() { const el = $('#hello'); if (el) el.innerHTML = helloCard() }
@@ -653,17 +893,17 @@ function afterDraw() { calcLog(); calcFuel(); calcTank() }
 /* live numbers under the boxes */
 function readings() {
   const m = curM(); if (!m) return {start: NaN, end: NaN};
-  const start = hasLastR(m) ? +m.last : numOf(F.lstart);
-  const end = F.lrm === 'wk' ? (isNaN(numOf(F.lwk)) ? NaN : +(start + numOf(F.lwk)).toFixed(1)) : numOf(F.lend);
+  const s0 = startOf(m), start = isNaN(s0) ? numOf(F.lst) : s0;
+  const end = numOf(F.lend);
   return {start, end};
 }
 function calcLog() {
   const c1 = $('#lcalc1'), c2 = $('#lcalc2'), m = D && curM(); if (!c1 || !m) return;
-  const {start, end} = readings(), fuel = numOf(F.lfuel) || 0, u = unitOf(m);
+  const {start, end} = readings(), fuel = +(ST(m.id).fuel || 0), u = unitOf(m);
   let h1 = '', h2 = '';
   if (!isNaN(end) && !isNaN(start)) {
     const used = +(end - start).toFixed(1), bad = used < 0 || (m.meter === 'Hour' && used > 24);
-    h1 = F.lrm === 'wk' ? `<div class="calc ${bad ? 'c-bad' : 'c-info'}"><span>${t('endR')}</span><b class="num">${fmtN(end)} ${u}</b></div>` : `<div class="calc ${bad ? 'c-bad' : 'c-info'}"><span>${t('worked')}</span><b class="num">${fmtN(used)} ${u}</b></div>`;
+    h1 = bad ? `<div class="calc c-bad"><span>${t('worked')}</span><b class="num">${fmtN(used)} ${u}</b></div>` : '';
     if (fuel > 0 && used > 0) {
       const eff = m.meter === 'Hour' ? fuel / used : used / fuel, eu = m.meter === 'Hour' ? t('lhr') : 'km/L';
       const hi = m.meter === 'Hour' && m.max && eff > m.max, lo = m.meter !== 'Hour' && m.min && eff < m.min;
@@ -671,9 +911,8 @@ function calcLog() {
     }
   }
   c1.innerHTML = h1; c2.innerHTML = h2;
-  const fp = $('#box_fp'); if (fp && !F.fp) fp.querySelector('small').textContent = fuel > 0 ? t('needed') : t('ifFuel');
 }
-function calcFuel() { const el = $('#fcalc'); if (!el) return; const q = numOf(F.fqty), r = numOf(F.frate); el.innerHTML = q > 0 && r > 0 ? `<div class="calc c-info"><span>${t('total')}</span><b class="num">${rs(q * r)}</b></div>` : '' }
+function calcFuel() { const el = $('#fcalc'); if (!el) return; const q = numOf(F.iqty), r = numOf(F.irate); el.innerHTML = q > 0 && r > 0 ? `<div class="calc c-info"><span>${t('total')}</span><b class="num">${rs(q * r)}</b></div>` : '' }
 function calcTank() { const el = $('#tcalc'); if (!el) return; const v = numOf(F.tmeas); if (isNaN(v)) { el.innerHTML = ''; return } const d = v - (+(D.stock[F.tft] ?? 0)); el.innerHTML = `<div class="calc ${Math.abs(d) > 20 ? 'c-bad' : 'c-ok'}"><span>${t('diff')}</span><b class="num">${d > 0 ? '+' : ''}${d.toFixed(1)} L</b></div>` }
 
 /* ================= login ================= */
@@ -802,7 +1041,7 @@ function shrink(file) {
     r.onerror = rej; r.readAsDataURL(file) });
 }
 function grabGps() { try { navigator.geolocation && navigator.geolocation.getCurrentPosition(p => gps = p.coords.latitude.toFixed(5) + ',' + p.coords.longitude.toFixed(5), () => {}, {timeout: 8000, maximumAge: 300000}) } catch (e) {} }
-function clearErr(k) { const s = $('#sec_' + k); if (!s) return; s.classList.remove('err'); s.querySelectorAll('.field.bad').forEach(x => x.classList.remove('bad')); s.querySelectorAll('.emsg.show').forEach(x => x.classList.remove('show')); s.querySelectorAll('.ph.bad').forEach(x => x.classList.remove('bad')) }
+function clearErr(k) { const s = $('#sec_' + k); if (!s) return; s.classList.remove('blkerr'); s.querySelectorAll('.field.bad').forEach(x => x.classList.remove('bad')); s.querySelectorAll('.emsg.show').forEach(x => x.classList.remove('show')); s.querySelectorAll('.ph.bad').forEach(x => x.classList.remove('bad')) }
 function flag(id, msg, boxes) {
   const f = $('#w_' + id); if (f) f.classList.add('bad');
   const e = $('#e_' + id); if (e) { e.querySelector('span').textContent = msg; e.classList.add('show') }
@@ -815,27 +1054,39 @@ async function save(k) {
   const errs = []; let fn, rec, local;
   const base = {gps, at: new Date().toISOString()}, now = new Date().toTimeString().slice(0, 5), by = D.name;
   if (k === 'log') {
-    const m = curM(), {start, end} = readings(), fuel = numOf(F.lfuel) || 0, ef = F.lrm === 'wk' ? 'lwk' : 'lend';
-    if (!hasLastR(m) && isNaN(start)) errs.push(flag('lstart', t('req')));
-    if (isNaN(end)) errs.push(flag(ef, t('req')));
-    else if (!isNaN(start) && end < start) errs.push(flag(ef, t('endLess') + ' (' + fmtN(start) + ')'));
-    else if (m.meter === 'Hour' && !isNaN(start) && end - start > 24) errs.push(flag(ef, t('tooMany')));
-    if (F.lcond === 'B' && !(numOf(F.lbdh) > 0)) errs.push(flag('lbdh', t('req')));
-    const act = F.lact || '', place = String(F.lplace || '').trim(), op = String(F.lop || '').trim(), iwhy = $('#liwhy') ? (F.liwhy || '') : '';
-    if (F.lcond === 'W' && !act) errs.push(flag('lact', t('pickOne')));
-    const miss = []; if (!F.mp) miss.push('mp'); if (fuel > 0 && !F.fp) miss.push('fp');
-    if (miss.length) errs.push(flag('ph_log', t('photoReq') + ': ' + miss.map(x => t(x === 'mp' ? 'mphoto' : 'fphoto')).join(', '), miss));
-    if (!errs.length) {
-      const d = new Date(); if (F.lday === 'yst') d.setDate(d.getDate() - 1);
-      const idle = $('#lidle') ? numOf(F.lidle) : NaN, bdh = F.lcond === 'B' ? numOf(F.lbdh) : NaN;
-      fn = 'saveLog'; rec = {...base, date: iso(d), id: m.id, start, end, fuel, idle: isNaN(idle) ? '' : idle, bdh: isNaN(bdh) ? '' : bdh, cond: COND[F.lcond], work: [act, place && 'At ' + place, op && 'Operator ' + op, iwhy && 'Idle: ' + iwhy].filter(Boolean).join(' · '), mp: F.mp, fp: F.fp || ''};
-      local = {time: now, type: 'Log', id: m.id, name: m.name, meter: m.meter, worked: +(end - start).toFixed(1), fuel, cond: rec.cond, work: rec.work, by};
+    const m = curM(), st = ST(m.id), step = F.lstep, u = unitOf(m);
+    if (step === 'start') {
+      const v = numOf(F.lst);
+      if (isNaN(v)) errs.push(flag('lst', t('req'))); else if (hasLastR(m) && v < +m.last) errs.push(flag('lst', t('endLess') + ' (' + fmtN(+m.last) + ')'));
+      if (!errs.length) { rec = {step, id: m.id, start: v, operator: opVal(), mp: F.lsp || ''}; local = {time: now, type: 'Step', name: m.name, work: t('started') + ' ' + fmtN(v) + ' ' + u, by} }
+    } else if (step === 'fuel') {
+      const q = numOf(F.lfq), rd = numOf(F.lfr);
+      if (!(q > 0)) errs.push(flag('lfq', t('req')));
+      if (!F.fp) errs.push(flag('ph_log', t('photoReq'), ['fp']));
+      if (!errs.length) { rec = {step, id: m.id, qty: q, reading: isNaN(rd) ? '' : rd, fp: F.fp}; local = {time: now, type: 'Step', name: m.name, work: '⛽ ' + q + ' L' + (isNaN(rd) ? '' : ' @ ' + fmtN(rd) + ' ' + u), by} }
+    } else if (step === 'hold') {
+      const c = HOLD[F.lhc || 'I'], idle = numOf(F.lidle), bdh = numOf(F.lbdh), ft = F.bft || '', more = String(F.bfault || '').trim();
+      if (F.lhc === 'B') { if (!(bdh > 0)) errs.push(flag('lbdh', t('req'))); if (!ft) errs.push(flag('bft', t('pickOne'))) }
+      if (!errs.length) { rec = {step, id: m.id, cond: c, idle: F.lhc === 'I' && !isNaN(idle) ? idle : '', bdh: F.lhc === 'B' ? bdh : '', why: F.lhc === 'I' ? (F.liwhy || '') : '', fault: F.lhc === 'B' ? [ft, more].filter(Boolean).join(': ') : '', eta: F.lhc === 'B' ? (F.beta || '') : '', bdp: F.bdp || ''}; local = {time: now, type: 'Step', name: m.name, work: '⏸ ' + c + (rec.bdh ? ' ' + rec.bdh + 'h' : '') + (rec.idle ? ' ' + rec.idle + 'h' : '') + (rec.fault ? ' · ' + rec.fault : '') + (rec.why ? ' · ' + rec.why : ''), by} }
+    } else {
+      const {start, end} = readings(), ef = 'lend', hold = st.cond === 'Breakdown' || st.cond === 'Not at site';
+      if (isNaN(start)) errs.push(flag('lst', t('req')));
+      if (isNaN(end)) { errs.push(flag('lend', t('req'))); errs.push(flag('lwk', t('req'))) }
+      else if (!isNaN(start) && end < start) errs.push(flag(ef, t('endLess') + ' (' + fmtN(start) + ')'));
+      else if (m.meter === 'Hour' && !isNaN(start) && end - start > 24) errs.push(flag(ef, t('tooMany')));
+      const act = F.lact || '', place = String(F.lplace || '').trim(), op = opVal();
+      if (!hold && !act) errs.push(flag('lact', t('pickOne')));
+      if (!F.mp) errs.push(flag('ph_log', t('photoReq'), ['mp']));
+      if (!errs.length) { rec = {step: 'close', id: m.id, start: isStarted(m.id) ? '' : start, end, work: [act, place && 'At ' + place].filter(Boolean).join(' · '), operator: op, mp: F.mp}; local = {time: now, type: 'Step', name: m.name, work: '■ ' + t('closedT') + ' ' + fmtN(end) + ' · ' + fmtN(end - start) + ' ' + u + (rec.work ? ' · ' + rec.work : ''), by} }
     }
+    if (rec) { fn = 'saveStep'; rec = {...base, date: iso(new Date()), ...rec} }
   } else if (k === 'fuel') {
-    const qty = numOf(F.fqty), rate = numOf(F.frate);
-    if (!(qty > 0)) errs.push(flag('fqty', t('req')));
-    if (!F.bp) errs.push(flag('ph_fuel', t('photoReq'), ['bp']));
-    if (!errs.length) { fn = 'saveFuel'; rec = {...base, fuel: F.fft, qty, rate: isNaN(rate) ? '' : rate, supp: String(F.fsupp || '').trim(), bill: String(F.fbill || '').trim(), bp: F.bp}; local = {time: now, type: 'Fuel in', ftype: F.fft, recv: qty, by} }
+    const M = matOf(F.imat), q = numOf(F.iqty), rate = numOf(F.irate), rin = F.ikind === 'in', use = String(F.iuse || '').trim();
+    if (!(q > 0)) errs.push(flag('iqty', t('req')));
+    else if (!rin && q > balOf(M.name)) errs.push(flag('iqty', t('notEnough') + ' (' + fmtN(balOf(M.name)) + ' ' + M.unit + ')'));
+    if (rin && !F.bp) errs.push(flag('ph_fuel', t('photoReq'), ['bp']));
+    if (!rin && !use) errs.push(flag('iuse', t('req')));
+    if (!errs.length) { fn = 'saveStock'; rec = {...base, kind: rin ? 'in' : 'out', mat: M.name, unit: M.unit, qty: q, rate: rin && !isNaN(rate) ? rate : '', supp: rin ? String(F.isupp || '').trim() : '', bill: rin ? String(F.ibill || '').trim() : '', use: rin ? '' : use, recvBy: rin ? '' : String(F.iby || '').trim(), bp: rin ? F.bp : ''}; local = {time: now, type: rin ? 'Receive' : 'Issue', mat: M.name, unit: M.unit, qty: q, supp: rec.supp, bill: rec.bill, use, by} }
   } else if (k === 'tank') {
     const meas = numOf(F.tmeas);
     if (!(meas >= 0)) errs.push(flag('tmeas', t('req')));
@@ -845,6 +1096,9 @@ async function save(k) {
     const ft = F.bft || '', more = String(F.bfault || '').trim();
     if (!ft) errs.push(flag('bft', t('pickOne'))); else if (ft === 'Other' && !more) errs.push(flag('bfault', t('req')));
     if (!errs.length) { const m = D.machines.find(x => x.id === F.bm); fn = 'saveBreakdown'; rec = {...base, id: F.bm, fault: [ft, more].filter(Boolean).join(': '), eta: F.beta || '', bdp: F.bdp || ''}; local = {time: now, type: 'Breakdown', id: m.id, name: m.name, cond: 'Breakdown', work: rec.fault + (rec.eta ? ' · repair expected ' + rec.eta : ''), by} }
+  } else if (k === 'man') {
+    MPK.forEach(([x]) => { if (String(F['hr_' + x] ?? '').trim() === '') errs.push(flag('hr_' + x, t('req'))) });
+    if (!errs.length) { const man = manRec(); fn = 'saveMan'; rec = {...base, date: iso(new Date()), man}; local = {time: now, type: 'Manpower', man, by} }
   } else if (k === 'svc') {
     const cost = numOf(F.scost), mr = numOf(F.smeter);
     if (!F.sdate) errs.push(flag('sdate', t('req')));
@@ -853,7 +1107,7 @@ async function save(k) {
     if (!F.sp) errs.push(flag('ph_svc', t('photoReq'), ['sp']));
     if (!errs.length) { const m = D.machines.find(x => x.id === F.sm); fn = 'saveService'; rec = {...base, id: F.sm, date: F.sdate, stype: F.stype, details: String(F.sdet || '').trim(), cost, vendor: String(F.svend || '').trim(), bill: String(F.sbill || '').trim(), meter: isNaN(mr) ? '' : mr, sp: F.sp}; local = {time: now, type: 'Service', id: m.id, name: m.name, stype: rec.stype, work: rec.details, cost, vendor: rec.vendor, sdate: rec.date, by} }
   }
-  if (errs.length) { toast(t('fix')); $('#sec_' + k).classList.add('err'); const f = errs.find(Boolean); if (f) f.scrollIntoView({behavior: 'smooth', block: 'center'}); return }
+  if (errs.length) { toast(t('fix')); $('#sec_' + k).classList.add('blkerr'); const f = errs.find(Boolean); if (f) f.scrollIntoView({behavior: 'smooth', block: 'center'}); return }
   busy[k] = true; const b = $(`[data-save="${k}"]`); if (b) { b.disabled = true; b.innerHTML = `<span class="spin"></span>${t('saving')}` }
   let queued = false;
   try { await call(fn, rec) }
@@ -867,16 +1121,21 @@ async function save(k) {
   afterSave(k, rec, local, queued);
 }
 function afterSave(k, rec, local, queued) {
+  let nextStep = '';
   if (k === 'log') {
-    const m = curM(); D.logged[rec.date + '|' + rec.id] = 1; if (rec.date === iso(new Date())) m.last = rec.end;
-    D.stock[m.fuel] = (+D.stock[m.fuel] || 0) - rec.fuel;
-    const op = String(F.lop || '').trim(); if (op) { store.set(KEY + 'op_' + m.id, op); remember('ops', op) }
+    const m = curM(), T = iso(new Date()); D.st = D.st || {}; const st = D.st[m.id] = D.st[m.id] || {};
+    if (rec.step === 'start') { st.start = rec.start; st.startAt = local.time; st.cond = st.cond || 'Working' }
+    if (rec.step === 'fuel') { if (!isStarted(m.id) && hasLastR(m)) { st.start = m.last; st.startAt = local.time } st.fuel = (+st.fuel || 0) + rec.qty; D.stock[m.fuel] = (+D.stock[m.fuel] || 0) - rec.qty; D.moves = D.moves || {}; const x = D.moves[m.fuel] = D.moves[m.fuel] || {in: 0, out: 0}; x.out += rec.qty }
+    if (rec.step === 'hold') { st.cond = rec.cond; st.idle = rec.idle; st.bdh = rec.bdh; st.note = rec.fault || rec.why || '' }
+    if (rec.step === 'close') { if (rec.start !== '') st.start = rec.start; st.end = rec.end; st.worked = +(rec.end - (+st.start)).toFixed(1); D.logged[T + '|' + m.id] = 1; m.last = rec.end; if (rec.operator) { if (rec.operator === m.op) m.opDays = (+m.opDays || 0) + 1; else { m.op = rec.operator; m.opDays = 1 } } }
+    if (rec.step === 'start' || rec.step === 'close') { SEC_IDS.log.forEach(id => delete F[id]); F.lm = pendingFirst(rec.step === 'start') }
+    else { nextStep = rec.step; SEC_IDS.log.forEach(id => delete F[id]); F.lstep = nextStep === 'fuel' || nextStep === 'hold' ? 'close' : '' }
   }
-  if (k === 'fuel') { D.stock[rec.fuel] = (+(D.stock[rec.fuel] ?? 0)) + rec.qty; remember('supps', rec.supp); if (rec.rate > 0) store.set(KEY + 'rate_' + rec.fuel, rec.rate) }
+  if (k === 'fuel') { D.moves = D.moves || {}; const x = D.moves[rec.mat] = D.moves[rec.mat] || {in: 0, out: 0}; if (rec.kind === 'in') { x.in += rec.qty; D.stock[rec.mat] = balOf(rec.mat) + rec.qty; remember('supps', rec.supp); if (rec.rate > 0) store.set(KEY + 'rate_' + rec.mat, rec.rate) } else { x.out += rec.qty; D.stock[rec.mat] = +(balOf(rec.mat) - rec.qty).toFixed(2); remember('uses', rec.use) } }
   if (k === 'svc') remember('vends', rec.vendor);
-  SEC_IDS[k].forEach(id => delete F[id]);
-  if (k === 'log') { delete F.lday; F.lm = pendingFirst() }
-  if (k === 'fuel') delete F.frate;
+  if (k === 'man') { D.man = D.man || {}; D.man.today = {...rec.man, at: local.time}; remember('works', rec.man.skw); remember('works', rec.man.unw) }
+  if (k !== 'log') SEC_IDS[k].forEach(id => delete F[id]);
+  if (k === 'fuel') delete F.irate;
   if (D.day === iso(new Date())) D.entries.unshift(local);
   drawHello(); drawSec(k); drawSec('list');
   if (k === 'svc' && D.services) D.services.unshift({...local, sdate: rec.date});
@@ -909,17 +1168,19 @@ document.addEventListener('click', e => {
   if (b.id === 'reload') { R = null; return vCeo() }
   if (b.dataset.site) { mode = 'site'; siteCode = b.dataset.site; store.set(KEY + 'mode', mode); store.set(KEY + 'site', siteCode); F = {}; D = null; window.scrollTo(0, 0); return vCeo() }
   if (b.dataset.jump) { const s = $('#sec_' + b.dataset.jump); if (s) s.scrollIntoView({behavior: 'smooth', block: 'start'}); return }
+  if (b.id === 'thxok') { b.closest('.thx')?.remove(); return }
   if (b.id === 'flush') return flush(true);
   if (!D) return;
   if (b.dataset.chip) { const id = b.dataset.chip, inp = $('#' + id); F[id] = b.dataset.v; if (inp) { inp.value = b.dataset.v; inp.closest('.field')?.classList.remove('bad'); $('#e_' + id)?.classList.remove('show') } b.parentNode.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === b)); return afterDraw() }
   const s = b.closest('[data-seg]');
   if (s) {
     const id = s.dataset.seg; F[id] = b.dataset.v; s.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
-    if (id === 'lcond' || id === 'lrm') drawSec('log');
-    if (id === 'fft') { F.frate = store.get(KEY + 'rate_' + F.fft, ''); drawSec('fuel') }
+    if (id === 'lcond' || id === 'lrm' || id === 'lstep' || id === 'lhc') drawSec('log');
+    if (id === 'ikind') { delete F.irate; drawSec('fuel') }
     if (id === 'tft') drawSec('tank');
     return;
   }
+  if (b.id === 'sendall') { grabGps(); return sendAll() }
   if (b.dataset.save) { grabGps(); return save(b.dataset.save) }
 });
 document.addEventListener('input', e => {
@@ -931,6 +1192,15 @@ document.addEventListener('input', e => {
     el.closest('.blk').querySelectorAll(`.chip[data-chip="${id}"]`).forEach(x => x.classList.toggle('on', x.dataset.v === v));
   }
   F[id] = el.value;
+  if (id.startsWith('hr_')) { const tt = $('#hrtot'); if (tt) tt.textContent = MPK.reduce((a, [k]) => a + (numOf(F['hr_' + k]) || 0), 0) }
+  if ((id === 'lend' || id === 'lwk' || id === 'lst') && curM()) {
+    const m = curM(), s0 = startOf(m), st = isNaN(s0) ? numOf(F.lst) : s0;
+    if (!isNaN(st)) {
+      if (id === 'lend' || id === 'lst') { const e = numOf(F.lend); F.lwk = isNaN(e) || e < st ? '' : String(+(e - st).toFixed(1)); const w = $('#lwk'); if (w) w.value = F.lwk }
+      if (id === 'lwk') { const w = numOf(F.lwk); F.lend = isNaN(w) || w < 0 ? '' : String(+(st + w).toFixed(1)); const e = $('#lend'); if (e) e.value = F.lend }
+      ['lend', 'lwk'].forEach(k => { $('#w_' + k)?.classList.remove('bad'); $('#e_' + k)?.classList.remove('show') });
+    }
+  }
   const f = el.closest('.field.bad'); if (f) { f.classList.remove('bad'); $('#e_' + id)?.classList.remove('show') }
   afterDraw();
 });
@@ -939,7 +1209,9 @@ document.addEventListener('change', async e => {
   if (id === 'cday' && el.value) { ceoDate = el.value; return vCeo() }
   if (id === 'psite') { siteCode = el.value; store.set(KEY + 'site', siteCode); F = {}; D = null; return vCeo() }
   if (!D) return;
+  if (id === 'imat') { F.imat = el.value; delete F.irate; return drawSec('fuel') }
   if (id === 'lm') { SEC_IDS.log.forEach(x => delete F[x]); F.lm = el.value; return drawSec('log') }
+  if (id === 'lopsel') { F.lopsel = el.value; drawSec('log'); if (el.value === '__new') setTimeout(() => $('#lopNew')?.focus(), 50); return }
   if (id && el.closest('.blk') && !el.dataset.ph) {
     F[id] = el.value; const f = $('#w_' + id); if (f) { f.classList.remove('bad'); $('#e_' + id)?.classList.remove('show') }
     if (id === 'bft') { const tg = $('#bmoreTag'); if (tg) tg.textContent = el.value === 'Other' ? t('needed') : t('optional') }
@@ -953,6 +1225,12 @@ document.addEventListener('change', async e => {
     box.innerHTML = `<img src="${F[n]}" alt=""><span class="tick">${I.check}</span><span class="retake">${t('retake')}</span><input type="file" accept="image/*" capture="environment" data-ph="${n}">`;
     const blk = box.closest('.blk'), em = blk && blk.querySelector('.emsg[id^="e_ph_"]'); if (em && !blk.querySelector('.ph.bad')) em.classList.remove('show');
   } catch (er) { toast('Photo could not be read – try again') }
+});
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || !e.target.closest || !e.target.closest('.blk') || e.target.tagName === 'TEXTAREA') return;
+  const all = [...e.target.closest('.blk').querySelectorAll('input:not([type=file]),select')].filter(x => x.offsetParent);
+  const i = all.indexOf(e.target); if (i < 0) return; e.preventDefault();
+  if (all[i + 1]) all[i + 1].focus(); else e.target.blur();
 });
 document.addEventListener('focusin', e => { if (e.target.classList && e.target.classList.contains('bignum')) setTimeout(() => { try { e.target.select() } catch (er) {} }, 0) });
 window.addEventListener('online', () => { netLine(); flush() });
