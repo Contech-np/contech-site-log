@@ -313,7 +313,7 @@ function dateLine(d) { const b = toBS(d), ad = d.toLocaleDateString('en-GB', {we
 const MOCK = (() => {
   const T = iso(new Date()), Y = isoAdd(T, -1);
   const db = {
-    projects: [{code: 'PRJ001', name: 'Siraha Pkg 10 – Jamadah–Lagadi–Gadayani Road', active: 'Yes', diesel: 438, petrol: 16.5}, {code: 'PRJ002', name: 'Suketar–Deurali–Kaphlepati Road', active: 'Yes', diesel: 910, petrol: 40}, {code: 'PRJ003', name: 'Sindhulimadi–Udaypur–Katari Road', active: 'Yes', diesel: 260, petrol: 22}, {code: 'PRJ004', name: 'Mirchaiya–Katari–Ghurmi Road', active: 'Yes', diesel: 120, petrol: 8}],
+    projects: [{code: 'PRJ001', name: 'Siraha Pkg 10 – Jamadah–Lagadi–Gadayani Road', short: 'Siraha Pkg 10', active: 'Yes', diesel: 438, petrol: 16.5}, {code: 'PRJ002', name: 'Suketar–Deurali–Kaphlepati Road', short: 'Suketar Road', active: 'Yes', diesel: 910, petrol: 40}, {code: 'PRJ003', name: 'Sindhulimadi–Udaypur–Katari Road', short: 'Sindhulimadi Road', active: 'Yes', diesel: 260, petrol: 22}, {code: 'PRJ004', name: 'Mirchaiya–Katari–Ghurmi Road', short: 'Mirchaiya Road', active: 'Yes', diesel: 120, petrol: 8}],
     users: [{u: 'CEO', pin: '0000', name: 'Prakash Bohara', role: 'CEO', project: 'ALL', active: 'Yes'}, {u: 'PRJ001-1', pin: '1234', name: 'Ram Yadav', role: 'Site', project: 'PRJ001', active: 'Yes', last: ''}, {u: 'PRJ001-2', pin: '5521', name: 'Sita Mahato', role: 'Site', project: 'PRJ001', active: 'Yes', last: ''}, {u: 'PRJ002-1', pin: '7788', name: 'Hari Gurung', role: 'Site', project: 'PRJ002', active: 'Yes', last: ''}, {u: 'PRJ003-1', pin: '4410', name: 'Bikash Chaudhary', role: 'Site', project: 'PRJ003', active: 'Yes', last: ''}],
     machines: [], days: {}
   };
@@ -340,7 +340,7 @@ const MOCK = (() => {
     const rows = db.days[d] || [], closed = d < T;
     const sites = db.projects.filter(p => p.active === 'Yes').map(p => {
       const ms = db.machines.filter(m => m.project === p.code && m.active === 'Yes'), mine = rows.filter(r => r.prj === p.code);
-      const s = {code: p.code, name: p.name, machines: ms.length, logged: 0, hrs: 0, km: 0, idle: 0, bdh: 0, fuel: 0, recv: 0, fuelAlerts: 0, dip: '', entries: mine.length, last: '', alerts: [], down: 0, downNames: [], users: db.users.filter(u => u.project === p.code && u.active === 'Yes').length};
+      const s = {code: p.code, name: p.name, short: p.short, machines: ms.length, logged: 0, hrs: 0, km: 0, idle: 0, bdh: 0, fuel: 0, recv: 0, fuelAlerts: 0, dip: '', entries: mine.length, last: '', alerts: [], down: 0, downNames: [], users: db.users.filter(u => u.project === p.code && u.active === 'Yes').length};
       const down = {}, lid = {}; let fH = 0, hF = 0;
       mine.forEach(r => { if (r.time > s.last) s.last = r.time;
         if (r.type === 'Log') { s.logged++; lid[r.id] = 1; if (r.meter === 'Km') s.km += r.worked; else { s.hrs += r.worked; s.idle += +r.idle || 0; if (r.fuel > 0 && r.worked > 0) { fH += r.fuel; hF += r.worked } } s.bdh += +r.bdh || 0; s.fuel += r.fuel; if (r.cond === 'Breakdown' || r.bdh > 0) down[r.id] = r.name; if (r.check && r.check !== 'Normal') { s.fuelAlerts++; s.alerts.push({sev: 'Watch', kind: 'Fuel', text: `${r.name} (${r.id}): fuel ${r.check}` + (r.eff !== '' ? ` – ${r.eff} ${r.meter === 'Km' ? 'km/L' : 'L/hr'}` : ` – ${r.fuel} L`)}) } }
@@ -364,22 +364,22 @@ const MOCK = (() => {
     return {date: d, closed, tot, sites, auto, today: T};
   };
   const AI = {date: Y, text: 'Yesterday 3 of 4 sites reported. Work was steady on Siraha Pkg 10 and Suketar Road (23 machine-hours, 322 km). The main problem is Sindhulimadi–Udaypur–Katari: the 14 t excavator has been down since yesterday afternoon with a broken track chain, so excavation there has stopped – please confirm the spare-part dispatch from Kathmandu today. Suketar Road\'s excavator burned 20 L/hr against a normal 12–17 L/hr; ask the site in-charge to check the fuel slip and meter photo. Mirchaiya–Katari–Ghurmi sent nothing – call the site in-charge before 10 am.\n\nDecisions for you: (1) approve the track chain purchase for PRJ003, (2) ask for a fuel explanation from PRJ002.', at: '07:20'};
-  const me = a => { const u = db.users.find(x => x.u === String(a.u || '').toUpperCase() && x.pin === String(a.p || '')); if (!u) throw new Error('LOGIN: Wrong username or PIN'); if (u.active !== 'Yes') throw new Error('LOGIN: This username is switched off. Ask the CEO.'); return u };
+  const me = (a, arg) => { const u = db.users.find(x => x.u === String(a.u || '').toUpperCase() && x.pin === String(a.p || '')); if (!u) throw new Error('LOGIN: Wrong username or PIN'); if (u.active !== 'Yes') throw new Error('LOGIN: This username is switched off. Ask the CEO.'); if (u.role === 'CEO' && arg && arg.as) return {...u, project: arg.as, name: u.name + ' (CEO)'}; return u };
   const prj = c => db.projects.find(p => p.code === c);
   const admin = () => ({projects: db.projects.map(p => ({...p})), users: db.users.filter(u => u.role !== 'CEO').map(u => ({...u})), machines: db.machines.map(m => ({...m}))});
   const pin = () => String(1000 + Math.floor(Math.random() * 9000));
   return {
     login: (a, au) => { const u = me(au); u.last = 'now'; return {u: u.u, name: u.name, role: u.role, project: u.project, pname: u.role === 'CEO' ? 'All projects' : prj(u.project).name} },
-    init: (a, au) => { const u = me(au), p = prj(u.project), logged = {}; [T, Y].forEach(d => (db.days[d] || []).forEach(r => { if (r.prj === u.project && r.type === 'Log') logged[d + '|' + r.id] = 1 }));
-      return {project: p.code, pname: p.name, name: u.name, u: u.u, machines: db.machines.filter(m => m.project === p.code && m.active === 'Yes').map(m => ({...m})), logged, entries: (db.days[T] || []).filter(r => r.prj === p.code).slice().reverse(), stock: {Diesel: p.diesel, Petrol: p.petrol}, today: T} },
-    saveLog: (r, au) => { const u = me(au), m = db.machines.find(x => x.project === u.project && x.id === r.id); if ((db.days[r.date] || []).some(x => x.prj === u.project && x.type === 'Log' && x.id === r.id)) throw new Error('Already logged for this date. Ask the office to correct it.'); log(r.date, u.project, r.id, +(r.end - r.start).toFixed(1), +r.fuel || 0, r.cond, r.idle, r.bdh, u.name, new Date().toTimeString().slice(0, 5), r.work); m.last = Math.max(m.last ?? 0, r.end); prj(u.project)[m.fuel === 'Petrol' ? 'petrol' : 'diesel'] -= +r.fuel || 0; return {ok: true} },
-    saveFuel: (r, au) => { const u = me(au); day(T).push({time: new Date().toTimeString().slice(0, 5), prj: u.project, type: 'Fuel in', ftype: r.fuel, recv: r.qty, by: u.name}); prj(u.project)[r.fuel === 'Petrol' ? 'petrol' : 'diesel'] += r.qty; return {ok: true} },
-    saveDip: (r, au) => { const u = me(au), p = prj(u.project), b = r.fuel === 'Petrol' ? p.petrol : p.diesel; day(T).push({time: new Date().toTimeString().slice(0, 5), prj: u.project, type: 'Tank check', ftype: r.fuel, meas: r.meas, diff: +(r.meas - b).toFixed(1), by: u.name}); return {ok: true} },
-    saveBreakdown: (r, au) => { const u = me(au), m = db.machines.find(x => x.project === u.project && x.id === r.id); day(T).push({time: new Date().toTimeString().slice(0, 5), prj: u.project, type: 'Breakdown', id: m.id, name: m.name, cond: 'Breakdown', work: r.fault + (r.eta ? ' · repair expected ' + r.eta : ''), by: u.name}); return {ok: true} },
+    init: (a, au) => { const u = me(au, a), p = prj(u.project), logged = {}; [T, Y].forEach(d => (db.days[d] || []).forEach(r => { if (r.prj === u.project && r.type === 'Log') logged[d + '|' + r.id] = 1 }));
+      return {project: p.code, pname: p.name, short: p.short, name: u.name, u: u.u, machines: db.machines.filter(m => m.project === p.code && m.active === 'Yes').map(m => ({...m})), logged, entries: (db.days[T] || []).filter(r => r.prj === p.code).slice().reverse(), stock: {Diesel: p.diesel, Petrol: p.petrol}, today: T} },
+    saveLog: (r, au) => { const u = me(au, r), m = db.machines.find(x => x.project === u.project && x.id === r.id); if ((db.days[r.date] || []).some(x => x.prj === u.project && x.type === 'Log' && x.id === r.id)) throw new Error('Already logged for this date. Ask the office to correct it.'); log(r.date, u.project, r.id, +(r.end - r.start).toFixed(1), +r.fuel || 0, r.cond, r.idle, r.bdh, u.name, new Date().toTimeString().slice(0, 5), r.work); m.last = Math.max(m.last ?? 0, r.end); prj(u.project)[m.fuel === 'Petrol' ? 'petrol' : 'diesel'] -= +r.fuel || 0; return {ok: true} },
+    saveFuel: (r, au) => { const u = me(au, r); day(T).push({time: new Date().toTimeString().slice(0, 5), prj: u.project, type: 'Fuel in', ftype: r.fuel, recv: r.qty, by: u.name}); prj(u.project)[r.fuel === 'Petrol' ? 'petrol' : 'diesel'] += r.qty; return {ok: true} },
+    saveDip: (r, au) => { const u = me(au, r), p = prj(u.project), b = r.fuel === 'Petrol' ? p.petrol : p.diesel; day(T).push({time: new Date().toTimeString().slice(0, 5), prj: u.project, type: 'Tank check', ftype: r.fuel, meas: r.meas, diff: +(r.meas - b).toFixed(1), by: u.name}); return {ok: true} },
+    saveBreakdown: (r, au) => { const u = me(au, r), m = db.machines.find(x => x.project === u.project && x.id === r.id); day(T).push({time: new Date().toTimeString().slice(0, 5), prj: u.project, type: 'Breakdown', id: m.id, name: m.name, cond: 'Breakdown', work: r.fault + (r.eta ? ' · repair expected ' + r.eta : ''), by: u.name}); return {ok: true} },
     ceoHome: (a, au) => { me(au); const R = compute(a.date || T); R.ai = AI; return R },
     projectDay: (a, au) => { me(au); const p = prj(a.code); return {code: p.code, name: p.name, date: a.date, entries: (db.days[a.date] || []).filter(r => r.prj === a.code).slice().reverse(), stock: {Diesel: p.diesel, Petrol: p.petrol}} },
     admin: (a, au) => { me(au); return admin() },
-    addProject: (a, au) => { me(au); const c = String(a.code || '').trim().toUpperCase(); if (!/^[A-Z0-9]{2,8}$/.test(c)) throw new Error('Project code: 2–8 letters/numbers, no spaces (e.g. PRJ005)'); if (prj(c)) throw new Error('Code ' + c + ' already used'); if (!a.name) throw new Error('Project name missing'); db.projects.push({code: c, name: a.name, loc: a.loc, incharge: a.incharge, active: 'Yes', diesel: +a.diesel || 0, petrol: +a.petrol || 0}); return admin() },
+    addProject: (a, au) => { me(au); const c = String(a.code || '').trim().toUpperCase(); if (!/^[A-Z0-9]{2,8}$/.test(c)) throw new Error('Project code: 2–8 letters/numbers, no spaces (e.g. PRJ005)'); if (prj(c)) throw new Error('Code ' + c + ' already used'); if (!a.name) throw new Error('Project name missing'); db.projects.push({code: c, name: a.name, short: a.short || a.name.split(/\s+[–-]\s+/)[0], loc: a.loc, incharge: a.incharge, active: 'Yes', diesel: +a.diesel || 0, petrol: +a.petrol || 0}); return admin() },
     setProject: (a, au) => { me(au); prj(a.code).active = a.active; return admin() },
     addUser: (a, au) => { me(au); const p = prj(a.project); if (!p) throw new Error('Choose a project'); if (!a.name) throw new Error('Write the staff name'); const mine = db.users.filter(u => u.project === p.code); if (mine.filter(u => u.active === 'Yes').length >= 5) throw new Error('This site already has 5 users. Switch one off first.'); let n = 1, ex; for (; n <= 5; n++) { ex = mine.find(u => u.u === p.code + '-' + n); if (!ex || ex.active !== 'Yes') break } const nu = {u: p.code + '-' + n, pin: pin(), name: a.name, role: 'Site', project: p.code, active: 'Yes', last: ''}; if (ex) Object.assign(ex, nu); else db.users.push(nu); return {...nu, pname: p.name, admin: admin()} },
     setUser: (a, au) => { me(au); const x = db.users.find(u => u.u === a.u); if (a.active === 'Yes' && db.users.filter(u => u.project === x.project && u.active === 'Yes').length >= 5) throw new Error('Site already has 5 active users'); x.active = a.active; return admin() },
@@ -390,8 +390,10 @@ const MOCK = (() => {
 })();
 
 const auth = () => store.get(KEY + 'auth', null);
+const SITE_FNS = ['init', 'saveLog', 'saveFuel', 'saveDip', 'saveBreakdown'];
 const call = (fn, arg = {}) => new Promise((res, rej) => {
   const au = auth() || {};
+  if (ME && ME.role === 'CEO' && asP && SITE_FNS.includes(fn) && arg.as === undefined) arg = {...arg, as: asP};
   if (API) fetch(API, {method: 'POST', body: JSON.stringify({fn, arg, auth: au}), redirect: 'follow'})
     .then(r => r.json()).then(j => j.ok ? res(j.data) : rej(new Error(j.error))).catch(rej);
   else setTimeout(() => { try { res(JSON.parse(JSON.stringify(MOCK[fn](arg, au)))) } catch (e) { rej(e) } }, 350);
@@ -426,6 +428,7 @@ const micon = c => MI[c] || MI['Heavy machine'];
 
 /* ================= state ================= */
 let D = null, ME = store.get(KEY + 'me', null), view = 'login', cur = null, F = {}, busy = false, filter = 'pending', q = '';
+let asP = store.get(KEY + 'as', null), CP = store.get(KEY + 'cp', []);
 let R = null, ceoDate = null, AD = null, site = null, newU = null, mProj = '', lastFn = null;
 const queue = () => store.get(KEY + 'queue', []);
 const loggedOn = (id, d) => D && D.logged[d + '|' + id];
@@ -434,6 +437,8 @@ const unitOf = m => m.meter === 'Hour' ? t('hrs') : t('km');
 const initials = s => String(s || '?').trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
 const fmtN = n => (n === '' || n == null || isNaN(n)) ? '—' : (Math.round(n * 10) / 10).toLocaleString('en-IN');
 const isCEO = () => ME && ME.role === 'CEO';
+const brief = p => p ? `${p.code} (${p.short || String(p.name || '').split(/\s+[–-]\s+/)[0]})` : '';
+const projOpts = (list, sel, first) => (first ? `<option value="">${first}</option>` : '') + list.map(p => `<option value="${esc(p.code)}" ${p.code === sel ? 'selected' : ''}>${esc(brief(p))}</option>`).join('');
 
 function toast(msg) { const el = $('#toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 2800) }
 function header(title, sub, back) {
@@ -473,7 +478,7 @@ async function doLogin() {
   try { ME = await call('login'); store.set(KEY + 'me', ME); store.set(KEY + 'lastU', u); boot() }
   catch (e) { store.del(KEY + 'auth'); vLogin(String(e.message || e).replace(/^LOGIN:\s*/, '')) }
 }
-function logout() { $('#toast').classList.remove('show'); store.del(KEY + 'auth'); store.del(KEY + 'me'); ME = null; D = null; R = null; AD = null; vLogin() }
+function logout() { $('#toast').classList.remove('show'); asP = null; store.del(KEY + 'as'); store.del(KEY + 'auth'); store.del(KEY + 'me'); ME = null; D = null; R = null; AD = null; vLogin() }
 function failed(e) {
   const m = String(e && e.message || e);
   if (/^LOGIN:/.test(m)) { logout(); vLogin(m.replace(/^LOGIN:\s*/, '')); return true }
@@ -487,12 +492,13 @@ function loadErr(e, again) {
 
 /* ================= SITE views ================= */
 function vHome() {
-  header(D.pname, D.project + ' · ' + dateLine(new Date()), false);
+  header(isCEO() ? brief({code: D.project, short: D.short, name: D.pname}) : D.pname, (isCEO() ? 'CEO view · ' : D.project + ' · ') + dateLine(new Date()), isCEO());
   const ms = D.machines, done = ms.filter(m => loggedToday(m.id)), pend = ms.filter(m => !loggedToday(m.id));
   const n = done.length, tot = ms.length, pct = tot ? Math.round(n / tot * 100) : 0, qn = queue().length;
   $('#app').innerHTML = demoHint()
+  + (isCEO() ? `<div class="card" style="background:var(--brand2);border-color:var(--line2)"><label class="lbl" for="openp">Project (CEO view)</label><div class="field"><select id="openp">${projOpts(CP, D.project)}</select></div><p class="hint">Entries you save here are recorded as ${esc(D.name)}.</p><button class="btn sec" id="toceo" style="width:100%;margin-top:10px">${I.grid}Back to all sites</button></div>` : '')
   + (qn ? `<div class="banner">${I.warn.replace('<svg', '<svg width="22" height="22"')}<span>${qn} ${t('waiting')}</span><button id="flush">${t('sendNow')}</button></div>` : '')
-  + `<div class="card"><div class="hello"><span class="avatar">${esc(initials(D.name))}</span><div style="flex:1"><b>${t('hello')}, ${esc(D.name)}</b><p class="sub">${esc(D.u)} · ${esc(D.project)}</p></div><button class="btn sec sm" id="lo">${t('logout')}</button></div>
+  + `<div class="card"><div class="hello"><span class="avatar">${esc(initials(D.name))}</span><div style="flex:1"><b>${t('hello')}, ${esc(D.name)}</b><p class="sub">${esc(D.u)} · ${esc(D.project)}</p></div>${isCEO() ? '' : `<button class="btn sec sm" id="lo">${t('logout')}</button>`}</div>
      <div class="prog"><div class="row"><div class="big num">${n}<span> / ${tot} ${t('logged')}</span></div><b style="color:${pend.length ? 'var(--warn)' : 'var(--ok)'}">${pend.length ? pend.length + ' ' + t('left') : '✓ ' + t('allDone')}</b></div>
      <div class="meter ${pct === 100 ? 'full' : ''}"><i style="width:${pct}%"></i></div></div></div>
    <div class="acts">
@@ -633,7 +639,9 @@ function drawCeo() {
   const alerts = []; R.sites.forEach(s => s.alerts.forEach(a => alerts.push({...a, site: s})));
   alerts.sort((a, b) => (a.sev === 'Action' ? 0 : 1) - (b.sev === 'Action' ? 0 : 1));
   const ai = R.ai;
+  CP = R.sites.map(s => ({code: s.code, name: s.name, short: s.short}));
   $('#app').innerHTML = demoHint() + `
+   <div class="field" style="margin-bottom:12px"><select id="openp" aria-label="Open a project">${projOpts(CP, '', 'Open a project…')}</select></div>
    <div class="seg three" style="margin-bottom:12px"><button data-day="${T}" class="${ceoDate === T ? 'on' : ''}">Today</button><button data-day="${Y}" class="${ceoDate === Y ? 'on' : ''}">Yesterday</button><div class="field"><input id="cday" type="date" value="${esc(ceoDate)}" max="${T}" aria-label="Pick a day" style="min-height:54px;font-size:.85rem;padding:8px 6px"></div></div>
    <div class="headline">${esc(head)}</div>
    <div class="lights"><span class="light"><i style="background:var(--bad)"></i>${tt.red} Red</span><span class="light"><i style="background:#F59F00"></i>${tt.amber} Amber</span><span class="light"><i style="background:var(--ok)"></i>${tt.green} Green</span><button class="btn sec sm" id="reload" style="margin-left:auto">Refresh</button></div>
@@ -660,13 +668,13 @@ function siteCard(s) {
   if (s.machines && !s.entries) chips.push(`<span class="pill p-pend">No report</span>`);
   else if (s.notLogged) chips.push(`<span class="pill p-mute">${s.notLogged} not logged</span>`);
   if (!s.machines) chips.push(`<span class="pill p-mute">Add machines</span>`);
-  return `<button class="site" data-site="${esc(s.code)}"><span class="st s-${s.status}"></span><span class="bd"><b>${esc(s.name)}</b><small>${esc(s.code)} · ${s.users ?? 0} staff · last entry ${esc(s.last || '—')}</small>
+  return `<button class="site" data-site="${esc(s.code)}"><span class="st s-${s.status}"></span><span class="bd"><b>${esc(brief(s))}</b><small>${esc(s.name)} · ${s.users ?? 0} staff · last entry ${esc(s.last || '—')}</small>
     <span class="nums"><span>${s.logged}/${s.machines} logged</span><span>${fmtN(s.hrs)} h</span>${s.km ? `<span>${fmtN(s.km)} km</span>` : ''}<span>${fmtN(s.fuel)} L</span>${s.lph !== '' ? `<span>${s.lph} L/hr</span>` : ''}${s.avail !== '' ? `<span>${s.avail}% avail.</span>` : ''}</span>
     ${chips.length ? `<span class="chips">${chips.join('')}</span>` : ''}</span><span class="chev">${I.chev}</span></button>`;
 }
 async function vSite(code) {
   view = 'site'; const s = R.sites.find(x => x.code === code) || {code, name: code};
-  header(s.name, code + ' · ' + dateLine(new Date(ceoDate + 'T12:00:00')), true); tabs('ceo'); loading();
+  header(brief(s), dateLine(new Date(ceoDate + 'T12:00:00')), true); tabs('ceo'); loading();
   try { site = await call('projectDay', {code, date: ceoDate}) } catch (e) { return loadErr(e, () => vSite(code)) }
   if (view !== 'site') return;
   $('#app').innerHTML = `<div class="kpis">
@@ -680,6 +688,13 @@ async function vSite(code) {
    <div class="card">${site.entries.length ? site.entries.map(entRow).join('') : '<div class="empty">Nothing sent for this day</div>'}</div>`;
 }
 
+async function openProject(code) {
+  if (!code) return;
+  asP = code; store.set(KEY + 'as', code); store.set(KEY + 'cp', CP);
+  header(brief(CP.find(p => p.code === code) || {code}), 'CEO view', true); bar(''); loading();
+  try { D = await call('init', {as: code}); go('home') } catch (e) { loadErr(e, () => openProject(code)) }
+}
+function toCeo() { asP = null; store.del(KEY + 'as'); D = null; vCeo() }
 async function getAdmin(force) { if (!AD || force) AD = await call('admin'); return AD }
 async function vStaff() {
   view = 'staff'; header('Staff logins', 'Up to 5 per site · only you can add', false); tabs('staff');
@@ -694,11 +709,11 @@ function drawStaff() {
       <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap"><a class="btn pri" style="flex:1" href="https://wa.me/?text=${encodeURIComponent(shareText(newU))}" target="_blank" rel="noopener">${I.wa}WhatsApp draft</a><button class="btn sec" style="flex:1" id="cpy">Copy</button></div>
       <p class="hint">The draft opens in WhatsApp – choose the person and tap send yourself.</p></div>` : '')
    + `<details class="fold card" ${ps.length && !newU ? 'open' : ''}><summary><span>${I.plus.replace('<svg', '<svg width="20" height="20" style="vertical-align:-4px"')} Add a site user</span></summary>
-      <label class="lbl" for="nup">Site</label><div class="field"><select id="nup">${ps.map(p => `<option value="${esc(p.code)}">${esc(p.code)} – ${esc(p.name)} (${AD.users.filter(u => u.project === p.code && u.active === 'Yes').length}/5)</option>`).join('')}</select></div>
+      <label class="lbl" for="nup">Site</label><div class="field"><select id="nup">${ps.map(p => `<option value="${esc(p.code)}">${esc(brief(p))} · ${AD.users.filter(u => u.project === p.code && u.active === 'Yes').length}/5</option>`).join('')}</select></div>
       <label class="lbl" for="nun">Staff full name</label><div class="field"><input id="nun" type="text" placeholder="e.g. Ram Yadav (store keeper)"></div>
       <p class="hint">Username is made from the project code (PRJ001-1 … PRJ001-5). PIN is made automatically.</p>
       <button class="btn pri" id="adduser" style="width:100%;margin-top:12px">${I.plus}Create login</button></details>`
-   + ps.map(p => { const us = AD.users.filter(u => u.project === p.code); return `<div class="prjhead"><b>${esc(p.code)} · ${esc(p.name)}</b><span class="pill p-y">${us.filter(u => u.active === 'Yes').length}/5</span></div>
+   + ps.map(p => { const us = AD.users.filter(u => u.project === p.code); return `<div class="prjhead"><b>${esc(brief(p))}</b><span class="pill p-y">${us.filter(u => u.active === 'Yes').length}/5</span></div>
       <div class="card" style="margin-top:8px">${us.length ? us.map(u => `<div class="urow"><span class="avatar" style="width:40px;height:40px;font-size:.9rem">${esc(initials(u.name))}</span><span class="who"><b>${esc(u.u)}</b><small>${esc(u.name)}${u.last ? ' · last in ' + esc(u.last) : ''}</small></span>
         <button class="pinbox" data-pin="${esc(u.u)}" aria-label="Show PIN">••••</button><button class="sw ${u.active === 'Yes' ? 'on' : 'off'}" data-uact="${esc(u.u)}">${u.active === 'Yes' ? 'On' : 'Off'}</button><button class="sw off" data-npin="${esc(u.u)}">New PIN</button></div>`).join('') : '<div class="empty">No users yet</div>'}</div>` }).join('')
    + `<button class="btn sec" id="lo" style="width:100%;margin:8px 0 20px">${I.out}Log out</button>`;
@@ -712,16 +727,17 @@ function drawSetup() {
   mProj = mProj || (AD.projects[0] && AD.projects[0].code) || '';
   const ms = AD.machines.filter(m => m.project === mProj);
   $('#app').innerHTML = demoHint() + `<div class="h">Projects <small>${AD.projects.length}</small></div>
-   <div class="card">${AD.projects.map(p => `<div class="urow"><span class="who"><b>${esc(p.code)} · ${esc(p.name)}</b><small>${AD.machines.filter(m => m.project === p.code && m.active === 'Yes').length} machines · ${AD.users.filter(u => u.project === p.code && u.active === 'Yes').length} staff · diesel ${fmtN(p.diesel)} L</small></span><button class="sw ${p.active === 'Yes' ? 'on' : 'off'}" data-pact="${esc(p.code)}">${p.active === 'Yes' ? 'Active' : 'Closed'}</button></div>`).join('') || '<div class="empty">No projects yet</div>'}
+   <div class="card">${AD.projects.map(p => `<div class="urow"><span class="who"><b>${esc(brief(p))}</b><small>${esc(p.name)} · ${AD.machines.filter(m => m.project === p.code && m.active === 'Yes').length} machines · ${AD.users.filter(u => u.project === p.code && u.active === 'Yes').length} staff · diesel ${fmtN(p.diesel)} L</small></span><button class="sw ${p.active === 'Yes' ? 'on' : 'off'}" data-pact="${esc(p.code)}">${p.active === 'Yes' ? 'Active' : 'Closed'}</button></div>`).join('') || '<div class="empty">No projects yet</div>'}
     <details class="fold" style="margin-top:6px"><summary><span>${I.plus.replace('<svg', '<svg width="20" height="20" style="vertical-align:-4px"')} Add a project</span></summary>
       <div class="two"><div><label class="lbl" for="pc">Code</label><div class="field"><input id="pc" class="uname" placeholder="PRJ002" maxlength="8"></div></div><div><label class="lbl" for="pl">Location</label><div class="field"><input id="pl" placeholder="District"></div></div></div>
       <label class="lbl" for="pn">Project name</label><div class="field"><input id="pn" placeholder="e.g. Suketar–Deurali–Kaphlepati Road"></div>
+      <label class="lbl" for="psh">Short name (shown in brackets)</label><div class="field"><input id="psh" maxlength="24" placeholder="e.g. Suketar Road"></div>
       <label class="lbl" for="pi">Site in-charge</label><div class="field"><input id="pi"></div>
       <div class="two"><div><label class="lbl" for="pd">Opening diesel L</label><div class="field"><input id="pd" type="number" inputmode="decimal"></div></div><div><label class="lbl" for="pp">Opening petrol L</label><div class="field"><input id="pp" type="number" inputmode="decimal"></div></div></div>
       <p class="hint">Code becomes the start of each staff username, e.g. PRJ002-1.</p>
       <button class="btn pri" id="addprj" style="width:100%;margin-top:12px">${I.plus}Add project</button></details></div>
    <div class="h" style="margin-top:6px">Machines &amp; vehicles</div>
-   <div class="field" style="margin-bottom:12px"><select id="mp">${AD.projects.map(p => `<option value="${esc(p.code)}" ${p.code === mProj ? 'selected' : ''}>${esc(p.code)} – ${esc(p.name)}</option>`).join('')}</select></div>
+   <div class="field" style="margin-bottom:12px"><select id="mp">${projOpts(AD.projects, mProj)}</select></div>
    <div class="card">${ms.map(m => `<div class="urow"><span class="mic" style="width:42px;height:42px">${micon(m.cat)}</span><span class="who"><b>${esc(m.name)}</b><small>${esc(m.id)} · ${esc(m.fuel)} · ${m.meter === 'Km' ? 'km' : 'hour'} meter · normal ${m.min ?? '—'}–${m.max ?? '—'} ${m.meter === 'Km' ? 'km/L' : 'L/hr'} · last ${fmtN(m.last)}</small></span><button class="sw ${m.active === 'Yes' ? 'on' : 'off'}" data-mact="${esc(m.id)}">${m.active === 'Yes' ? 'On' : 'Off'}</button></div>`).join('') || '<div class="empty">No machines in this project yet</div>'}
     <details class="fold" style="margin-top:6px"><summary><span>${I.plus.replace('<svg', '<svg width="20" height="20" style="vertical-align:-4px"')} Add a machine or vehicle</span></summary>
       <div class="two"><div><label class="lbl" for="mi">ID / number</label><div class="field"><input id="mi" class="uname" placeholder="EXC-01"></div></div><div><label class="lbl" for="mc">Type</label><div class="field"><select id="mc">${CATS.map(c => `<option>${c}</option>`).join('')}</select></div></div></div>
@@ -788,6 +804,7 @@ async function save() {
     if (!errs.length) { const m = D.machines.find(x => x.id === $('#bm').value); fn = 'saveBreakdown'; rec = {...base, id: $('#bm').value, fault, eta: $('#eta').value, bdp: F.bdp || ''}; lines = [[t('whichM'), m ? m.name : rec.id], [t('fault'), fault]] }
   }
   if (errs.length) { toast(t('fix')); const s = errs.find(Boolean); if (s) s.scrollIntoView({behavior: 'smooth', block: 'start'}); return }
+  if (isCEO() && asP) rec.as = asP;
   busy = true; const b = $('#save'); b.disabled = true; b.innerHTML = `<span class="spin"></span>${t('saving')}`; lastFn = fn;
   try {
     await call(fn, rec);
@@ -821,14 +838,15 @@ document.addEventListener('submit', e => { e.preventDefault(); if (e.target.id =
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && view === 'login' && (e.target.id === 'lp' || e.target.id === 'lu')) { e.preventDefault(); doLogin() } });
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.lang) { L = b.dataset.lang; store.set('cl_lang', L); if (view === 'login') return vLogin(); if (isCEO()) return ({ceo: drawCeo, staff: drawStaff, setup: drawSetup})[view]?.() ; return view === 'done' ? go('home') : go(view, true) }
+  if (b.dataset.lang) { L = b.dataset.lang; store.set('cl_lang', L); if (view === 'login') return vLogin(); if (isCEO() && !D) return ({ceo: drawCeo, staff: drawStaff, setup: drawSetup})[view]?.() ; return view === 'done' ? go('home') : go(view, true) }
   if (b.id === 'dologin') return doLogin();
   if (b.id === 'lo') return logout();
-  if (b.dataset.tab) { newU = null; return ({ceo: () => vCeo(), staff: vStaff, setup: vSetup})[b.dataset.tab]() }
+  if (b.dataset.tab) { newU = null; if (asP) { asP = null; store.del(KEY + 'as'); D = null } return ({ceo: () => vCeo(), staff: vStaff, setup: vSetup})[b.dataset.tab]() }
   if (b.dataset.day) { R = null; return vCeo(b.dataset.day) }
   if (b.id === 'reload') { R = null; return vCeo(ceoDate) }
   if (b.dataset.site) return vSite(b.dataset.site);
-  if (b.id === 'back') { if (view === 'site') return vCeo(); if (view === 'log') return go('pickM'); return go('home') }
+  if (b.id === 'toceo') return toCeo();
+  if (b.id === 'back') { if (view === 'site') return vCeo(); if (view === 'home' && isCEO()) return toCeo(); if (view === 'log') return go('pickM'); return go('home') }
   if (b.dataset.pin) { const u = AD.users.find(x => x.u === b.dataset.pin); b.textContent = b.textContent === '••••' ? u.pin : '••••'; return }
   if (b.dataset.uact) { const u = AD.users.find(x => x.u === b.dataset.uact); return act('setUser', {u: u.u, active: u.active === 'Yes' ? 'No' : 'Yes'}, () => { toast(u.u + (u.active === 'Yes' ? ' switched off' : ' switched on')); drawStaff() }) }
   if (b.dataset.npin) return act('resetPin', {u: b.dataset.npin}, r => { newU = r; drawStaff(); window.scrollTo(0, 0) });
@@ -836,7 +854,7 @@ document.addEventListener('click', e => {
   if (b.id === 'cpy') { try { navigator.clipboard.writeText(shareText(newU)).then(() => toast('Copied'), () => toast('Copy not allowed here')) } catch (er) { toast('Copy not allowed here') } return }
   if (b.dataset.pact) { const p = AD.projects.find(x => x.code === b.dataset.pact); return act('setProject', {code: p.code, active: p.active === 'Yes' ? 'No' : 'Yes'}, () => drawSetup()) }
   if (b.dataset.mact) { const m = AD.machines.find(x => x.project === mProj && x.id === b.dataset.mact); return act('setMachine', {project: mProj, id: m.id, active: m.active === 'Yes' ? 'No' : 'Yes'}, () => drawSetup()) }
-  if (b.id === 'addprj') { b.disabled = true; return act('addProject', {code: $('#pc').value, name: $('#pn').value.trim(), loc: $('#pl').value.trim(), incharge: $('#pi').value.trim(), diesel: $('#pd').value, petrol: $('#pp').value}, () => { mProj = $('#pc')?.value.trim().toUpperCase() || mProj; toast('Project added'); drawSetup() }).finally(() => { if (b.isConnected) b.disabled = false }) }
+  if (b.id === 'addprj') { b.disabled = true; return act('addProject', {code: $('#pc').value, name: $('#pn').value.trim(), short: $('#psh').value.trim(), loc: $('#pl').value.trim(), incharge: $('#pi').value.trim(), diesel: $('#pd').value, petrol: $('#pp').value}, () => { mProj = $('#pc')?.value.trim().toUpperCase() || mProj; toast('Project added'); drawSetup() }).finally(() => { if (b.isConnected) b.disabled = false }) }
   if (b.id === 'addm') { b.disabled = true; return act('addMachine', {project: mProj, id: $('#mi').value, name: $('#mn').value.trim(), cat: $('#mc').value, own: $('#mo').value, fuel: $('#mf').value, meter: $('#mm').value, start: $('#ms').value, min: $('#mn1').value, max: $('#mx1').value}, () => { toast('Machine added'); drawSetup() }).finally(() => { if (b.isConnected) b.disabled = false }) }
   if (!D) return;
   if (b.dataset.go) return go(b.dataset.go);
@@ -864,6 +882,7 @@ document.addEventListener('change', async e => {
   if (id === 'bm') F.bm = e.target.value;
   if (id === 'cday' && e.target.value) { R = null; return vCeo(e.target.value) }
   if (id === 'mp') { mProj = e.target.value; return drawSetup() }
+  if (id === 'openp') return openProject(e.target.value);
   if (id === 'mm') { const km = e.target.value === 'Km'; $('#mhint').textContent = km ? 'Km meter: normal kilometres per litre (below min = alert).' : 'Hour meter: normal fuel use in litres per hour (above max = alert).'; $('#mn1').placeholder = km ? '2.5' : '12'; $('#mx1').placeholder = km ? '4' : '17'; return }
   const n = e.target.dataset.ph; if (!n || !e.target.files[0]) return;
   const box = $('#box_' + n);
@@ -880,7 +899,7 @@ window.addEventListener('offline', netLine);
 /* ================= start ================= */
 async function boot() {
   if (!auth() || !ME) return vLogin();
-  if (isCEO()) return vCeo(iso(new Date()));
+  if (isCEO()) return asP ? openProject(asP) : vCeo(iso(new Date()));
   header(ME.pname || 'Contech Site Log', '', false); bar(''); loading();
   try { D = await call('init'); flush(); go('home') } catch (e) { loadErr(e, boot) }
 }
