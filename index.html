@@ -3,22 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F2B705">
+<meta name="theme-color" content="#FFD43B">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Contech Site Log</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F2B705'/%3E%3Cpath d='M14 40h22v8H14zM18 30h12v10H18zM30 32l10-10 8 8' stroke='%2317191C' stroke-width='5' fill='none'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FFD43B'/%3E%3Cpath d='M14 40h22v8H14zM18 30h12v10H18zM30 32l10-10 8 8' stroke='%231F1B0F' stroke-width='5' fill='none'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Site log for junior staff: bright, high-contrast (readable in sun), big type, one job per screen,
-   numbered steps, error shown right under the field that needs fixing. */
+/* VOICE: plain, sure, readable in strong sun – a site logbook, not software
+   IDEA: the yellow machine logbook card a timekeeper carries; the CEO gets the one-page site register
+   PICTURE: big meter reading + live fuel check (site); traffic-light site register (CEO)
+   COLOUR and TYPE: light earthmover yellow ground, white cards, warm charcoal ink, red only for problems; Noto Sans + Devanagari
+   LAYOUT: one job per screen, numbered steps, thumb-sized buttons, bottom action bar */
 :root{
-  --bg:#F4F2ED;--card:#FFFFFF;--ink:#16181B;--ink2:#3D4249;--mute:#6A7079;--line:#E2DDD2;--line2:#CFC8BA;
-  --brand:#F2B705;--brand2:#FFF3C4;--brandInk:#16181B;
-  --ok:#137A4A;--okbg:#E2F4EA;--warn:#9A5400;--warnbg:#FFEFD2;--bad:#C42B2B;--badbg:#FDE6E4;
-  --blue:#1D5FD1;--bluebg:#E5EEFD;--teal:#0E7C86;--tealbg:#DDF3F4;--slate:#4B5563;--slatebg:#ECEEF1;
-  --r:18px;--sh:0 1px 2px rgba(22,24,27,.06),0 4px 14px rgba(22,24,27,.06);
+  --bg:#FFF8DC;--card:#FFFFFF;--ink:#1F1B0F;--ink2:#4A4330;--mute:#7A7056;--line:#F1E2A8;--line2:#E3CF85;
+  --brand:#FFD43B;--brand3:#FFC400;--brand2:#FFF3BF;--brandInk:#1F1B0F;
+  --ok:#2B8A3E;--okbg:#E6F8EA;--warn:#C25E00;--warnbg:#FFEBD0;--bad:#D6332F;--badbg:#FFE5E3;
+  --blue:#1C64D6;--bluebg:#E6EFFE;--teal:#0B7C85;--tealbg:#DDF4F5;--slate:#5B5440;--slatebg:#F6EFD6;
+  --r:18px;--sh:0 1px 2px rgba(80,60,0,.06),0 4px 14px rgba(80,60,0,.07);
   color-scheme:light;
 }
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -26,86 +29,80 @@ html{font-size:17px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.45 'Noto Sans','Noto Sans Devanagari',system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
+a{color:var(--blue)}
 .num{font-variant-numeric:tabular-nums}
 
-/* top bar */
-.top{position:sticky;top:0;z-index:20;background:var(--brand);color:var(--brandInk);padding:calc(10px + env(safe-area-inset-top)) 14px 12px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
-.top .in{max-width:620px;margin:0 auto;display:flex;align-items:center;gap:10px}
-.iconbtn{width:46px;height:46px;border-radius:14px;border:0;background:rgba(0,0,0,.08);display:grid;place-items:center;flex:none}
+.top{position:sticky;top:0;z-index:20;background:var(--brand);color:var(--brandInk);padding:calc(10px + env(safe-area-inset-top)) 14px 12px;box-shadow:0 2px 10px rgba(120,90,0,.12)}
+.top .in{max-width:680px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.iconbtn{width:46px;height:46px;border-radius:14px;border:0;background:rgba(0,0,0,.07);display:grid;place-items:center;flex:none}
 .iconbtn svg{width:24px;height:24px}
 .ttl{flex:1}
-.ttl b{display:block;font-size:1.12rem;font-weight:800;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttl b{display:block;font-size:1.1rem;font-weight:800;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ttl small{display:block;font-size:.8rem;font-weight:600;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lang{display:flex;background:rgba(0,0,0,.1);border-radius:12px;padding:3px;flex:none}
+.lang{display:flex;background:rgba(0,0,0,.08);border-radius:12px;padding:3px;flex:none}
 .lang button{border:0;background:transparent;border-radius:9px;padding:7px 10px;font-weight:700;font-size:.82rem;min-height:38px}
 .lang button.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.15)}
-
 .net{display:none;background:var(--ink);color:#fff;text-align:center;font-weight:600;font-size:.9rem;padding:8px 12px}
 .net.show{display:block}
-.wrap{max-width:620px;margin:0 auto;padding:14px 14px 0}
+.wrap{max-width:680px;margin:0 auto;padding:14px 14px 0}
 
-/* cards and headings */
-.card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:16px;margin-bottom:14px}
-.h{font-size:1.05rem;font-weight:800;margin:4px 2px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:16px;margin-bottom:14px;border:1px solid var(--line)}
+.h{font-size:1.05rem;font-weight:800;margin:6px 2px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .h small{font-weight:600;color:var(--mute);font-size:.85rem}
 .sub{color:var(--mute);font-size:.92rem;margin:0}
 
-/* greeting + progress */
 .hello{display:flex;align-items:center;gap:14px}
-.avatar{width:52px;height:52px;border-radius:50%;background:var(--ink);color:var(--brand);display:grid;place-items:center;font-weight:800;font-size:1.2rem;flex:none}
-.hello b{font-size:1.2rem;font-weight:800;display:block;line-height:1.2}
+.avatar{width:52px;height:52px;border-radius:50%;background:var(--brand);color:var(--ink);display:grid;place-items:center;font-weight:800;font-size:1.15rem;flex:none;border:2px solid var(--brand3)}
+.hello b{font-size:1.18rem;font-weight:800;display:block;line-height:1.2}
 .prog{margin-top:14px}
-.prog .row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.prog .row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;gap:8px;flex-wrap:wrap}
 .prog .big{font-size:1.9rem;font-weight:800;line-height:1}
 .prog .big span{font-size:1rem;color:var(--mute);font-weight:600}
 .meter{height:14px;background:var(--slatebg);border-radius:10px;overflow:hidden}
-.meter i{display:block;height:100%;background:linear-gradient(90deg,#F2B705,#E09B00);border-radius:10px;transition:width .5s}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,#FFD43B,#FFB000);border-radius:10px;transition:width .5s}
 .meter.full i{background:var(--ok)}
 
-/* action tiles */
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
-.act{border:0;border-radius:var(--r);background:var(--card);box-shadow:var(--sh);padding:16px 14px;text-align:left;display:flex;flex-direction:column;gap:10px;min-height:120px;position:relative}
+.act{border:1px solid var(--line);border-radius:var(--r);background:var(--card);box-shadow:var(--sh);padding:16px 14px;text-align:left;display:flex;flex-direction:column;gap:10px;min-height:120px;position:relative}
 .act .ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center}
 .act .ico svg{width:30px;height:30px}
 .act b{font-size:1.02rem;font-weight:800;line-height:1.2}
 .act small{color:var(--mute);font-size:.82rem;font-weight:500;line-height:1.25}
-.act.main{grid-column:1/-1;flex-direction:row;align-items:center;background:var(--ink);color:#fff;min-height:96px}
-.act.main .ico{background:var(--brand)}
-.act.main small{color:#C9CCD1}
-.act.main .go{margin-left:auto;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;flex:none}
+.act.main{grid-column:1/-1;flex-direction:row;align-items:center;background:var(--brand);border:2px solid var(--brand3);min-height:96px}
+.act.main .ico{background:#fff}
+.act.main small{color:var(--ink2)}
+.act.main .go{margin-left:auto;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.6);display:grid;place-items:center;flex:none}
+.act.main .go svg{width:22px;height:22px}
 .y{background:var(--brand2)}.b{background:var(--bluebg);color:var(--blue)}.t{background:var(--tealbg);color:var(--teal)}.r{background:var(--badbg);color:var(--bad)}
 
-/* machine rows */
 .list{display:flex;flex-direction:column;gap:10px}
 .mrow{width:100%;border:2px solid transparent;background:var(--card);border-radius:16px;box-shadow:var(--sh);padding:12px;display:flex;align-items:center;gap:12px;text-align:left}
-.mrow:active{border-color:var(--brand)}
+.mrow:active{border-color:var(--brand3)}
 .mic{width:54px;height:54px;border-radius:14px;background:var(--brand2);display:grid;place-items:center;flex:none}
 .mic svg{width:34px;height:34px}
 .mname{flex:1}
 .mname b{display:block;font-weight:800;font-size:1.02rem;line-height:1.25}
 .mname small{display:block;color:var(--mute);font-size:.85rem;font-weight:500}
-.pill{font-size:.8rem;font-weight:800;border-radius:30px;padding:5px 11px;white-space:nowrap}
-.p-ok{background:var(--okbg);color:var(--ok)}.p-pend{background:var(--warnbg);color:var(--warn)}.p-bad{background:var(--badbg);color:var(--bad)}
+.pill{font-size:.8rem;font-weight:800;border-radius:30px;padding:5px 11px;white-space:nowrap;display:inline-block}
+.p-ok{background:var(--okbg);color:var(--ok)}.p-pend{background:var(--warnbg);color:var(--warn)}.p-bad{background:var(--badbg);color:var(--bad)}.p-mute{background:var(--slatebg);color:var(--slate)}.p-y{background:var(--brand2);color:var(--ink2)}
 .search{position:relative;margin-bottom:12px}
 .search input{padding-left:46px!important}
 .search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:22px;height:22px;color:var(--mute)}
-.empty{text-align:center;color:var(--mute);padding:24px 8px;font-weight:600}
-details.done-list summary{list-style:none;cursor:pointer;font-weight:800;padding:6px 2px 10px;display:flex;justify-content:space-between}
-details.done-list summary::-webkit-details-marker{display:none}
+.empty{text-align:center;color:var(--mute);padding:22px 8px;font-weight:600}
+details.fold>summary{list-style:none;cursor:pointer;font-weight:800;padding:8px 2px 10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+details.fold>summary::-webkit-details-marker{display:none}
 
-/* forms */
-.step{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:16px;margin-bottom:14px;scroll-margin-top:90px}
+.step{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:16px;margin-bottom:14px;scroll-margin-top:90px;border:1px solid var(--line)}
 .step.err{box-shadow:0 0 0 3px var(--bad),var(--sh)}
 .sh{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.sn{width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.9rem;flex:none}
-.sn.ok{background:var(--ok)}
+.sn{width:30px;height:30px;border-radius:50%;background:var(--brand);border:2px solid var(--brand3);display:grid;place-items:center;font-weight:800;font-size:.9rem;flex:none}
 .sh b{font-size:1.05rem;font-weight:800;flex:1}
-.req{font-size:.72rem;font-weight:800;color:var(--bad);background:var(--badbg);border-radius:20px;padding:3px 9px;text-transform:none}
+.req{font-size:.72rem;font-weight:800;color:var(--bad);background:var(--badbg);border-radius:20px;padding:3px 9px}
 .opt{font-size:.72rem;font-weight:700;color:var(--mute);background:var(--slatebg);border-radius:20px;padding:3px 9px}
 .lbl{display:block;font-weight:700;color:var(--ink2);margin:14px 0 7px;font-size:.95rem}
 .lbl:first-child{margin-top:0}
 .field{position:relative}
-.field input,.field select,.field textarea,input.plain{width:100%;min-height:58px;border:2px solid var(--line2);border-radius:14px;padding:12px 14px;background:#fff;font-size:1.05rem}
+.field input,.field select,.field textarea,input.plain{width:100%;min-height:56px;border:2px solid var(--line2);border-radius:14px;padding:12px 14px;background:#fff;font-size:1.05rem}
 .field textarea{min-height:90px;resize:vertical}
 .field input.bignum{font-size:1.9rem;font-weight:800;padding-right:70px;letter-spacing:.3px;font-variant-numeric:tabular-nums}
 .field .unit{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-weight:800;color:var(--mute);font-size:1rem;pointer-events:none}
@@ -114,10 +111,11 @@ details.done-list summary::-webkit-details-marker{display:none}
 .emsg{display:none;color:var(--bad);font-weight:700;font-size:.9rem;margin-top:7px;align-items:center;gap:6px}
 .emsg.show{display:flex}
 .hint{color:var(--mute);font-size:.85rem;margin-top:6px}
-::placeholder{color:#B3B0A8;font-weight:500;opacity:1}
+::placeholder{color:#BDB29A;font-weight:500;opacity:1}
 input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 input[type=number]{-moz-appearance:textfield;appearance:textfield}
-button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 
 .prev{display:flex;justify-content:space-between;align-items:center;background:var(--brand2);border-radius:14px;padding:12px 14px}
 .prev span{font-weight:700;color:var(--ink2);font-size:.9rem}
@@ -127,20 +125,21 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .c-ok{background:var(--okbg);color:var(--ok)}.c-warn{background:var(--warnbg);color:var(--warn)}.c-bad{background:var(--badbg);color:var(--bad)}.c-info{background:var(--slatebg);color:var(--ink2)}
 
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.seg button{min-height:56px;border-radius:14px;border:2px solid var(--line2);background:#fff;font-weight:800;font-size:1rem}
-.seg button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.seg.three{grid-template-columns:1fr 1fr 1fr}
+.seg button{min-height:54px;border-radius:14px;border:2px solid var(--line2);background:#fff;font-weight:800;font-size:1rem}
+.seg button.on{background:var(--brand);border-color:var(--brand3);box-shadow:inset 0 0 0 1px var(--brand3)}
 .cond{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .cond button{min-height:78px;border-radius:16px;border:2px solid var(--line2);background:#fff;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:.98rem}
 .cond button i{width:14px;height:14px;border-radius:50%;display:block}
 .cond button.on{border-width:3px}
 .cond [data-v=W] i{background:var(--ok)}.cond [data-v=W].on{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
-.cond [data-v=I] i{background:#A0A6AE}.cond [data-v=I].on{border-color:var(--slate);background:var(--slatebg)}
+.cond [data-v=I] i{background:#A89E84}.cond [data-v=I].on{border-color:var(--slate);background:var(--slatebg)}
 .cond [data-v=B] i{background:var(--bad)}.cond [data-v=B].on{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
 .cond [data-v=N] i{background:var(--blue)}.cond [data-v=N].on{border-color:var(--blue);background:var(--bluebg);color:var(--blue)}
 
 .photos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .photos.one{grid-template-columns:1fr}
-.ph{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:150px;border:2.5px dashed var(--line2);border-radius:16px;background:#FCFBF8;text-align:center;padding:12px;cursor:pointer;overflow:hidden}
+.ph{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:150px;border:2.5px dashed var(--line2);border-radius:16px;background:#FFFCF0;text-align:center;padding:12px;cursor:pointer;overflow:hidden}
 .ph input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
 .ph svg{width:40px;height:40px;color:var(--ink2)}
 .ph b{font-size:.92rem;font-weight:800;line-height:1.2}
@@ -151,7 +150,6 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .ph .tick{position:absolute;right:8px;top:8px;width:30px;height:30px;border-radius:50%;background:var(--ok);display:grid;place-items:center;pointer-events:none}
 .ph .tick svg{width:18px;height:18px;color:#fff}
 .ph.bad{border-color:var(--bad);background:#FFF8F7}
-.ph.hidden{display:none}
 
 .mhead{display:flex;align-items:center;gap:14px}
 .mhead .mic{width:64px;height:64px}
@@ -160,19 +158,25 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .tag{font-size:.78rem;font-weight:700;background:var(--slatebg);color:var(--ink2);border-radius:8px;padding:3px 8px}
 
-/* bottom bar */
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:12px 14px calc(12px + env(safe-area-inset-bottom))}
-.bar .in{max-width:620px;margin:0 auto;display:flex;gap:10px}
-.btn{flex:1;min-height:60px;border-radius:16px;border:0;font-weight:800;font-size:1.12rem;display:flex;align-items:center;justify-content:center;gap:10px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:12px 14px calc(12px + env(safe-area-inset-bottom))}
+.bar .in{max-width:680px;margin:0 auto;display:flex;gap:10px}
+.btn{flex:1;min-height:58px;border-radius:16px;border:0;font-weight:800;font-size:1.1rem;display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;color:var(--ink)}
 .btn svg{width:24px;height:24px}
-.btn.pri{background:var(--ink);color:#fff}
-.btn.yel{background:var(--brand);color:var(--ink)}
+.btn.pri{background:var(--brand);border:2px solid var(--brand3);color:var(--ink)}
+.btn.dark{background:var(--ink);color:#fff}
 .btn.sec{background:#fff;border:2px solid var(--line2);color:var(--ink)}
+.btn.red{background:var(--bad);color:#fff}
+.btn.sm{min-height:44px;font-size:.9rem;border-radius:12px;padding:0 14px;flex:none}
 .btn:disabled{opacity:.6}
-.spin{width:22px;height:22px;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:sp .8s linear infinite}
+.spin{width:22px;height:22px;border:3px solid rgba(0,0,0,.15);border-top-color:var(--ink);border-radius:50%;animation:sp .8s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 
-/* done screen */
+/* bottom tabs (CEO) */
+.tabs{display:grid!important;grid-template-columns:repeat(3,1fr);gap:6px}
+.tabs button{border:0;background:transparent;border-radius:14px;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:800;font-size:.8rem;color:var(--mute)}
+.tabs button svg{width:24px;height:24px}
+.tabs button.on{background:var(--brand2);color:var(--ink)}
+
 .done{text-align:center;padding:26px 16px}
 .done .ok{width:96px;height:96px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;background:var(--okbg)}
 .done .ok svg{width:58px;height:58px}
@@ -183,29 +187,82 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .sum span{color:var(--mute);font-weight:600}
 .sum b{font-weight:800;text-align:right}
 
-/* people */
-.people{display:grid;grid-template-columns:1fr;gap:10px}
-.person{display:flex;align-items:center;gap:14px;border:2px solid var(--line);background:#fff;border-radius:16px;padding:12px 14px;text-align:left;font-weight:800;font-size:1.05rem;min-height:70px}
-.person .avatar{width:46px;height:46px;font-size:1rem}
-.person.on{border-color:var(--ink);background:var(--brand2)}
-
 .banner{display:flex;align-items:center;gap:10px;background:var(--warnbg);color:var(--warn);border-radius:14px;padding:12px 14px;font-weight:700;margin-bottom:14px}
 .banner button{margin-left:auto;border:0;background:var(--warn);color:#fff;border-radius:10px;padding:8px 12px;font-weight:800;min-height:40px}
 .banner.demo{background:var(--bluebg);color:var(--blue)}
 
+/* login */
+.login{max-width:440px;margin:6vh auto 0}
+.logo{width:84px;height:84px;border-radius:24px;background:var(--brand);border:3px solid var(--brand3);display:grid;place-items:center;margin:0 auto 14px}
+.logo svg{width:54px;height:54px}
+.login h1{text-align:center;font-size:1.6rem;margin:0 0 4px;font-weight:800;line-height:1.15}
+.login .sub{text-align:center;margin-bottom:18px}
+.pinin{letter-spacing:10px;font-size:1.6rem!important;font-weight:800;text-align:center}
+.uname{text-transform:uppercase;font-weight:800;font-size:1.3rem!important;letter-spacing:1px}
+.err{background:var(--badbg);color:var(--bad);font-weight:700;border-radius:12px;padding:10px 12px;margin-top:12px}
+
+/* CEO register */
+.headline{font-size:1.5rem;font-weight:800;line-height:1.15;margin:4px 2px 6px;text-wrap:balance}
+.lights{display:flex;gap:8px;flex-wrap:wrap;margin:0 2px 14px}
+.light{display:flex;align-items:center;gap:6px;font-weight:800;border-radius:30px;padding:6px 12px;background:#fff;border:1px solid var(--line)}
+.light i{width:12px;height:12px;border-radius:50%}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:var(--sh)}
+.kpi span{display:block;color:var(--mute);font-size:.78rem;font-weight:700;line-height:1.2}
+.kpi b{display:block;font-size:clamp(1.2rem,5vw,1.6rem);font-weight:800;line-height:1.1;margin-top:4px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi b small{font-size:.75rem;color:var(--mute);font-weight:700}
+.kpi.bad b{color:var(--bad)}
+.ai{background:linear-gradient(180deg,#FFF3BF,#FFFBEA);border:1px solid var(--line2)}
+.ai h3{margin:0 0 6px;font-size:.95rem;display:flex;align-items:center;gap:8px}
+.ai h3 svg{width:20px;height:20px}
+.ai p{margin:0 0 8px;white-space:pre-line}
+.ai ul{margin:6px 0 0;padding-left:20px}
+.ai li{margin:3px 0}
+.site{width:100%;display:flex;gap:12px;align-items:stretch;text-align:left;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh);padding:0;overflow:hidden}
+.site .st{width:8px;flex:none}
+.site .bd{flex:1;padding:12px 12px 12px 4px}
+.site .bd b{display:block;font-weight:800;line-height:1.25}
+.site .bd small{color:var(--mute);font-weight:600;font-size:.82rem}
+.site .nums{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;font-size:.9rem;font-weight:700;color:var(--ink2)}
+.site .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.site .chev{display:grid;place-items:center;padding-right:10px;color:var(--mute)}
+.site .chev svg{width:20px;height:20px}
+.s-Red{background:var(--bad)}.s-Amber{background:#F59F00}.s-Green{background:var(--ok)}.s-Setup{background:#C9BE9E}
+.alert{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.alert:last-child{border-bottom:0}
+.alert .pill{flex:none}
+.ent{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.ent:last-child{border-bottom:0}
+.ent time{font-weight:800;font-size:.85rem;color:var(--mute);width:44px;flex:none;padding-top:2px}
+.ent .tx{flex:1}
+.ent .tx b{font-weight:800}
+.ent .tx small{display:block;color:var(--mute);font-weight:600}
+.urow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.urow:last-child{border-bottom:0}
+.urow .who{flex:1;min-width:150px}
+.urow .who b{display:block;font-weight:800}
+.urow .who small{color:var(--mute);font-weight:600}
+.pinbox{font-weight:800;letter-spacing:2px;background:var(--slatebg);border:0;border-radius:10px;padding:8px 10px;min-height:40px;font-variant-numeric:tabular-nums}
+.sw{border:0;border-radius:20px;min-height:40px;padding:0 12px;font-weight:800;font-size:.82rem}
+.sw.on{background:var(--okbg);color:var(--ok)}.sw.off{background:var(--slatebg);color:var(--mute)}
+.newuser{background:var(--okbg);border:2px solid var(--ok)}
+.newuser .big{font-size:1.5rem;font-weight:800;letter-spacing:1px}
+.prjhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px}
+.prjhead b{font-weight:800}
+
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:#fff;font-weight:700;border-radius:14px;padding:12px 18px;opacity:0;pointer-events:none;transition:.25s;z-index:40;max-width:90vw;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .load{display:flex;flex-direction:column;align-items:center;gap:14px;padding:60px 0;color:var(--mute);font-weight:700}
-.load .spin{width:40px;height:40px;border-color:var(--line);border-top-color:var(--ink)}
+.load .spin{width:40px;height:40px}
 .hide{display:none!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-@media(max-width:360px){html{font-size:16px}.acts{gap:10px}.act{padding:14px 12px}}
+@media(max-width:380px){html{font-size:16px}.acts{gap:10px}.act{padding:14px 12px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
 <header class="top"><div class="in">
   <button class="iconbtn hide" id="back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-  <div class="ttl"><b id="ttl">Site log</b><small id="sub"></small></div>
+  <div class="ttl"><b id="ttl">Contech Site Log</b><small id="sub"></small></div>
   <div class="lang" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="ne">नेपाली</button></div>
 </div></header>
 <div class="net" id="net"></div>
@@ -215,28 +272,31 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 <script>
 {
 /* ================= connection ================= */
-const IS_GAS = typeof google !== 'undefined' && google.script && google.script.run;
-// Office link that writes into the Google Sheet. Add ?demo to the page address for the practice version.
-const API = /[?&]demo/.test(location.search) ? '' : 'https://script.google.com/macros/s/AKfycbxk3hJSOQjAr8H01YvuBF09z85zB_teazPPPc7xSMhusEOX0kFv2nauJuVBnJnHRyBO6A/exec';
-const LIVE = !!(IS_GAS || API);
+const FORCE_DEMO = false;
+const APP_LINK = 'https://contech-np.github.io/contech-site-log/';
+const API = (FORCE_DEMO || /[?&]demo/.test(location.search)) ? '' : 'https://script.google.com/macros/s/AKfycbxk3hJSOQjAr8H01YvuBF09z85zB_teazPPPc7xSMhusEOX0kFv2nauJuVBnJnHRyBO6A/exec';
+const LIVE = !!API;
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const store = {get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch (e) { return d } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch (e) {} }};
+const store = {get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch (e) { return d } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch (e) {} }, del(k) { try { localStorage.removeItem(k) } catch (e) {} }};
+const KEY = LIVE ? 'cl3_' : 'cl3demo_';
 
 /* ================= words ================= */
 const W = {
-en:{hello:'Namaste',today:'Today',logged:'logged',left:'left to log',allDone:'All machines logged today',log:'Log a machine',logS:'Meter reading, fuel, condition',fuelin:'Fuel received',fuelinS:'Diesel or petrol came to site',dip:'Tank check',dipS:'Measure fuel in the tank',bd:'Breakdown',bdS:'Machine has a problem',pendT:'Still to log today',doneT:'Logged today',none:'Nothing here',search:'Search machine or number',all:'All',pending:'Pending',done:'Logged',
+en:{hello:'Namaste',logged:'logged',left:'left to log',allDone:'All machines logged today',log:'Log a machine',logS:'Meter reading, fuel, condition',fuelin:'Fuel received',fuelinS:'Diesel or petrol came to site',dip:'Tank check',dipS:'Measure fuel in the tank',bd:'Breakdown',bdS:'Machine has a problem',pendT:'Still to log today',doneT:'Logged today',none:'Nothing here',search:'Search machine or number',all:'All',pending:'Pending',done:'Logged',
  day:'Which day is this for?',tdy:'Today',yst:'Yesterday',reading:'Meter reading',prevR:'Last reading',startR:'Starting reading',endR:'Reading now (end of work)',worked:'Worked',fuel:'Fuel given',fuelL:'Litres put in this machine',fuelHint:'Write 0 if no fuel was given',eff:'Fuel use',normal:'Normal',high:'Too high – office will check',low:'Too low – office will check',
  cond:'Machine condition',W:'Working',I:'Idle',B:'Breakdown',N:'Not at site',idle:'Idle hours',bdh:'Breakdown hours',work:'Work done',workPh:'e.g. Excavation at Ch 2+450 to 2+600',photos:'Photos',mphoto:'Meter photo',fphoto:'Fuel slip photo',tap:'Tap to take photo',retake:'Tap to retake',needed:'Needed',optional:'Optional',ifFuel:'Needed when fuel given',
  fueltype:'Which fuel?',qty:'Litres received',rate:'Rate per litre (Rs.)',supp:'Supplier / pump name',bill:'Bill or challan number',bphoto:'Bill photo',book:'Should be in tank (book)',meas:'Measured in tank now',diff:'Difference',dphoto:'Dip stick / tank photo',whichM:'Which machine?',fault:'What is the problem?',faultPh:'e.g. Hydraulic hose burst, machine stopped',eta:'When will it be repaired?',bdphoto:'Photo of the problem',
  save:'Save',saving:'Sending…',saved:'Saved and sent to office',savedS:'The office can see it now.',queued:'Saved on this phone',queuedS:'No internet. It will send by itself when internet comes back.',next:'Next machine',lhr:'L/hr',home:'Home',
- pick:'Who is entering today?',other:'Someone else – write name',ok:'Continue',change:'Change',fix:'Please fix the red boxes',req:'Please fill this',photoReq:'Please take this photo',endLess:'Cannot be less than last reading',tooMany:'More than 24 hours in one day – check the reading',offline:'No internet – entries will be saved on this phone and sent later',waiting:'waiting to send',sendNow:'Send now',demo:'Practice mode – sample machines, nothing is sent to office',loadErr:'Could not load. Check internet and open again.',retry:'Try again',machines:'machines',hrs:'hrs',km:'km'},
-ne:{hello:'नमस्ते',today:'आज',logged:'लग भयो',left:'लग गर्न बाँकी',allDone:'आज सबै मेसिन लग भयो',log:'मेसिन लग गर्नुहोस्',logS:'मिटर रिडिङ, इन्धन, अवस्था',fuelin:'इन्धन आयो',fuelinS:'साइटमा डिजेल वा पेट्रोल आयो',dip:'ट्यांकी जाँच',dipS:'ट्यांकीको इन्धन नाप्नुहोस्',bd:'मेसिन बिग्रियो',bdS:'मेसिनमा समस्या छ',pendT:'आज लग गर्न बाँकी',doneT:'आज लग भएका',none:'केही छैन',search:'मेसिन वा नम्बर खोज्नुहोस्',all:'सबै',pending:'बाँकी',done:'लग भयो',
+ fix:'Please fix the red boxes',req:'Please fill this',photoReq:'Please take this photo',endLess:'Cannot be less than last reading',tooMany:'More than 24 hours in one day – check the reading',offline:'No internet – entries will be saved on this phone and sent later',waiting:'waiting to send',sendNow:'Send now',demo:'Practice mode – sample data, nothing is sent to office',loadErr:'Could not load. Check internet and open again.',retry:'Try again',hrs:'hrs',km:'km',
+ signin:'Log in',user:'Username',pin:'PIN',pinPh:'4 numbers',signinS:'Your username and PIN are given by the CEO.',logout:'Log out',todayEnt:'Sent today from this site',stock:'Fuel in store (book)'},
+ne:{hello:'नमस्ते',logged:'लग भयो',left:'लग गर्न बाँकी',allDone:'आज सबै मेसिन लग भयो',log:'मेसिन लग गर्नुहोस्',logS:'मिटर रिडिङ, इन्धन, अवस्था',fuelin:'इन्धन आयो',fuelinS:'साइटमा डिजेल वा पेट्रोल आयो',dip:'ट्यांकी जाँच',dipS:'ट्यांकीको इन्धन नाप्नुहोस्',bd:'मेसिन बिग्रियो',bdS:'मेसिनमा समस्या छ',pendT:'आज लग गर्न बाँकी',doneT:'आज लग भएका',none:'केही छैन',search:'मेसिन वा नम्बर खोज्नुहोस्',all:'सबै',pending:'बाँकी',done:'लग भयो',
  day:'कुन दिनको लग हो?',tdy:'आज',yst:'हिजो',reading:'मिटर रिडिङ',prevR:'अघिल्लो रिडिङ',startR:'सुरुको रिडिङ',endR:'अहिलेको रिडिङ (काम सकिँदा)',worked:'काम गरेको',fuel:'दिएको इन्धन',fuelL:'यो मेसिनमा हालेको लिटर',fuelHint:'इन्धन नदिएको भए ० लेख्नुहोस्',eff:'इन्धन खपत',normal:'ठीक छ',high:'धेरै भयो – अफिसले जाँच्छ',low:'कम भयो – अफिसले जाँच्छ',
  cond:'मेसिनको अवस्था',W:'काम गर्दै',I:'खाली बसेको',B:'बिग्रिएको',N:'साइटमा छैन',idle:'खाली बसेको घण्टा',bdh:'बिग्रिएको घण्टा',work:'गरेको काम',workPh:'जस्तै: चेनेज २+४५० देखि २+६०० खन्ने',photos:'फोटो',mphoto:'मिटरको फोटो',fphoto:'इन्धन पर्चीको फोटो',tap:'फोटो खिच्न थिच्नुहोस्',retake:'फेरि खिच्न थिच्नुहोस्',needed:'अनिवार्य',optional:'चाहिए मात्र',ifFuel:'इन्धन दिए अनिवार्य',
  fueltype:'कुन इन्धन?',qty:'आएको लिटर',rate:'प्रति लिटर दर (रु.)',supp:'सप्लायर / पम्पको नाम',bill:'बिल वा चलान नम्बर',bphoto:'बिलको फोटो',book:'ट्यांकीमा हुनुपर्ने (हिसाब)',meas:'अहिले ट्यांकीमा नापेको',diff:'फरक',dphoto:'डिप स्टिक / ट्यांकीको फोटो',whichM:'कुन मेसिन?',fault:'के समस्या छ?',faultPh:'जस्तै: हाइड्रोलिक पाइप फुट्यो, मेसिन रोकियो',eta:'कहिले बन्छ?',bdphoto:'समस्याको फोटो',
  save:'सेभ गर्नुहोस्',saving:'पठाउँदै…',saved:'सेभ भयो, अफिसमा पुग्यो',savedS:'अफिसले अहिले नै हेर्न सक्छ।',queued:'फोनमा सेभ भयो',queuedS:'इन्टरनेट छैन। इन्टरनेट आएपछि आफैं पठाउँछ।',next:'अर्को मेसिन',lhr:'लि./घण्टा',home:'गृहपृष्ठ',
- pick:'आज को भर्दै हुनुहुन्छ?',other:'अरू कोही – नाम लेख्नुहोस्',ok:'अगाडि बढ्नुहोस्',change:'बदल्नुहोस्',fix:'रातो बाकस भर्नुहोस्',req:'यो भर्नुहोस्',photoReq:'यो फोटो खिच्नुहोस्',endLess:'अघिल्लो रिडिङभन्दा कम हुन सक्दैन',tooMany:'एक दिनमा २४ घण्टाभन्दा बढी – रिडिङ जाँच्नुहोस्',offline:'इन्टरनेट छैन – फोनमा सेभ हुन्छ, पछि पठाउँछ',waiting:'पठाउन बाँकी',sendNow:'अहिले पठाउनुहोस्',demo:'अभ्यास मात्र – नमूना मेसिन, अफिसमा केही जाँदैन',loadErr:'खुलेन। इन्टरनेट जाँचेर फेरि खोल्नुहोस्।',retry:'फेरि प्रयास',machines:'मेसिन',hrs:'घण्टा',km:'कि.मि.'}
+ fix:'रातो बाकस भर्नुहोस्',req:'यो भर्नुहोस्',photoReq:'यो फोटो खिच्नुहोस्',endLess:'अघिल्लो रिडिङभन्दा कम हुन सक्दैन',tooMany:'एक दिनमा २४ घण्टाभन्दा बढी – रिडिङ जाँच्नुहोस्',offline:'इन्टरनेट छैन – फोनमा सेभ हुन्छ, पछि पठाउँछ',waiting:'पठाउन बाँकी',sendNow:'अहिले पठाउनुहोस्',demo:'अभ्यास मात्र – नमूना डेटा, अफिसमा केही जाँदैन',loadErr:'खुलेन। इन्टरनेट जाँचेर फेरि खोल्नुहोस्।',retry:'फेरि प्रयास',hrs:'घण्टा',km:'कि.मि.',
+ signin:'लग इन',user:'युजरनेम',pin:'पिन',pinPh:'४ अंक',signinS:'युजरनेम र पिन CEO ले दिनुहुन्छ।',logout:'लग आउट',todayEnt:'आज यो साइटबाट पठाइएको',stock:'स्टोरमा इन्धन (हिसाब)'}
 };
 let L = store.get('cl_lang', 'en');
 const t = k => (W[L] && W[L][k]) || W.en[k] || k;
@@ -245,109 +305,228 @@ const t = k => (W[L] && W[L][k]) || W.en[k] || k;
 const BS = {2083:['2026-04-14','2026-05-15','2026-06-15','2026-07-17','2026-08-17','2026-09-17','2026-10-18','2026-11-17','2026-12-16','2027-01-15','2027-02-13','2027-03-15'],2084:['2027-04-14','2027-05-15','2027-06-15','2027-07-17','2027-08-17','2027-09-17','2027-10-17','2027-11-16','2027-12-16','2028-01-14','2028-02-13','2028-03-14']};
 const BSM = {en:['Baisakh','Jestha','Asar','Shrawan','Bhadra','Asoj','Kartik','Mangsir','Poush','Magh','Falgun','Chaitra'],ne:['बैशाख','जेठ','असार','साउन','भदौ','असोज','कात्तिक','मंसिर','पुस','माघ','फागुन','चैत']};
 const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const isoAdd = (s, n) => { const d = new Date(s + 'T12:00:00'); d.setDate(d.getDate() + n); return iso(d) };
 function toBS(d) { const s = iso(d); let out = null; for (const y in BS) BS[y].forEach((m, i) => { if (m <= s) out = {y, m: i, d: Math.round((new Date(s) - new Date(m)) / 864e5) + 1} }); return out }
 function dateLine(d) { const b = toBS(d), ad = d.toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short'}); return b ? `${ad} · ${b.d} ${BSM[L][b.m]} ${b.y}` : ad }
 
-/* ================= practice data ================= */
+/* ================= practice data (also used by the preview) ================= */
 const MOCK = (() => {
-  const mk = (id, name, cat, meter, fuel, min, max, last) => ({id, name, cat, meter, fuel, min, max, last});
-  const data = {project: 'Siraha Pkg 10 (Practice)', staff: ['Store keeper', 'Timekeeper', 'Site in-charge'], stock: {Diesel: 438, Petrol: 16.5},
-    machines: [mk('SMP-EXC-01','Excavator 20 t','Heavy machine','Hour','Diesel',12,17,4236), mk('SMP-LDR-01','Wheel loader','Heavy machine','Hour','Diesel',9,14,1057), mk('SMP-GRD-01','Motor grader','Heavy machine','Hour','Diesel',10,15,6133), mk('SMP-ROL-01','Vibratory roller 10 t','Heavy machine','Hour','Diesel',6,10,2311), mk('SMP-TIP-01','Tipper 10-wheel','Tipper','Km','Diesel',2.5,4,58508), mk('SMP-WTR-01','Water bowser','Tanker','Km','Diesel',3,4.5,31506), mk('SMP-PKP-01','Pickup (site)','Light vehicle','Km','Diesel',9,13,84763), mk('SMP-MCY-01','Motorbike (survey)','Motorbike','Km','Petrol',35,50,22455)],
-    logged: {}};
-  return {init: () => data, saveLog: r => { data.logged[r.date + '|' + r.id] = 1; const m = data.machines.find(x => x.id === r.id); if (r.date === iso(new Date())) m.last = +r.end; data.stock[m.fuel] -= +r.fuel || 0; return {ok: true} },
-    saveFuel: r => { data.stock[r.fuel] += +r.qty; return {ok: true} }, saveDip: () => ({ok: true}), saveBreakdown: () => ({ok: true})};
+  const T = iso(new Date()), Y = isoAdd(T, -1);
+  const db = {
+    projects: [{code: 'PRJ001', name: 'Siraha Pkg 10 – Jamadah–Lagadi–Gadayani Road', active: 'Yes', diesel: 438, petrol: 16.5}, {code: 'PRJ002', name: 'Suketar–Deurali–Kaphlepati Road', active: 'Yes', diesel: 910, petrol: 40}, {code: 'PRJ003', name: 'Sindhulimadi–Udaypur–Katari Road', active: 'Yes', diesel: 260, petrol: 22}, {code: 'PRJ004', name: 'Mirchaiya–Katari–Ghurmi Road', active: 'Yes', diesel: 120, petrol: 8}],
+    users: [{u: 'CEO', pin: '0000', name: 'Prakash Bohara', role: 'CEO', project: 'ALL', active: 'Yes'}, {u: 'PRJ001-1', pin: '1234', name: 'Ram Yadav', role: 'Site', project: 'PRJ001', active: 'Yes', last: ''}, {u: 'PRJ001-2', pin: '5521', name: 'Sita Mahato', role: 'Site', project: 'PRJ001', active: 'Yes', last: ''}, {u: 'PRJ002-1', pin: '7788', name: 'Hari Gurung', role: 'Site', project: 'PRJ002', active: 'Yes', last: ''}, {u: 'PRJ003-1', pin: '4410', name: 'Bikash Chaudhary', role: 'Site', project: 'PRJ003', active: 'Yes', last: ''}],
+    machines: [], days: {}
+  };
+  const mk = (p, id, name, cat, meter, fuel, min, max, last) => db.machines.push({project: p, id, name, cat, meter, fuel, min, max, last, active: 'Yes', own: 'Owned'});
+  mk('PRJ001','SMP-EXC-01','Excavator 20 t','Heavy machine','Hour','Diesel',12,17,4236); mk('PRJ001','SMP-LDR-01','Wheel loader','Heavy machine','Hour','Diesel',9,14,1057); mk('PRJ001','SMP-GRD-01','Motor grader','Heavy machine','Hour','Diesel',10,15,6133); mk('PRJ001','SMP-ROL-01','Vibratory roller 10 t','Heavy machine','Hour','Diesel',6,10,2311); mk('PRJ001','SMP-TIP-01','Tipper 10-wheel','Tipper','Km','Diesel',2.5,4,58508); mk('PRJ001','SMP-PKP-01','Pickup (site)','Light vehicle','Km','Diesel',9,13,84763); mk('PRJ001','SMP-MCY-01','Motorbike (survey)','Motorbike','Km','Petrol',35,50,22455);
+  mk('PRJ002','EXC-02','Excavator PC210','Heavy machine','Hour','Diesel',12,17,8120); mk('PRJ002','GRD-02','Motor grader','Heavy machine','Hour','Diesel',10,15,5290); mk('PRJ002','ROL-02','Roller 12 t','Heavy machine','Hour','Diesel',6,10,3001); mk('PRJ002','TIP-21','Tipper Na 3 Kha 4410','Tipper','Km','Diesel',2.5,4,91200); mk('PRJ002','TIP-22','Tipper Na 3 Kha 4411','Tipper','Km','Diesel',2.5,4,77310);
+  mk('PRJ003','EXC-03','Excavator 14 t','Heavy machine','Hour','Diesel',9,13,2210); mk('PRJ003','LDR-03','Backhoe loader','Heavy machine','Hour','Diesel',6,9,4120); mk('PRJ003','TIP-31','Tipper 6-wheel','Tipper','Km','Diesel',3,5,40115);
+  mk('PRJ004','EXC-04','Excavator 20 t','Heavy machine','Hour','Diesel',12,17,1550); mk('PRJ004','DOZ-04','Dozer D6','Heavy machine','Hour','Diesel',14,20,3320);
+  const day = d => db.days[d] || (db.days[d] = []);
+  const at = (h, m) => String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+  const log = (d, p, id, worked, fuel, cond, idle, bdh, by, tm, work) => { const m = db.machines.find(x => x.project === p && x.id === id); let eff = '', check = ''; if (fuel > 0 && worked > 0) { if (m.meter === 'Hour') { eff = +(fuel / worked).toFixed(1); check = eff > m.max ? 'High' : 'Normal' } else { eff = +(worked / fuel).toFixed(1); check = eff < m.min ? 'Low' : 'Normal' } } else if (fuel > 0) check = 'Fuel, no work'; day(d).push({time: tm, prj: p, type: 'Log', id, name: m.name, meter: m.meter, worked, fuel, eff, check, cond, idle, bdh, work: work || '', by}) };
+  // sample day: yesterday complete, today partly sent
+  log(Y,'PRJ001','SMP-EXC-01',8,110,'Working',1,0,'Ram Yadav','17:40','Excavation Ch 3+100–3+220'); log(Y,'PRJ001','SMP-GRD-01',6,80,'Working',2,0,'Ram Yadav','17:44'); log(Y,'PRJ001','SMP-TIP-01',142,45,'Working',0,0,'Sita Mahato','18:02');
+  log(Y,'PRJ002','EXC-02',9,180,'Working',0,0,'Hari Gurung','18:10','Cutting Ch 6+400'); log(Y,'PRJ002','GRD-02',5,60,'Working',3,0,'Hari Gurung','18:12'); log(Y,'PRJ002','TIP-21',180,70,'Working',0,0,'Hari Gurung','18:15');
+  log(Y,'PRJ003','EXC-03',0,0,'Breakdown',0,8,'Bikash Chaudhary','16:30','Track chain broken');
+  log(T,'PRJ002','EXC-02',7.5,150,'Working',0.5,0,'Hari Gurung','16:05','Cutting Ch 6+520'); log(T,'PRJ002','ROL-02',6,45,'Working',1,0,'Hari Gurung','16:09'); log(T,'PRJ002','TIP-22',96,0,'Working',0,0,'Hari Gurung','16:20');
+  log(T,'PRJ003','LDR-03',5,40,'Working',2,0,'Bikash Chaudhary','15:40'); log(T,'PRJ003','EXC-03',0,0,'Breakdown',0,9,'Bikash Chaudhary','15:45','Waiting for track chain from Kathmandu');
+  day(T).push({time: '09:30', prj: 'PRJ003', type: 'Breakdown', id: 'EXC-03', name: 'Excavator 14 t', cond: 'Breakdown', work: 'Track chain broken · repair expected ' + isoAdd(T, 2), by: 'Bikash Chaudhary'});
+  day(T).push({time: '08:15', prj: 'PRJ002', type: 'Tank check', ftype: 'Diesel', meas: 865, diff: -45, by: 'Hari Gurung'});
+  day(T).push({time: '11:00', prj: 'PRJ001', type: 'Fuel in', ftype: 'Diesel', recv: 400, by: 'Sita Mahato'});
+  log(T,'PRJ001','SMP-EXC-01',7,96,'Working',1,0,'Ram Yadav','16:50','Excavation Ch 3+220–3+330');
+
+  const compute = d => {
+    const rows = db.days[d] || [], closed = d < T;
+    const sites = db.projects.filter(p => p.active === 'Yes').map(p => {
+      const ms = db.machines.filter(m => m.project === p.code && m.active === 'Yes'), mine = rows.filter(r => r.prj === p.code);
+      const s = {code: p.code, name: p.name, machines: ms.length, logged: 0, hrs: 0, km: 0, idle: 0, bdh: 0, fuel: 0, recv: 0, fuelAlerts: 0, dip: '', entries: mine.length, last: '', alerts: [], down: 0, downNames: [], users: db.users.filter(u => u.project === p.code && u.active === 'Yes').length};
+      const down = {}, lid = {}; let fH = 0, hF = 0;
+      mine.forEach(r => { if (r.time > s.last) s.last = r.time;
+        if (r.type === 'Log') { s.logged++; lid[r.id] = 1; if (r.meter === 'Km') s.km += r.worked; else { s.hrs += r.worked; s.idle += +r.idle || 0; if (r.fuel > 0 && r.worked > 0) { fH += r.fuel; hF += r.worked } } s.bdh += +r.bdh || 0; s.fuel += r.fuel; if (r.cond === 'Breakdown' || r.bdh > 0) down[r.id] = r.name; if (r.check && r.check !== 'Normal') { s.fuelAlerts++; s.alerts.push({sev: 'Watch', kind: 'Fuel', text: `${r.name} (${r.id}): fuel ${r.check}` + (r.eff !== '' ? ` – ${r.eff} ${r.meter === 'Km' ? 'km/L' : 'L/hr'}` : ` – ${r.fuel} L`)}) } }
+        else if (r.type === 'Fuel in') s.recv += r.recv;
+        else if (r.type === 'Tank check') { s.dip = r.diff; if (Math.abs(r.diff) > 20) s.alerts.push({sev: 'Action', kind: 'Tank', text: `${r.ftype} tank ${r.diff > 0 ? '+' : ''}${r.diff} L vs book`}) }
+        else if (r.type === 'Breakdown') { down[r.id] = r.name; s.alerts.push({sev: 'Action', kind: 'Breakdown', text: `Breakdown: ${r.name} (${r.id}) – ${r.work}`}) } });
+      s.down = Object.keys(down).length; s.downNames = Object.values(down); s.notLogged = ms.filter(m => !lid[m.id]).length;
+      s.lph = hF ? +(fH / hF).toFixed(1) : ''; const ab = s.hrs + s.idle + s.bdh; s.avail = ab ? Math.round((s.hrs + s.idle) / ab * 100) : ''; s.util = s.hrs + s.idle ? Math.round(s.hrs / (s.hrs + s.idle) * 100) : '';
+      s.status = !s.machines ? 'Setup' : (s.down || s.alerts.some(a => a.sev === 'Action') || (closed && !s.logged)) ? 'Red' : (s.fuelAlerts || s.notLogged) ? 'Amber' : 'Green';
+      if (closed && s.machines && !s.logged) s.alerts.push({sev: 'Action', kind: 'Report', text: 'No machine logged'});
+      return s });
+    const rk = {Red: 0, Amber: 1, Green: 2, Setup: 3}; sites.sort((a, b) => rk[a.status] - rk[b.status] || b.down - a.down);
+    const sm = k => +sites.reduce((x, s) => x + (+s[k] || 0), 0).toFixed(1);
+    let fH = 0, hF = 0; rows.forEach(r => { if (r.type === 'Log' && r.meter === 'Hour' && r.fuel > 0 && r.worked > 0) { fH += r.fuel; hF += r.worked } });
+    const tot = {sites: sites.length, reported: sites.filter(s => s.entries).length, machines: sm('machines'), logged: sm('logged'), hrs: sm('hrs'), km: sm('km'), bdh: sm('bdh'), down: sm('down'), fuel: sm('fuel'), recv: sm('recv'), lph: hF ? +(fH / hF).toFixed(1) : '', red: sites.filter(s => s.status === 'Red').length, amber: sites.filter(s => s.status === 'Amber').length, green: sites.filter(s => s.status === 'Green').length};
+    const auto = [`${tot.reported} of ${tot.sites} sites sent entries · ${tot.logged} of ${tot.machines} machines logged.`, `${tot.hrs} machine-hours and ${tot.km} km worked · ${tot.fuel} L fuel issued${tot.lph !== '' ? ` (avg ${tot.lph} L/hr)` : ''}.`];
+    const dn = sites.filter(s => s.down); if (dn.length) auto.push(`${tot.down} machine(s) down: ` + dn.map(s => s.name + ' – ' + s.downNames.join(', ')).join('; ') + '.');
+    const fa = sites.filter(s => s.fuelAlerts); if (fa.length) auto.push('Fuel use outside normal at: ' + fa.map(s => `${s.name} (${s.fuelAlerts})`).join(', ') + '.');
+    const tk = sites.filter(s => s.alerts.some(a => a.kind === 'Tank')); if (tk.length) auto.push('Tank stock does not match book at: ' + tk.map(s => `${s.name} (${s.dip} L)`).join(', ') + '.');
+    const si = sites.filter(s => s.machines && !s.entries); if (si.length) auto.push((closed ? 'No report from: ' : 'Not reported yet: ') + si.map(s => s.name).join(', ') + '.');
+    return {date: d, closed, tot, sites, auto, today: T};
+  };
+  const AI = {date: Y, text: 'Yesterday 3 of 4 sites reported. Work was steady on Siraha Pkg 10 and Suketar Road (23 machine-hours, 322 km). The main problem is Sindhulimadi–Udaypur–Katari: the 14 t excavator has been down since yesterday afternoon with a broken track chain, so excavation there has stopped – please confirm the spare-part dispatch from Kathmandu today. Suketar Road\'s excavator burned 20 L/hr against a normal 12–17 L/hr; ask the site in-charge to check the fuel slip and meter photo. Mirchaiya–Katari–Ghurmi sent nothing – call the site in-charge before 10 am.\n\nDecisions for you: (1) approve the track chain purchase for PRJ003, (2) ask for a fuel explanation from PRJ002.', at: '07:20'};
+  const me = a => { const u = db.users.find(x => x.u === String(a.u || '').toUpperCase() && x.pin === String(a.p || '')); if (!u) throw new Error('LOGIN: Wrong username or PIN'); if (u.active !== 'Yes') throw new Error('LOGIN: This username is switched off. Ask the CEO.'); return u };
+  const prj = c => db.projects.find(p => p.code === c);
+  const admin = () => ({projects: db.projects.map(p => ({...p})), users: db.users.filter(u => u.role !== 'CEO').map(u => ({...u})), machines: db.machines.map(m => ({...m}))});
+  const pin = () => String(1000 + Math.floor(Math.random() * 9000));
+  return {
+    login: (a, au) => { const u = me(au); u.last = 'now'; return {u: u.u, name: u.name, role: u.role, project: u.project, pname: u.role === 'CEO' ? 'All projects' : prj(u.project).name} },
+    init: (a, au) => { const u = me(au), p = prj(u.project), logged = {}; [T, Y].forEach(d => (db.days[d] || []).forEach(r => { if (r.prj === u.project && r.type === 'Log') logged[d + '|' + r.id] = 1 }));
+      return {project: p.code, pname: p.name, name: u.name, u: u.u, machines: db.machines.filter(m => m.project === p.code && m.active === 'Yes').map(m => ({...m})), logged, entries: (db.days[T] || []).filter(r => r.prj === p.code).slice().reverse(), stock: {Diesel: p.diesel, Petrol: p.petrol}, today: T} },
+    saveLog: (r, au) => { const u = me(au), m = db.machines.find(x => x.project === u.project && x.id === r.id); if ((db.days[r.date] || []).some(x => x.prj === u.project && x.type === 'Log' && x.id === r.id)) throw new Error('Already logged for this date. Ask the office to correct it.'); log(r.date, u.project, r.id, +(r.end - r.start).toFixed(1), +r.fuel || 0, r.cond, r.idle, r.bdh, u.name, new Date().toTimeString().slice(0, 5), r.work); m.last = Math.max(m.last ?? 0, r.end); prj(u.project)[m.fuel === 'Petrol' ? 'petrol' : 'diesel'] -= +r.fuel || 0; return {ok: true} },
+    saveFuel: (r, au) => { const u = me(au); day(T).push({time: new Date().toTimeString().slice(0, 5), prj: u.project, type: 'Fuel in', ftype: r.fuel, recv: r.qty, by: u.name}); prj(u.project)[r.fuel === 'Petrol' ? 'petrol' : 'diesel'] += r.qty; return {ok: true} },
+    saveDip: (r, au) => { const u = me(au), p = prj(u.project), b = r.fuel === 'Petrol' ? p.petrol : p.diesel; day(T).push({time: new Date().toTimeString().slice(0, 5), prj: u.project, type: 'Tank check', ftype: r.fuel, meas: r.meas, diff: +(r.meas - b).toFixed(1), by: u.name}); return {ok: true} },
+    saveBreakdown: (r, au) => { const u = me(au), m = db.machines.find(x => x.project === u.project && x.id === r.id); day(T).push({time: new Date().toTimeString().slice(0, 5), prj: u.project, type: 'Breakdown', id: m.id, name: m.name, cond: 'Breakdown', work: r.fault + (r.eta ? ' · repair expected ' + r.eta : ''), by: u.name}); return {ok: true} },
+    ceoHome: (a, au) => { me(au); const R = compute(a.date || T); R.ai = AI; return R },
+    projectDay: (a, au) => { me(au); const p = prj(a.code); return {code: p.code, name: p.name, date: a.date, entries: (db.days[a.date] || []).filter(r => r.prj === a.code).slice().reverse(), stock: {Diesel: p.diesel, Petrol: p.petrol}} },
+    admin: (a, au) => { me(au); return admin() },
+    addProject: (a, au) => { me(au); const c = String(a.code || '').trim().toUpperCase(); if (!/^[A-Z0-9]{2,8}$/.test(c)) throw new Error('Project code: 2–8 letters/numbers, no spaces (e.g. PRJ005)'); if (prj(c)) throw new Error('Code ' + c + ' already used'); if (!a.name) throw new Error('Project name missing'); db.projects.push({code: c, name: a.name, loc: a.loc, incharge: a.incharge, active: 'Yes', diesel: +a.diesel || 0, petrol: +a.petrol || 0}); return admin() },
+    setProject: (a, au) => { me(au); prj(a.code).active = a.active; return admin() },
+    addUser: (a, au) => { me(au); const p = prj(a.project); if (!p) throw new Error('Choose a project'); if (!a.name) throw new Error('Write the staff name'); const mine = db.users.filter(u => u.project === p.code); if (mine.filter(u => u.active === 'Yes').length >= 5) throw new Error('This site already has 5 users. Switch one off first.'); let n = 1, ex; for (; n <= 5; n++) { ex = mine.find(u => u.u === p.code + '-' + n); if (!ex || ex.active !== 'Yes') break } const nu = {u: p.code + '-' + n, pin: pin(), name: a.name, role: 'Site', project: p.code, active: 'Yes', last: ''}; if (ex) Object.assign(ex, nu); else db.users.push(nu); return {...nu, pname: p.name, admin: admin()} },
+    setUser: (a, au) => { me(au); const x = db.users.find(u => u.u === a.u); if (a.active === 'Yes' && db.users.filter(u => u.project === x.project && u.active === 'Yes').length >= 5) throw new Error('Site already has 5 active users'); x.active = a.active; return admin() },
+    resetPin: (a, au) => { me(au); const x = db.users.find(u => u.u === a.u); x.pin = pin(); return {...x, admin: admin()} },
+    addMachine: (a, au) => { me(au); const id = String(a.id || '').trim().toUpperCase().replace(/\s+/g, '-'); if (!a.project) throw new Error('Choose a project'); if (!id) throw new Error('Machine ID / number missing'); if (!a.name) throw new Error('Machine name missing'); if (db.machines.some(m => m.project === a.project && m.id === id)) throw new Error(id + ' already in ' + a.project); db.machines.push({project: a.project, id, name: a.name, cat: a.cat, own: a.own, fuel: a.fuel, meter: a.meter, min: a.min === '' ? null : +a.min, max: a.max === '' ? null : +a.max, last: a.start === '' ? null : +a.start, active: 'Yes'}); return admin() },
+    setMachine: (a, au) => { me(au); db.machines.find(m => m.project === a.project && m.id === a.id).active = a.active; return admin() }
+  };
 })();
-const call = (fn, arg) => new Promise((res, rej) => {
-  if (IS_GAS) google.script.run.withSuccessHandler(res).withFailureHandler(rej)[fn](arg);
-  else if (API) fetch(API, {method: 'POST', body: JSON.stringify({fn, arg}), redirect: 'follow'})
+
+const auth = () => store.get(KEY + 'auth', null);
+const call = (fn, arg = {}) => new Promise((res, rej) => {
+  const au = auth() || {};
+  if (API) fetch(API, {method: 'POST', body: JSON.stringify({fn, arg, auth: au}), redirect: 'follow'})
     .then(r => r.json()).then(j => j.ok ? res(j.data) : rej(new Error(j.error))).catch(rej);
-  else setTimeout(() => { try { res(MOCK[fn](arg)) } catch (e) { rej(e) } }, 400);
+  else setTimeout(() => { try { res(JSON.parse(JSON.stringify(MOCK[fn](arg, au)))) } catch (e) { rej(e) } }, 350);
 });
 
 /* ================= icons ================= */
 const S = (p, vb = '0 0 24 24') => `<svg viewBox="${vb}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const I = {
-  cam: S('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>'),
-  check: S('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),
-  chev: S('<path d="M9 5l7 7-7 7"/>'),
-  search: S('<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>'),
-  warn: S('<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/>'),
+  cam: S('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>'), check: S('<path d="M5 12.5l4.5 4.5L19 7.5"/>'), chev: S('<path d="M9 5l7 7-7 7"/>'),
+  search: S('<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>'), warn: S('<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/>'),
   log: S('<rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M9 8.5h6M9 12h6M9 15.5h3.5"/>'),
   fuel: S('<path d="M5 20V5.5A1.5 1.5 0 0 1 6.5 4h6A1.5 1.5 0 0 1 14 5.5V20M4 20h11M5 10h9"/><path d="M14 8l3 2.5v6a1.5 1.5 0 0 0 3 0V9l-2.5-2.5"/>'),
   dip: S('<rect x="4" y="8" width="16" height="12" rx="2.5"/><path d="M4 14.5h16"/><path d="M12 3v9"/>'),
   bd: S('<path d="M14.5 6.5a3.5 3.5 0 0 0-4.6 4.6L4 17l3 3 5.9-5.9a3.5 3.5 0 0 0 4.6-4.6l-2.2 2.2-2.1-.6-.6-2.1z"/>'),
-  home: S('<path d="M4 11l8-6.5 8 6.5V20h-5v-5h-6v5H4z"/>'),
-  send: S('<path d="M4 12l16-8-6 16-2.5-6.5z"/>'),
-  user: S('<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1-3.5 3.8-5.5 7-5.5s6 2 7 5.5"/>')
+  home: S('<path d="M4 11l8-6.5 8 6.5V20h-5v-5h-6v5H4z"/>'), send: S('<path d="M4 12l16-8-6 16-2.5-6.5z"/>'),
+  user: S('<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1-3.5 3.8-5.5 7-5.5s6 2 7 5.5"/>'), users: S('<circle cx="9" cy="9" r="3.2"/><path d="M3 19c.8-3 3.2-4.6 6-4.6s5.2 1.6 6 4.6"/><circle cx="17" cy="8" r="2.6"/><path d="M16.5 13.2c2.4.2 4 1.7 4.5 4.3"/>'),
+  grid: S('<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>'),
+  gear: S('<circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/>'),
+  spark: S('<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>'),
+  out: S('<path d="M10 5H5v14h5M15 8l4 4-4 4M19 12H9"/>'), plus: S('<path d="M12 5v14M5 12h14"/>'), wa: S('<path d="M5 19l1.2-3.6A7.5 7.5 0 1 1 9 18.4z"/><path d="M9.5 9.5c.3 2 1.8 3.6 4 4.2l1-1.1 1.6.8-.4 1.5c-3.2.2-6.6-3-6.5-6.4l1.5-.4.8 1.6z"/>')
 };
 const MI = {
-  'Heavy machine': '<svg viewBox="0 0 40 40"><rect x="4" y="27" width="20" height="7" rx="3.5" fill="#16181B"/><circle cx="9" cy="30.5" r="1.6" fill="#F2B705"/><circle cx="19" cy="30.5" r="1.6" fill="#F2B705"/><rect x="7" y="17" width="13" height="10" rx="1.5" fill="#F2B705" stroke="#16181B" stroke-width="1.6"/><rect x="9.5" y="19" width="5" height="4.5" fill="#BFE3F2" stroke="#16181B" stroke-width="1.2"/><path d="M20 20L29 10l6 7" stroke="#16181B" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M33 16l4 6h-7z" fill="#16181B"/></svg>',
-  Tipper: '<svg viewBox="0 0 40 40"><path d="M3 12h20v13H3z" fill="#F2B705" stroke="#16181B" stroke-width="1.6"/><path d="M23 16h7l5 5v4H23z" fill="#16181B"/><rect x="25" y="17.5" width="4" height="3" fill="#BFE3F2"/><circle cx="9" cy="28" r="3.6" fill="#16181B"/><circle cx="29" cy="28" r="3.6" fill="#16181B"/></svg>',
-  Tanker: '<svg viewBox="0 0 40 40"><rect x="3" y="13" width="21" height="11" rx="5.5" fill="#7CC4E8" stroke="#16181B" stroke-width="1.6"/><path d="M24 16h6l5 5v4H24z" fill="#16181B"/><circle cx="9" cy="28" r="3.6" fill="#16181B"/><circle cx="29" cy="28" r="3.6" fill="#16181B"/></svg>',
-  'Light vehicle': '<svg viewBox="0 0 40 40"><path d="M4 24l4-8h14l6 5h7v6H4z" fill="#F2B705" stroke="#16181B" stroke-width="1.6"/><path d="M11 17h6v4H9z" fill="#BFE3F2"/><circle cx="11" cy="28" r="3.6" fill="#16181B"/><circle cx="29" cy="28" r="3.6" fill="#16181B"/></svg>',
-  Motorbike: '<svg viewBox="0 0 40 40"><circle cx="10" cy="26" r="6" fill="none" stroke="#16181B" stroke-width="3"/><circle cx="30" cy="26" r="6" fill="none" stroke="#16181B" stroke-width="3"/><path d="M10 26l8-10h7l5 10M20 16l-3-5h-4" stroke="#16181B" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M17 20h9" stroke="#F2B705" stroke-width="4" stroke-linecap="round"/></svg>'
+  'Heavy machine': '<svg viewBox="0 0 40 40"><rect x="4" y="27" width="20" height="7" rx="3.5" fill="#1F1B0F"/><circle cx="9" cy="30.5" r="1.6" fill="#FFD43B"/><circle cx="19" cy="30.5" r="1.6" fill="#FFD43B"/><rect x="7" y="17" width="13" height="10" rx="1.5" fill="#FFD43B" stroke="#1F1B0F" stroke-width="1.6"/><rect x="9.5" y="19" width="5" height="4.5" fill="#BFE3F2" stroke="#1F1B0F" stroke-width="1.2"/><path d="M20 20L29 10l6 7" stroke="#1F1B0F" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M33 16l4 6h-7z" fill="#1F1B0F"/></svg>',
+  Tipper: '<svg viewBox="0 0 40 40"><path d="M3 12h20v13H3z" fill="#FFD43B" stroke="#1F1B0F" stroke-width="1.6"/><path d="M23 16h7l5 5v4H23z" fill="#1F1B0F"/><rect x="25" y="17.5" width="4" height="3" fill="#BFE3F2"/><circle cx="9" cy="28" r="3.6" fill="#1F1B0F"/><circle cx="29" cy="28" r="3.6" fill="#1F1B0F"/></svg>',
+  Tanker: '<svg viewBox="0 0 40 40"><rect x="3" y="13" width="21" height="11" rx="5.5" fill="#7CC4E8" stroke="#1F1B0F" stroke-width="1.6"/><path d="M24 16h6l5 5v4H24z" fill="#1F1B0F"/><circle cx="9" cy="28" r="3.6" fill="#1F1B0F"/><circle cx="29" cy="28" r="3.6" fill="#1F1B0F"/></svg>',
+  'Light vehicle': '<svg viewBox="0 0 40 40"><path d="M4 24l4-8h14l6 5h7v6H4z" fill="#FFD43B" stroke="#1F1B0F" stroke-width="1.6"/><path d="M11 17h6v4H9z" fill="#BFE3F2"/><circle cx="11" cy="28" r="3.6" fill="#1F1B0F"/><circle cx="29" cy="28" r="3.6" fill="#1F1B0F"/></svg>',
+  Motorbike: '<svg viewBox="0 0 40 40"><circle cx="10" cy="26" r="6" fill="none" stroke="#1F1B0F" stroke-width="3"/><circle cx="30" cy="26" r="6" fill="none" stroke="#1F1B0F" stroke-width="3"/><path d="M10 26l8-10h7l5 10M20 16l-3-5h-4" stroke="#1F1B0F" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M17 20h9" stroke="#FFC400" stroke-width="4" stroke-linecap="round"/></svg>',
+  Plant: '<svg viewBox="0 0 40 40"><rect x="5" y="14" width="22" height="16" rx="2" fill="#FFD43B" stroke="#1F1B0F" stroke-width="1.6"/><path d="M27 18h6v12h-6M10 14V8h6v6" stroke="#1F1B0F" stroke-width="2" fill="none"/><circle cx="16" cy="22" r="4" fill="none" stroke="#1F1B0F" stroke-width="2"/></svg>'
 };
+const CATS = ['Heavy machine', 'Tipper', 'Tanker', 'Light vehicle', 'Motorbike', 'Plant'];
 const micon = c => MI[c] || MI['Heavy machine'];
 
 /* ================= state ================= */
-let D = null, view = 'home', cur = null, F = {}, busy = false, filter = 'pending', q = '', last = null;
-const queue = () => store.get('cl_queue', []);
-const user = () => store.get('cl_user', '');
+let D = null, ME = store.get(KEY + 'me', null), view = 'login', cur = null, F = {}, busy = false, filter = 'pending', q = '';
+let R = null, ceoDate = null, AD = null, site = null, newU = null, mProj = '', lastFn = null;
+const queue = () => store.get(KEY + 'queue', []);
 const loggedOn = (id, d) => D && D.logged[d + '|' + id];
 const loggedToday = id => loggedOn(id, iso(new Date()));
 const unitOf = m => m.meter === 'Hour' ? t('hrs') : t('km');
-const initials = s => String(s).trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
-const fmtN = n => (Math.round(n * 10) / 10).toLocaleString('en-IN');
+const initials = s => String(s || '?').trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
+const fmtN = n => (n === '' || n == null || isNaN(n)) ? '—' : (Math.round(n * 10) / 10).toLocaleString('en-IN');
+const isCEO = () => ME && ME.role === 'CEO';
 
-function toast(msg) { const el = $('#toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 2600) }
+function toast(msg) { const el = $('#toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 2800) }
 function header(title, sub, back) {
-  $('#ttl').textContent = title || (D ? D.project : 'Site log');
+  $('#ttl').textContent = title || 'Contech Site Log';
   $('#sub').textContent = sub ?? dateLine(new Date());
   $('#back').classList.toggle('hide', !back);
   document.querySelectorAll('[data-lang]').forEach(b => b.classList.toggle('on', b.dataset.lang === L));
   document.documentElement.lang = L === 'ne' ? 'ne' : 'en';
 }
-function bar(html) { $('#barin').innerHTML = html || ''; $('#bar').classList.toggle('hide', !html) }
+function bar(html) { $('#barin').innerHTML = html || ''; $('#barin').classList.remove('tabs'); $('#bar').classList.toggle('hide', !html) }
+function tabs(on) {
+  bar(`<button data-tab="ceo" class="${on === 'ceo' ? 'on' : ''}">${I.grid}All sites</button><button data-tab="staff" class="${on === 'staff' ? 'on' : ''}">${I.users}Staff</button><button data-tab="setup" class="${on === 'setup' ? 'on' : ''}">${I.gear}Projects &amp; machines</button>`);
+  $('#barin').classList.add('tabs');
+}
 function netLine() { const n = $('#net'); n.textContent = t('offline'); n.classList.toggle('show', !navigator.onLine) }
+const loading = () => { $('#app').innerHTML = `<div class="load"><span class="spin"></span>${L === 'ne' ? 'खुल्दैछ…' : 'Opening…'}</div>` };
+const demoHint = () => LIVE ? '' : `<div class="banner demo">${t('demo')}</div>`;
 
-/* ================= views ================= */
-function vUser() {
-  header(t('pick'), D ? D.project : '', !!user());
-  const u = user();
-  $('#app').innerHTML = `<div class="card"><div class="people">${D.staff.map(s => `<button class="person ${s === u ? 'on' : ''}" data-user="${esc(s)}"><span class="avatar">${esc(initials(s))}</span>${esc(s)}</button>`).join('')}</div>
-   <label class="lbl" for="oth" style="margin-top:18px">${t('other')}</label><div class="field"><input id="oth" type="text" autocomplete="name"></div></div>`;
-  bar(`<button class="btn pri" id="othok">${t('ok')}</button>`);
+/* ================= login ================= */
+function vLogin(msg) {
+  view = 'login'; header('Contech Site Log', dateLine(new Date()), false);
+  $('#app').innerHTML = `<div class="login">${demoHint()}
+    <div class="logo">${micon('Heavy machine')}</div><h1>Contech Site Log</h1><p class="sub">${t('signinS')}</p>
+    <form class="card" id="lf" autocomplete="on">
+      <label class="lbl" for="lu">${t('user')}</label><div class="field"><input id="lu" class="uname" autocapitalize="characters" autocomplete="username" placeholder="PRJ001-1" value="${esc(store.get(KEY + 'lastU', ''))}"></div>
+      <label class="lbl" for="lp">${t('pin')}</label><div class="field"><input id="lp" class="pinin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="••••" maxlength="8"></div>
+      ${msg ? `<div class="err">${esc(msg)}</div>` : ''}
+      ${LIVE ? '' : `<p class="hint">Practice logins – CEO: <b>CEO</b> / <b>0000</b> · Site staff: <b>PRJ001-1</b> / <b>1234</b></p>`}
+    </form></div>`;
+  bar(`<button class="btn pri" id="dologin">${I.user}${t('signin')}</button>`);
+}
+async function doLogin() {
+  const u = $('#lu').value.trim().toUpperCase(), p = $('#lp').value.trim();
+  if (!u || !p) return vLogin(t('req'));
+  const b = $('#dologin'); b.disabled = true; b.innerHTML = `<span class="spin"></span>`;
+  store.set(KEY + 'auth', {u, p});
+  try { ME = await call('login'); store.set(KEY + 'me', ME); store.set(KEY + 'lastU', u); boot() }
+  catch (e) { store.del(KEY + 'auth'); vLogin(String(e.message || e).replace(/^LOGIN:\s*/, '')) }
+}
+function logout() { $('#toast').classList.remove('show'); store.del(KEY + 'auth'); store.del(KEY + 'me'); ME = null; D = null; R = null; AD = null; vLogin() }
+function failed(e) {
+  const m = String(e && e.message || e);
+  if (/^LOGIN:/.test(m)) { logout(); vLogin(m.replace(/^LOGIN:\s*/, '')); return true }
+  return false;
+}
+function loadErr(e, again) {
+  if (failed(e)) return;
+  $('#app').innerHTML = `<div class="card done q"><div class="ok">${I.warn.replace('<svg', '<svg style="color:var(--warn)"')}</div><h2>${t('loadErr')}</h2><p class="sub">${esc(e && e.message || e)}</p></div>`;
+  bar(`<button class="btn sec" id="lo">${I.out}${t('logout')}</button><button class="btn pri" id="retry">${t('retry')}</button>`); $('#retry').onclick = again;
 }
 
+/* ================= SITE views ================= */
 function vHome() {
-  header('', null, false);
+  header(D.pname, D.project + ' · ' + dateLine(new Date()), false);
   const ms = D.machines, done = ms.filter(m => loggedToday(m.id)), pend = ms.filter(m => !loggedToday(m.id));
   const n = done.length, tot = ms.length, pct = tot ? Math.round(n / tot * 100) : 0, qn = queue().length;
-  $('#app').innerHTML = (LIVE ? '' : `<div class="banner demo">${t('demo')}</div>`)
+  $('#app').innerHTML = demoHint()
   + (qn ? `<div class="banner">${I.warn.replace('<svg', '<svg width="22" height="22"')}<span>${qn} ${t('waiting')}</span><button id="flush">${t('sendNow')}</button></div>` : '')
-  + `<div class="card"><div class="hello"><span class="avatar">${esc(initials(user()))}</span><div style="flex:1"><b>${t('hello')}, ${esc(user())}</b><p class="sub">${esc(D.project)}</p></div><button class="btn sec" id="who" style="flex:none;min-height:44px;padding:0 14px;font-size:.88rem">${t('change')}</button></div>
+  + `<div class="card"><div class="hello"><span class="avatar">${esc(initials(D.name))}</span><div style="flex:1"><b>${t('hello')}, ${esc(D.name)}</b><p class="sub">${esc(D.u)} · ${esc(D.project)}</p></div><button class="btn sec sm" id="lo">${t('logout')}</button></div>
      <div class="prog"><div class="row"><div class="big num">${n}<span> / ${tot} ${t('logged')}</span></div><b style="color:${pend.length ? 'var(--warn)' : 'var(--ok)'}">${pend.length ? pend.length + ' ' + t('left') : '✓ ' + t('allDone')}</b></div>
      <div class="meter ${pct === 100 ? 'full' : ''}"><i style="width:${pct}%"></i></div></div></div>
    <div class="acts">
-     <button class="act main" data-go="pickM"><span class="ico" style="color:var(--ink)">${I.log}</span><span><b style="font-size:1.15rem">${t('log')}</b><br><small>${t('logS')}</small></span><span class="go">${I.chev}</span></button>
+     <button class="act main" data-go="pickM"><span class="ico">${I.log}</span><span><b style="font-size:1.15rem">${t('log')}</b><br><small>${t('logS')}</small></span><span class="go">${I.chev}</span></button>
      <button class="act" data-go="fuelin"><span class="ico b">${I.fuel}</span><b>${t('fuelin')}</b><small>${t('fuelinS')}</small></button>
      <button class="act" data-go="dip"><span class="ico t">${I.dip}</span><b>${t('dip')}</b><small>${t('dipS')}</small></button>
      <button class="act" data-go="bd" style="grid-column:1/-1;flex-direction:row;align-items:center;min-height:84px"><span class="ico r">${I.bd}</span><span><b>${t('bd')}</b><br><small>${t('bdS')}</small></span></button>
    </div>
    <div class="h">${t('pendT')} <small>${pend.length}</small></div>
    <div class="list">${pend.length ? pend.map(rowM).join('') : `<div class="card empty">✓ ${t('allDone')}</div>`}</div>
-   ${done.length ? `<details class="done-list" style="margin-top:16px"><summary><span>${t('doneT')}</span><small class="pill p-ok">${done.length}</small></summary><div class="list">${done.map(rowM).join('')}</div></details>` : ''}`;
+   ${done.length ? `<details class="fold" style="margin-top:16px"><summary><span>${t('doneT')}</span><span class="pill p-ok">${done.length}</span></summary><div class="list">${done.map(rowM).join('')}</div></details>` : ''}
+   <details class="fold" style="margin-top:8px"><summary><span>${t('todayEnt')}</span><span class="pill p-y">${D.entries.length}</span></summary><div class="card">${D.entries.length ? D.entries.map(entRow).join('') : `<div class="empty">${t('none')}</div>`}
+     <div class="sum"><div><span>${t('stock')} · Diesel</span><b class="num">${fmtN(D.stock.Diesel)} L</b></div><div><span>${t('stock')} · Petrol</span><b class="num">${fmtN(D.stock.Petrol)} L</b></div></div></div></details>`;
   bar('');
+}
+function entRow(r) {
+  const unit = r.meter === 'Km' ? 'km' : 'hrs';
+  let main = '', sub = '';
+  if (r.type === 'Log') { main = `${r.name} · ${fmtN(r.worked)} ${unit}`; sub = `${r.cond}${r.fuel ? ` · ${r.fuel} L fuel` : ''}${r.check && r.check !== 'Normal' ? ` · fuel ${r.check}` : ''}${r.work ? ' · ' + r.work : ''}` }
+  else if (r.type === 'Fuel in') { main = `${t('fuelin')} · ${r.ftype} ${fmtN(r.recv)} L`; sub = '' }
+  else if (r.type === 'Tank check') { main = `${t('dip')} · ${r.ftype} ${fmtN(r.meas)} L`; sub = `${t('diff')} ${r.diff > 0 ? '+' : ''}${r.diff} L` }
+  else { main = `${t('bd')} · ${r.name}`; sub = r.work }
+  const bad = (r.type === 'Breakdown' || r.cond === 'Breakdown' || (r.check && r.check !== 'Normal') || (r.type === 'Tank check' && Math.abs(r.diff) > 20));
+  const ph = [r.ph1, r.ph2].filter(Boolean).map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener">photo ${i + 1}</a>`).join(' · ');
+  return `<div class="ent"><time>${esc(r.time)}</time><div class="tx"><b style="${bad ? 'color:var(--bad)' : ''}">${esc(main)}</b><small>${esc(sub)}${sub ? ' · ' : ''}${esc(r.by || '')}${ph ? ' · ' + ph : ''}</small></div></div>`;
 }
 function rowM(m) {
   const ok = loggedToday(m.id);
   return `<button class="mrow" data-m="${esc(m.id)}"><span class="mic">${micon(m.cat)}</span><span class="mname"><b>${esc(m.name)}</b><small>${esc(m.id)} · ${esc(m.last ?? '—')} ${unitOf(m)}</small></span><span class="pill ${ok ? 'p-ok' : 'p-pend'}">${ok ? '✓ ' + t('done') : t('pending')}</span></button>`;
 }
-
 function vPick() {
-  header(t('log'), D.project, true);
+  header(t('log'), D.pname, true);
   $('#app').innerHTML = `<div class="search">${I.search}<input class="plain" id="q" type="search" placeholder="${esc(t('search'))}" value="${esc(q)}" autocomplete="off"></div>
-   <div class="seg" style="margin-bottom:14px" data-filter><button data-f="pending" class="${filter === 'pending' ? 'on' : ''}">${t('pending')}</button><button data-f="all" class="${filter === 'all' ? 'on' : ''}">${t('all')}</button></div>
+   <div class="seg" style="margin-bottom:14px"><button data-f="pending" class="${filter === 'pending' ? 'on' : ''}">${t('pending')}</button><button data-f="all" class="${filter === 'all' ? 'on' : ''}">${t('all')}</button></div>
    <div class="list" id="mlist"></div>`;
   drawPick(); bar('');
 }
@@ -356,8 +535,7 @@ function drawPick() {
   const ms = D.machines.filter(m => (filter === 'all' || !loggedToday(m.id)) && (!s || (m.name + ' ' + m.id).toLowerCase().includes(s)));
   $('#mlist').innerHTML = ms.length ? ms.map(rowM).join('') : `<div class="card empty">${filter === 'pending' && !s ? '✓ ' + t('allDone') : t('none')}</div>`;
 }
-
-const stepH = (n, title, tag) => `<div class="sh"><span class="sn" data-sn="${n}">${n}</span><b>${title}</b>${tag || ''}</div>`;
+const stepH = (n, title, tag) => `<div class="sh"><span class="sn">${n}</span><b>${title}</b>${tag || ''}</div>`;
 const reqT = () => `<span class="req">${t('needed')}</span>`, optT = () => `<span class="opt">${t('optional')}</span>`;
 const emsg = id => `<div class="emsg" id="e_${id}">${I.warn.replace('<svg', '<svg width="18" height="18"')}<span></span></div>`;
 function photoBox(name, label, sub) {
@@ -373,32 +551,26 @@ function vLog() {
   $('#app').innerHTML = `
   <div class="card mhead"><span class="mic">${micon(m.cat)}</span><div><b>${esc(m.name)}</b><div class="tags"><span class="tag">${esc(m.id)}</span><span class="tag">${esc(m.fuel)}</span><span class="tag">${m.meter === 'Hour' ? t('hrs') : t('km')}</span></div></div></div>
   <section class="step">${stepH(1, t('day'))}<div class="seg" data-seg="day"><button data-v="tdy" class="${F.day === 'tdy' ? 'on' : ''}">${t('tdy')}</button><button data-v="yst" class="${F.day === 'yst' ? 'on' : ''}">${t('yst')}</button></div></section>
-  <section class="step" id="s_read">${stepH(2, t('reading'), reqT())}
+  <section class="step">${stepH(2, t('reading'), reqT())}
     ${hasLast ? `<div class="prev"><span>${t('prevR')}</span><b class="num">${esc(fmtN(+m.last))} <small style="font-size:.9rem">${u}</small></b></div>` : `<label class="lbl" for="start">${t('startR')}</label>${numField('start', u, F.start)}`}
-    <label class="lbl" for="end">${t('endR')}</label>${numField('end', u, F.end)}
-    <div id="calc1"></div></section>
-  <section class="step" id="s_fuel">${stepH(3, t('fuel'))}
-    <label class="lbl" for="fuel">${t('fuelL')}</label>${numField('fuel', 'L', F.fuel, '0')}<div class="hint">${t('fuelHint')}</div>
-    <div id="calc2"></div></section>
-  <section class="step" id="s_cond">${stepH(4, t('cond'))}
+    <label class="lbl" for="end">${t('endR')}</label>${numField('end', u, F.end)}<div id="calc1"></div></section>
+  <section class="step">${stepH(3, t('fuel'))}<label class="lbl" for="fuel">${t('fuelL')}</label>${numField('fuel', 'L', F.fuel, '0')}<div class="hint">${t('fuelHint')}</div><div id="calc2"></div></section>
+  <section class="step">${stepH(4, t('cond'))}
     <div class="cond" data-seg="cond">${['W', 'I', 'B', 'N'].map(v => `<button data-v="${v}" class="${F.cond === v ? 'on' : ''}"><i></i>${t(v)}</button>`).join('')}</div>
     <div id="bdhWrap" class="${F.cond === 'B' ? '' : 'hide'}"><label class="lbl" for="bdh">${t('bdh')}</label>${numField('bdh', t('hrs'), F.bdh)}</div>
     <div id="idleWrap" class="${m.meter === 'Hour' && F.cond !== 'N' ? '' : 'hide'}"><label class="lbl" for="idle">${t('idle')} <span class="opt">${t('optional')}</span></label>${numField('idle', t('hrs'), F.idle)}</div></section>
   <section class="step">${stepH(5, t('work'), optT())}<div class="field"><input id="work" type="text" value="${esc(F.work ?? '')}" placeholder="${esc(t('workPh'))}"></div></section>
-  <section class="step" id="s_ph">${stepH(6, t('photos'), reqT())}
-    <div class="photos">${photoBox('mp', t('mphoto'), t('needed'))}${photoBox('fp', t('fphoto'), t('ifFuel'))}</div>${emsg('ph')}</section>`;
+  <section class="step">${stepH(6, t('photos'), reqT())}<div class="photos">${photoBox('mp', t('mphoto'), t('needed'))}${photoBox('fp', t('fphoto'), t('ifFuel'))}</div>${emsg('ph')}</section>`;
   bar(`<button class="btn pri" id="save">${I.send}${t('save')}</button>`);
   calc();
 }
-
 function calc() {
   const m = cur; if (!m || view !== 'log') return;
   const start = (m.last != null && m.last !== '') ? +m.last : parseFloat($('#start')?.value);
   const end = parseFloat($('#end')?.value), fuel = parseFloat($('#fuel')?.value) || 0, u = unitOf(m);
   let h1 = '', h2 = '';
   if (!isNaN(end) && !isNaN(start)) {
-    const used = +(end - start).toFixed(1);
-    const bad = used < 0 || (m.meter === 'Hour' && used > 24);
+    const used = +(end - start).toFixed(1), bad = used < 0 || (m.meter === 'Hour' && used > 24);
     h1 = `<div class="calc ${bad ? 'c-bad' : 'c-info'}"><span>${t('worked')}</span><b class="num">${fmtN(used)} ${u}</b></div>`;
     if (fuel > 0 && used > 0) {
       const eff = m.meter === 'Hour' ? fuel / used : used / fuel, eu = m.meter === 'Hour' ? t('lhr') : t('km') + '/L';
@@ -409,66 +581,168 @@ function calc() {
   $('#calc1').innerHTML = h1; $('#calc2').innerHTML = h2;
   const fp = $('#box_fp'); if (fp && !F.fp) fp.querySelector('small').textContent = fuel > 0 ? t('needed') : t('ifFuel');
 }
-
 function vFuel() {
-  F.ft = F.ft || 'Diesel';
-  header(t('fuelin'), D.project, true);
+  F.ft = F.ft || 'Diesel'; header(t('fuelin'), D.pname, true);
   $('#app').innerHTML = `
   <section class="step">${stepH(1, t('fueltype'))}<div class="seg" data-seg="ft"><button data-v="Diesel" class="${F.ft === 'Diesel' ? 'on' : ''}">Diesel</button><button data-v="Petrol" class="${F.ft === 'Petrol' ? 'on' : ''}">Petrol</button></div></section>
-  <section class="step">${stepH(2, t('qty'), reqT())}${numField('qty', 'L', F.qty)}
-    <label class="lbl" for="rate">${t('rate')} <span class="opt">${t('optional')}</span></label>${numField('rate', 'Rs', F.rate)}<div id="calc3"></div></section>
-  <section class="step">${stepH(3, t('supp'), optT())}<div class="field"><input id="supp" type="text" value="${esc(F.supp ?? '')}"></div>
-    <label class="lbl" for="bill">${t('bill')}</label><div class="field"><input id="bill" type="text" value="${esc(F.bill ?? '')}"></div></section>
-  <section class="step" id="s_ph">${stepH(4, t('bphoto'), reqT())}<div class="photos one">${photoBox('bp', t('bphoto'), t('needed'))}</div>${emsg('ph')}</section>`;
-  bar(`<button class="btn pri" id="save">${I.send}${t('save')}</button>`);
-  fuelCalc();
+  <section class="step">${stepH(2, t('qty'), reqT())}${numField('qty', 'L', F.qty)}<label class="lbl" for="rate">${t('rate')} <span class="opt">${t('optional')}</span></label>${numField('rate', 'Rs', F.rate)}<div id="calc3"></div></section>
+  <section class="step">${stepH(3, t('supp'), optT())}<div class="field"><input id="supp" type="text" value="${esc(F.supp ?? '')}"></div><label class="lbl" for="bill">${t('bill')}</label><div class="field"><input id="bill" type="text" value="${esc(F.bill ?? '')}"></div></section>
+  <section class="step">${stepH(4, t('bphoto'), reqT())}<div class="photos one">${photoBox('bp', t('bphoto'), t('needed'))}</div>${emsg('ph')}</section>`;
+  bar(`<button class="btn pri" id="save">${I.send}${t('save')}</button>`); fuelCalc();
 }
 function fuelCalc() { const el = $('#calc3'); if (!el) return; const q2 = parseFloat($('#qty')?.value), r = parseFloat($('#rate')?.value); el.innerHTML = q2 > 0 && r > 0 ? `<div class="calc c-info"><span>Total</span><b class="num">Rs ${Math.round(q2 * r).toLocaleString('en-IN')}</b></div>` : '' }
-
 function vDip() {
-  F.ft = F.ft || 'Diesel';
-  header(t('dip'), D.project, true);
+  F.ft = F.ft || 'Diesel'; header(t('dip'), D.pname, true);
   $('#app').innerHTML = `
   <section class="step">${stepH(1, t('fueltype'))}<div class="seg" data-seg="ft"><button data-v="Diesel" class="${F.ft === 'Diesel' ? 'on' : ''}">Diesel</button><button data-v="Petrol" class="${F.ft === 'Petrol' ? 'on' : ''}">Petrol</button></div>
     <div class="prev" style="margin-top:12px"><span>${t('book')}</span><b class="num" id="bookv">${esc(fmtN(+(D.stock[F.ft] ?? 0)))} L</b></div></section>
   <section class="step">${stepH(2, t('meas'), reqT())}${numField('meas', 'L', F.meas)}<div id="dipg"></div></section>
-  <section class="step" id="s_ph">${stepH(3, t('dphoto'), reqT())}<div class="photos one">${photoBox('dp', t('dphoto'), t('needed'))}</div>${emsg('ph')}</section>`;
-  bar(`<button class="btn pri" id="save">${I.send}${t('save')}</button>`);
-  dipCalc();
+  <section class="step">${stepH(3, t('dphoto'), reqT())}<div class="photos one">${photoBox('dp', t('dphoto'), t('needed'))}</div>${emsg('ph')}</section>`;
+  bar(`<button class="btn pri" id="save">${I.send}${t('save')}</button>`); dipCalc();
 }
 function dipCalc() { const el = $('#dipg'); if (!el) return; const v = $('#meas').value; if (v === '') { el.innerHTML = ''; return } const d = (+v) - (+(D.stock[F.ft] ?? 0)); el.innerHTML = `<div class="calc ${Math.abs(d) > 20 ? 'c-bad' : 'c-ok'}"><span>${t('diff')}</span><b class="num">${d > 0 ? '+' : ''}${d.toFixed(1)} L</b></div>` }
-
 function vBd() {
-  header(t('bd'), D.project, true);
+  header(t('bd'), D.pname, true);
   $('#app').innerHTML = `
   <section class="step">${stepH(1, t('whichM'))}<div class="field"><select id="bm">${D.machines.map(m => `<option value="${esc(m.id)}" ${F.bm === m.id ? 'selected' : ''}>${esc(m.name)} – ${esc(m.id)}</option>`).join('')}</select></div></section>
   <section class="step">${stepH(2, t('fault'), reqT())}<div class="field" id="f_fault"><textarea id="fault" placeholder="${esc(t('faultPh'))}">${esc(F.fault ?? '')}</textarea></div>${emsg('fault')}</section>
   <section class="step">${stepH(3, t('eta'), optT())}<div class="field"><input id="eta" type="date" value="${esc(F.eta ?? '')}"></div></section>
   <section class="step">${stepH(4, t('bdphoto'), optT())}<div class="photos one">${photoBox('bdp', t('bdphoto'), t('optional'))}</div></section>`;
-  bar(`<button class="btn pri" id="save" style="background:var(--bad)">${I.send}${t('save')}</button>`);
+  bar(`<button class="btn red" id="save">${I.send}${t('save')}</button>`);
 }
-
 function vDone(queued, lines) {
-  view = 'done';
-  header(queued ? t('queued') : t('saved'), D.project, false);
+  view = 'done'; header(queued ? t('queued') : t('saved'), D.pname, false);
   $('#app').innerHTML = `<div class="card done ${queued ? 'q' : ''}"><div class="ok">${queued ? I.warn.replace('<svg', '<svg style="color:var(--warn)"') : I.check.replace('<svg', '<svg style="color:var(--ok)"')}</div>
    <h2>${queued ? t('queued') : t('saved')}</h2><p class="sub">${queued ? t('queuedS') : t('savedS')}</p>
    <div class="sum">${(lines || []).map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div></div>`;
   const more = D.machines.filter(m => !loggedToday(m.id)).length;
-  bar(`<button class="btn sec" data-go="home">${I.home}${t('home')}</button>${last === 'saveLog' && more ? `<button class="btn yel" data-go="pickM">${t('next')}</button>` : ''}`);
+  bar(`<button class="btn sec" data-go="home">${I.home}${t('home')}</button>${lastFn === 'saveLog' && more ? `<button class="btn pri" data-go="pickM">${t('next')}</button>` : ''}`);
 }
 
-const VIEWS = {home: vHome, user: vUser, pickM: vPick, log: vLog, fuelin: vFuel, dip: vDip, bd: vBd};
+/* ================= CEO views ================= */
+const SC = {Red: 'var(--bad)', Amber: '#F59F00', Green: 'var(--ok)', Setup: '#C9BE9E'};
+async function vCeo(d) {
+  view = 'ceo'; ceoDate = d || ceoDate || iso(new Date());
+  header('All sites · equipment & fuel', dateLine(new Date(ceoDate + 'T12:00:00')), false); tabs('ceo');
+  if (!R || R.date !== ceoDate) { loading(); try { R = await call('ceoHome', {date: ceoDate}) } catch (e) { return loadErr(e, () => vCeo(ceoDate)) } if (view !== 'ceo') return }
+  drawCeo();
+}
+function drawCeo() {
+  const T = R.today || iso(new Date()), Y = isoAdd(T, -1), tt = R.tot, need = tt.red + tt.amber;
+  const head = need ? `${tt.red ? tt.red + ' site' + (tt.red > 1 ? 's need' : ' needs') + ' action' : ''}${tt.red && tt.amber ? ', ' : ''}${tt.amber ? tt.amber + ' to watch' : ''}` : (tt.logged ? 'All sites running normally' : 'No entries yet');
+  const alerts = []; R.sites.forEach(s => s.alerts.forEach(a => alerts.push({...a, site: s})));
+  alerts.sort((a, b) => (a.sev === 'Action' ? 0 : 1) - (b.sev === 'Action' ? 0 : 1));
+  const ai = R.ai;
+  $('#app').innerHTML = demoHint() + `
+   <div class="seg three" style="margin-bottom:12px"><button data-day="${T}" class="${ceoDate === T ? 'on' : ''}">Today</button><button data-day="${Y}" class="${ceoDate === Y ? 'on' : ''}">Yesterday</button><div class="field"><input id="cday" type="date" value="${esc(ceoDate)}" max="${T}" aria-label="Pick a day" style="min-height:54px;font-size:.85rem;padding:8px 6px"></div></div>
+   <div class="headline">${esc(head)}</div>
+   <div class="lights"><span class="light"><i style="background:var(--bad)"></i>${tt.red} Red</span><span class="light"><i style="background:#F59F00"></i>${tt.amber} Amber</span><span class="light"><i style="background:var(--ok)"></i>${tt.green} Green</span><button class="btn sec sm" id="reload" style="margin-left:auto">Refresh</button></div>
+   <div class="kpis">
+     <div class="kpi"><span>Sites reported</span><b>${tt.reported}<small> / ${tt.sites}</small></b></div>
+     <div class="kpi"><span>Machines logged</span><b>${tt.logged}<small> / ${tt.machines}</small></b></div>
+     <div class="kpi ${tt.down ? 'bad' : ''}"><span>Machines down</span><b>${tt.down}<small> · ${fmtN(tt.bdh)} h</small></b></div>
+     <div class="kpi"><span>Hours worked</span><b>${fmtN(tt.hrs)}</b></div>
+     <div class="kpi"><span>Fuel issued</span><b>${fmtN(tt.fuel)}<small> L</small></b></div>
+     <div class="kpi"><span>Avg fuel use</span><b>${fmtN(tt.lph)}<small> L/hr</small></b></div>
+   </div>
+   <div class="card ai"><h3>${I.spark}${ai ? 'AI summary · ' + esc(ai.date) : 'AI summary'}</h3>${ai ? `<p>${esc(ai.text)}</p>` : '<p class="sub">Written every morning at 07:20 for the previous day.</p>'}
+     <h3 style="margin-top:10px">${ceoDate === T ? 'Today so far' : 'This day in numbers'}</h3><ul>${R.auto.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+   <div class="h">Sites <small>tap a site for its entries</small></div>
+   <div class="list">${R.sites.map(siteCard).join('') || '<div class="card empty">No projects yet – add one under Projects &amp; machines</div>'}</div>
+   <div class="h" style="margin-top:16px">Exceptions <small>${alerts.length}</small></div>
+   <div class="card">${alerts.length ? alerts.map(a => `<div class="alert"><span class="pill ${a.sev === 'Action' ? 'p-bad' : 'p-pend'}">${a.sev}</span><div><b>${esc(a.site.name)}</b><br><span class="sub">${esc(a.text)}</span></div></div>`).join('') : '<div class="empty">✓ No exceptions</div>'}</div>`;
+}
+function siteCard(s) {
+  const chips = [];
+  if (s.down) chips.push(`<span class="pill p-bad">${s.down} down</span>`);
+  if (s.alerts.some(a => a.kind === 'Tank')) chips.push(`<span class="pill p-bad">Tank ${s.dip > 0 ? '+' : ''}${s.dip} L</span>`);
+  if (s.fuelAlerts) chips.push(`<span class="pill p-pend">${s.fuelAlerts} fuel check</span>`);
+  if (s.machines && !s.entries) chips.push(`<span class="pill p-pend">No report</span>`);
+  else if (s.notLogged) chips.push(`<span class="pill p-mute">${s.notLogged} not logged</span>`);
+  if (!s.machines) chips.push(`<span class="pill p-mute">Add machines</span>`);
+  return `<button class="site" data-site="${esc(s.code)}"><span class="st s-${s.status}"></span><span class="bd"><b>${esc(s.name)}</b><small>${esc(s.code)} · ${s.users ?? 0} staff · last entry ${esc(s.last || '—')}</small>
+    <span class="nums"><span>${s.logged}/${s.machines} logged</span><span>${fmtN(s.hrs)} h</span>${s.km ? `<span>${fmtN(s.km)} km</span>` : ''}<span>${fmtN(s.fuel)} L</span>${s.lph !== '' ? `<span>${s.lph} L/hr</span>` : ''}${s.avail !== '' ? `<span>${s.avail}% avail.</span>` : ''}</span>
+    ${chips.length ? `<span class="chips">${chips.join('')}</span>` : ''}</span><span class="chev">${I.chev}</span></button>`;
+}
+async function vSite(code) {
+  view = 'site'; const s = R.sites.find(x => x.code === code) || {code, name: code};
+  header(s.name, code + ' · ' + dateLine(new Date(ceoDate + 'T12:00:00')), true); tabs('ceo'); loading();
+  try { site = await call('projectDay', {code, date: ceoDate}) } catch (e) { return loadErr(e, () => vSite(code)) }
+  if (view !== 'site') return;
+  $('#app').innerHTML = `<div class="kpis">
+     <div class="kpi"><span>Logged</span><b>${s.logged ?? 0}<small> / ${s.machines ?? 0}</small></b></div>
+     <div class="kpi"><span>Hours</span><b>${fmtN(s.hrs)}</b></div><div class="kpi"><span>Fuel issued</span><b>${fmtN(s.fuel)}<small> L</small></b></div>
+     <div class="kpi ${s.down ? 'bad' : ''}"><span>Down</span><b>${s.down ?? 0}<small> · ${fmtN(s.bdh)} h</small></b></div>
+     <div class="kpi"><span>Diesel in store</span><b>${fmtN(site.stock.Diesel)}<small> L</small></b></div><div class="kpi"><span>Petrol in store</span><b>${fmtN(site.stock.Petrol)}<small> L</small></b></div></div>
+   ${s.alerts && s.alerts.length ? `<div class="card">${s.alerts.map(a => `<div class="alert"><span class="pill ${a.sev === 'Action' ? 'p-bad' : 'p-pend'}">${a.sev}</span><span>${esc(a.text)}</span></div>`).join('')}</div>` : ''}
+   ${s.notLoggedNames && s.notLoggedNames.length ? `<p class="sub" style="margin:0 2px 12px">Not logged: ${esc(s.notLoggedNames.join(', '))}</p>` : ''}
+   <div class="h">Entries <small>${site.entries.length}</small></div>
+   <div class="card">${site.entries.length ? site.entries.map(entRow).join('') : '<div class="empty">Nothing sent for this day</div>'}</div>`;
+}
+
+async function getAdmin(force) { if (!AD || force) AD = await call('admin'); return AD }
+async function vStaff() {
+  view = 'staff'; header('Staff logins', 'Up to 5 per site · only you can add', false); tabs('staff');
+  if (!AD) { loading(); try { await getAdmin() } catch (e) { return loadErr(e, vStaff) } if (view !== 'staff') return }
+  drawStaff();
+}
+function shareText(x) { return `Contech Site Log – ${x.pname || x.project}\nOpen: ${APP_LINK}\nUsername: ${x.u}\nPIN: ${x.pin}\nAfter logging in, tap ⋮ → "Add to Home screen".` }
+function drawStaff() {
+  const ps = AD.projects.filter(p => p.active === 'Yes');
+  $('#app').innerHTML = demoHint() + (newU ? `<div class="card newuser"><b>${esc(newU.name)} can log in now</b>
+      <div class="sum"><div><span>Site</span><b>${esc(newU.pname || newU.project)}</b></div><div><span>Username</span><b class="big">${esc(newU.u)}</b></div><div><span>PIN</span><b class="big num">${esc(newU.pin)}</b></div></div>
+      <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap"><a class="btn pri" style="flex:1" href="https://wa.me/?text=${encodeURIComponent(shareText(newU))}" target="_blank" rel="noopener">${I.wa}WhatsApp draft</a><button class="btn sec" style="flex:1" id="cpy">Copy</button></div>
+      <p class="hint">The draft opens in WhatsApp – choose the person and tap send yourself.</p></div>` : '')
+   + `<details class="fold card" ${ps.length && !newU ? 'open' : ''}><summary><span>${I.plus.replace('<svg', '<svg width="20" height="20" style="vertical-align:-4px"')} Add a site user</span></summary>
+      <label class="lbl" for="nup">Site</label><div class="field"><select id="nup">${ps.map(p => `<option value="${esc(p.code)}">${esc(p.code)} – ${esc(p.name)} (${AD.users.filter(u => u.project === p.code && u.active === 'Yes').length}/5)</option>`).join('')}</select></div>
+      <label class="lbl" for="nun">Staff full name</label><div class="field"><input id="nun" type="text" placeholder="e.g. Ram Yadav (store keeper)"></div>
+      <p class="hint">Username is made from the project code (PRJ001-1 … PRJ001-5). PIN is made automatically.</p>
+      <button class="btn pri" id="adduser" style="width:100%;margin-top:12px">${I.plus}Create login</button></details>`
+   + ps.map(p => { const us = AD.users.filter(u => u.project === p.code); return `<div class="prjhead"><b>${esc(p.code)} · ${esc(p.name)}</b><span class="pill p-y">${us.filter(u => u.active === 'Yes').length}/5</span></div>
+      <div class="card" style="margin-top:8px">${us.length ? us.map(u => `<div class="urow"><span class="avatar" style="width:40px;height:40px;font-size:.9rem">${esc(initials(u.name))}</span><span class="who"><b>${esc(u.u)}</b><small>${esc(u.name)}${u.last ? ' · last in ' + esc(u.last) : ''}</small></span>
+        <button class="pinbox" data-pin="${esc(u.u)}" aria-label="Show PIN">••••</button><button class="sw ${u.active === 'Yes' ? 'on' : 'off'}" data-uact="${esc(u.u)}">${u.active === 'Yes' ? 'On' : 'Off'}</button><button class="sw off" data-npin="${esc(u.u)}">New PIN</button></div>`).join('') : '<div class="empty">No users yet</div>'}</div>` }).join('')
+   + `<button class="btn sec" id="lo" style="width:100%;margin:8px 0 20px">${I.out}Log out</button>`;
+}
+async function vSetup() {
+  view = 'setup'; header('Projects & machines', 'Only the CEO can change these', false); tabs('setup');
+  if (!AD) { loading(); try { await getAdmin() } catch (e) { return loadErr(e, vSetup) } if (view !== 'setup') return }
+  drawSetup();
+}
+function drawSetup() {
+  mProj = mProj || (AD.projects[0] && AD.projects[0].code) || '';
+  const ms = AD.machines.filter(m => m.project === mProj);
+  $('#app').innerHTML = demoHint() + `<div class="h">Projects <small>${AD.projects.length}</small></div>
+   <div class="card">${AD.projects.map(p => `<div class="urow"><span class="who"><b>${esc(p.code)} · ${esc(p.name)}</b><small>${AD.machines.filter(m => m.project === p.code && m.active === 'Yes').length} machines · ${AD.users.filter(u => u.project === p.code && u.active === 'Yes').length} staff · diesel ${fmtN(p.diesel)} L</small></span><button class="sw ${p.active === 'Yes' ? 'on' : 'off'}" data-pact="${esc(p.code)}">${p.active === 'Yes' ? 'Active' : 'Closed'}</button></div>`).join('') || '<div class="empty">No projects yet</div>'}
+    <details class="fold" style="margin-top:6px"><summary><span>${I.plus.replace('<svg', '<svg width="20" height="20" style="vertical-align:-4px"')} Add a project</span></summary>
+      <div class="two"><div><label class="lbl" for="pc">Code</label><div class="field"><input id="pc" class="uname" placeholder="PRJ002" maxlength="8"></div></div><div><label class="lbl" for="pl">Location</label><div class="field"><input id="pl" placeholder="District"></div></div></div>
+      <label class="lbl" for="pn">Project name</label><div class="field"><input id="pn" placeholder="e.g. Suketar–Deurali–Kaphlepati Road"></div>
+      <label class="lbl" for="pi">Site in-charge</label><div class="field"><input id="pi"></div>
+      <div class="two"><div><label class="lbl" for="pd">Opening diesel L</label><div class="field"><input id="pd" type="number" inputmode="decimal"></div></div><div><label class="lbl" for="pp">Opening petrol L</label><div class="field"><input id="pp" type="number" inputmode="decimal"></div></div></div>
+      <p class="hint">Code becomes the start of each staff username, e.g. PRJ002-1.</p>
+      <button class="btn pri" id="addprj" style="width:100%;margin-top:12px">${I.plus}Add project</button></details></div>
+   <div class="h" style="margin-top:6px">Machines &amp; vehicles</div>
+   <div class="field" style="margin-bottom:12px"><select id="mp">${AD.projects.map(p => `<option value="${esc(p.code)}" ${p.code === mProj ? 'selected' : ''}>${esc(p.code)} – ${esc(p.name)}</option>`).join('')}</select></div>
+   <div class="card">${ms.map(m => `<div class="urow"><span class="mic" style="width:42px;height:42px">${micon(m.cat)}</span><span class="who"><b>${esc(m.name)}</b><small>${esc(m.id)} · ${esc(m.fuel)} · ${m.meter === 'Km' ? 'km' : 'hour'} meter · normal ${m.min ?? '—'}–${m.max ?? '—'} ${m.meter === 'Km' ? 'km/L' : 'L/hr'} · last ${fmtN(m.last)}</small></span><button class="sw ${m.active === 'Yes' ? 'on' : 'off'}" data-mact="${esc(m.id)}">${m.active === 'Yes' ? 'On' : 'Off'}</button></div>`).join('') || '<div class="empty">No machines in this project yet</div>'}
+    <details class="fold" style="margin-top:6px"><summary><span>${I.plus.replace('<svg', '<svg width="20" height="20" style="vertical-align:-4px"')} Add a machine or vehicle</span></summary>
+      <div class="two"><div><label class="lbl" for="mi">ID / number</label><div class="field"><input id="mi" class="uname" placeholder="EXC-01"></div></div><div><label class="lbl" for="mc">Type</label><div class="field"><select id="mc">${CATS.map(c => `<option>${c}</option>`).join('')}</select></div></div></div>
+      <label class="lbl" for="mn">Name</label><div class="field"><input id="mn" placeholder="e.g. Excavator PC210 / Tipper Na 3 Kha 4410"></div>
+      <div class="two"><div><label class="lbl" for="mo">Owned / hired</label><div class="field"><select id="mo"><option>Owned</option><option>Hired</option></select></div></div><div><label class="lbl" for="mf">Fuel</label><div class="field"><select id="mf"><option>Diesel</option><option>Petrol</option></select></div></div></div>
+      <div class="two"><div><label class="lbl" for="mm">Meter</label><div class="field"><select id="mm"><option value="Hour">Hour meter</option><option value="Km">Km meter</option></select></div></div><div><label class="lbl" for="ms">Reading now</label><div class="field"><input id="ms" type="number" inputmode="decimal"></div></div></div>
+      <div class="two"><div><label class="lbl" for="mn1" id="mrl">Normal min</label><div class="field"><input id="mn1" type="number" inputmode="decimal" placeholder="12"></div></div><div><label class="lbl" for="mx1">Normal max</label><div class="field"><input id="mx1" type="number" inputmode="decimal" placeholder="17"></div></div></div>
+      <p class="hint" id="mhint">Hour meter: normal fuel use in litres per hour (above max = alert).</p>
+      <button class="btn pri" id="addm" style="width:100%;margin-top:12px">${I.plus}Add machine</button></details></div>
+   <button class="btn sec" id="lo" style="width:100%;margin:8px 0 20px">${I.out}Log out</button>`;
+}
+
+const VIEWS = {home: vHome, pickM: vPick, log: vLog, fuelin: vFuel, dip: vDip, bd: vBd};
 function go(v, keep) { view = v; if (!keep) F = {}; VIEWS[v](); window.scrollTo(0, 0); netLine() }
 
-/* ================= photos ================= */
+/* ================= photos + save ================= */
 function shrink(file) {
   return new Promise((res, rej) => { const img = new Image(), r = new FileReader();
     r.onload = () => { img.onload = () => { const k = Math.min(1, 1280 / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); res(c.toDataURL('image/jpeg', 0.7)) }; img.onerror = rej; img.src = r.result };
     r.onerror = rej; r.readAsDataURL(file) });
 }
-
-/* ================= validation + save ================= */
 let gps = '';
 function grabGps() { try { navigator.geolocation && navigator.geolocation.getCurrentPosition(p => gps = p.coords.latitude.toFixed(5) + ',' + p.coords.longitude.toFixed(5), () => {}, {timeout: 8000, maximumAge: 300000}) } catch (e) {} }
 function clearErr() { document.querySelectorAll('.field.bad').forEach(x => x.classList.remove('bad')); document.querySelectorAll('.emsg.show').forEach(x => x.classList.remove('show')); document.querySelectorAll('.step.err,.ph.bad').forEach(x => x.classList.remove('err', 'bad')) }
@@ -479,12 +753,11 @@ function flag(id, msg, boxes) {
   const s = (f || e)?.closest('.step'); if (s) s.classList.add('err');
   return s;
 }
-
 async function save() {
   if (busy) return; clearErr();
   const num = id => { const el = $('#' + id); return el && el.value !== '' ? parseFloat(el.value) : NaN };
   const errs = []; let fn, rec, lines;
-  const base = {by: user(), gps, at: new Date().toISOString()};
+  const base = {gps, at: new Date().toISOString()};
   if (view === 'log') {
     const m = cur, hasLast = m.last != null && m.last !== '', start = hasLast ? +m.last : num('start'), end = num('end'), fuel = num('fuel') || 0;
     if (!hasLast && isNaN(start)) errs.push(flag('start', t('req')));
@@ -496,55 +769,78 @@ async function save() {
     if (miss.length) errs.push(flag('ph', t('photoReq') + ': ' + miss.map(x => t(x === 'mp' ? 'mphoto' : 'fphoto')).join(', '), miss));
     if (!errs.length) {
       const d = new Date(); if (F.day === 'yst') d.setDate(d.getDate() - 1);
-      fn = 'saveLog'; rec = {...base, date: iso(d), id: m.id, start, end, fuel, idle: num('idle') || '', bdh: num('bdh') || '', cond: ({W: 'Working', I: 'Idle', B: 'Breakdown', N: 'Not at site'})[F.cond], work: $('#work').value.trim(), mp: F.mp, fp: F.fp || ''};
+      fn = 'saveLog'; rec = {...base, date: iso(d), id: m.id, start, end, fuel, idle: isNaN(num('idle')) ? '' : num('idle'), bdh: isNaN(num('bdh')) ? '' : num('bdh'), cond: ({W: 'Working', I: 'Idle', B: 'Breakdown', N: 'Not at site'})[F.cond], work: $('#work').value.trim(), mp: F.mp, fp: F.fp || ''};
       lines = [[t('whichM'), m.name], [t('reading'), fmtN(start) + ' → ' + fmtN(end) + ' ' + unitOf(m)], [t('worked'), fmtN(end - start) + ' ' + unitOf(m)], [t('fuel'), fuel + ' L'], [t('cond'), t(F.cond)]];
     }
   } else if (view === 'fuelin') {
     const qty = num('qty'), rate = num('rate');
     if (!(qty > 0)) errs.push(flag('qty', t('req')));
     if (!F.bp) errs.push(flag('ph', t('photoReq'), ['bp']));
-    if (!errs.length) { fn = 'saveFuel'; rec = {...base, date: iso(new Date()), fuel: F.ft, qty, rate: isNaN(rate) ? '' : rate, supp: $('#supp').value.trim(), bill: $('#bill').value.trim(), bp: F.bp}; lines = [[t('fueltype'), F.ft], [t('qty'), qty + ' L']].concat(rate > 0 ? [[t('rate'), 'Rs ' + rate]] : []) }
+    if (!errs.length) { fn = 'saveFuel'; rec = {...base, fuel: F.ft, qty, rate: isNaN(rate) ? '' : rate, supp: $('#supp').value.trim(), bill: $('#bill').value.trim(), bp: F.bp}; lines = [[t('fueltype'), F.ft], [t('qty'), qty + ' L']].concat(rate > 0 ? [[t('rate'), 'Rs ' + rate]] : []) }
   } else if (view === 'dip') {
     const meas = num('meas');
     if (!(meas >= 0)) errs.push(flag('meas', t('req')));
     if (!F.dp) errs.push(flag('ph', t('photoReq'), ['dp']));
-    if (!errs.length) { fn = 'saveDip'; rec = {...base, date: iso(new Date()), fuel: F.ft, meas, dp: F.dp}; lines = [[t('fueltype'), F.ft], [t('meas'), meas + ' L'], [t('diff'), ((meas - (+(D.stock[F.ft] ?? 0)))).toFixed(1) + ' L']] }
+    if (!errs.length) { fn = 'saveDip'; rec = {...base, fuel: F.ft, meas, dp: F.dp}; lines = [[t('fueltype'), F.ft], [t('meas'), meas + ' L'], [t('diff'), (meas - (+(D.stock[F.ft] ?? 0))).toFixed(1) + ' L']] }
   } else if (view === 'bd') {
     const fault = $('#fault').value.trim();
     if (!fault) errs.push(flag('fault', t('req')));
-    if (!errs.length) { const m = D.machines.find(x => x.id === $('#bm').value); fn = 'saveBreakdown'; rec = {...base, date: iso(new Date()), id: $('#bm').value, fault, eta: $('#eta').value, bdp: F.bdp || ''}; lines = [[t('whichM'), m ? m.name : rec.id], [t('fault'), fault]] }
+    if (!errs.length) { const m = D.machines.find(x => x.id === $('#bm').value); fn = 'saveBreakdown'; rec = {...base, id: $('#bm').value, fault, eta: $('#eta').value, bdp: F.bdp || ''}; lines = [[t('whichM'), m ? m.name : rec.id], [t('fault'), fault]] }
   }
   if (errs.length) { toast(t('fix')); const s = errs.find(Boolean); if (s) s.scrollIntoView({behavior: 'smooth', block: 'start'}); return }
-  busy = true; const b = $('#save'); b.disabled = true; b.innerHTML = `<span class="spin"></span>${t('saving')}`;
-  last = fn;
+  busy = true; const b = $('#save'); b.disabled = true; b.innerHTML = `<span class="spin"></span>${t('saving')}`; lastFn = fn;
   try {
     await call(fn, rec);
-    if (fn === 'saveLog') { D.logged[rec.date + '|' + rec.id] = 1; if (rec.date === iso(new Date())) cur.last = rec.end }
+    if (fn === 'saveLog') { D.logged[rec.date + '|' + rec.id] = 1; if (rec.date === iso(new Date())) cur.last = rec.end; D.stock[cur.fuel] = (+D.stock[cur.fuel] || 0) - rec.fuel }
     if (fn === 'saveFuel') D.stock[rec.fuel] = (+(D.stock[rec.fuel] ?? 0)) + rec.qty;
-    vDone(false, lines);
+    vDone(false, lines); refreshSite();
   } catch (e) {
     const msg = String(e && e.message || e);
-    if (/already|unknown|less than/i.test(msg)) { toast(msg); b.disabled = false; b.innerHTML = `${I.send}${t('save')}` }
-    else { const qq = queue(); qq.push({fn, rec}); store.set('cl_queue', qq); if (fn === 'saveLog') D.logged[rec.date + '|' + rec.id] = 1; vDone(true, lines) }
+    if (failed(e)) return;
+    if (/already|not in your|less than|missing|cannot|only today|wrong date|more than 24/i.test(msg)) { toast(msg); b.disabled = false; b.innerHTML = `${I.send}${t('save')}` }
+    else { const qq = queue(); qq.push({fn, rec}); store.set(KEY + 'queue', qq); if (fn === 'saveLog') D.logged[rec.date + '|' + rec.id] = 1; vDone(true, lines) }
   } finally { busy = false }
 }
-
+async function refreshSite() { try { const d = await call('init'); D = d } catch (e) {} }
 async function flush(manual) {
-  const qq = queue(); if (!qq.length) return; const left = [];
+  const qq = queue(); if (!qq.length || !auth()) return; const left = [];
   for (const it of qq) { try { await call(it.fn, it.rec) } catch (e) { if (!/already/i.test(String(e))) left.push(it) } }
-  store.set('cl_queue', left);
+  store.set(KEY + 'queue', left);
   if (manual) toast(left.length ? left.length + ' ' + t('waiting') : '✓ ' + t('saved'));
-  if (view === 'home') vHome();
+  if (view === 'home') { await refreshSite(); vHome() }
+}
+
+/* ================= CEO actions ================= */
+async function act(fn, arg, after) {
+  try { const r = await call(fn, arg); if (r && r.admin) AD = r.admin; else if (r && r.projects) AD = r; R = null; after(r) }
+  catch (e) { if (!failed(e)) toast(String(e.message || e)) }
 }
 
 /* ================= events ================= */
+document.addEventListener('submit', e => { e.preventDefault(); if (e.target.id === 'lf') doLogin() });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && view === 'login' && (e.target.id === 'lp' || e.target.id === 'lu')) { e.preventDefault(); doLogin() } });
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.lang) { L = b.dataset.lang; store.set('cl_lang', L); return view === 'done' ? go('home') : go(view, true) }
+  if (b.dataset.lang) { L = b.dataset.lang; store.set('cl_lang', L); if (view === 'login') return vLogin(); if (isCEO()) return ({ceo: drawCeo, staff: drawStaff, setup: drawSetup})[view]?.() ; return view === 'done' ? go('home') : go(view, true) }
+  if (b.id === 'dologin') return doLogin();
+  if (b.id === 'lo') return logout();
+  if (b.dataset.tab) { newU = null; return ({ceo: () => vCeo(), staff: vStaff, setup: vSetup})[b.dataset.tab]() }
+  if (b.dataset.day) { R = null; return vCeo(b.dataset.day) }
+  if (b.id === 'reload') { R = null; return vCeo(ceoDate) }
+  if (b.dataset.site) return vSite(b.dataset.site);
+  if (b.id === 'back') { if (view === 'site') return vCeo(); if (view === 'log') return go('pickM'); return go('home') }
+  if (b.dataset.pin) { const u = AD.users.find(x => x.u === b.dataset.pin); b.textContent = b.textContent === '••••' ? u.pin : '••••'; return }
+  if (b.dataset.uact) { const u = AD.users.find(x => x.u === b.dataset.uact); return act('setUser', {u: u.u, active: u.active === 'Yes' ? 'No' : 'Yes'}, () => { toast(u.u + (u.active === 'Yes' ? ' switched off' : ' switched on')); drawStaff() }) }
+  if (b.dataset.npin) return act('resetPin', {u: b.dataset.npin}, r => { newU = r; drawStaff(); window.scrollTo(0, 0) });
+  if (b.id === 'adduser') { const name = $('#nun').value.trim(); if (!name) return toast('Write the staff name'); b.disabled = true; return act('addUser', {project: $('#nup').value, name}, r => { newU = r; drawStaff(); window.scrollTo(0, 0) }).finally(() => b.disabled = false) }
+  if (b.id === 'cpy') { try { navigator.clipboard.writeText(shareText(newU)).then(() => toast('Copied'), () => toast('Copy not allowed here')) } catch (er) { toast('Copy not allowed here') } return }
+  if (b.dataset.pact) { const p = AD.projects.find(x => x.code === b.dataset.pact); return act('setProject', {code: p.code, active: p.active === 'Yes' ? 'No' : 'Yes'}, () => drawSetup()) }
+  if (b.dataset.mact) { const m = AD.machines.find(x => x.project === mProj && x.id === b.dataset.mact); return act('setMachine', {project: mProj, id: m.id, active: m.active === 'Yes' ? 'No' : 'Yes'}, () => drawSetup()) }
+  if (b.id === 'addprj') { b.disabled = true; return act('addProject', {code: $('#pc').value, name: $('#pn').value.trim(), loc: $('#pl').value.trim(), incharge: $('#pi').value.trim(), diesel: $('#pd').value, petrol: $('#pp').value}, () => { mProj = $('#pc')?.value.trim().toUpperCase() || mProj; toast('Project added'); drawSetup() }).finally(() => { if (b.isConnected) b.disabled = false }) }
+  if (b.id === 'addm') { b.disabled = true; return act('addMachine', {project: mProj, id: $('#mi').value, name: $('#mn').value.trim(), cat: $('#mc').value, own: $('#mo').value, fuel: $('#mf').value, meter: $('#mm').value, start: $('#ms').value, min: $('#mn1').value, max: $('#mx1').value}, () => { toast('Machine added'); drawSetup() }).finally(() => { if (b.isConnected) b.disabled = false }) }
+  if (!D) return;
   if (b.dataset.go) return go(b.dataset.go);
   if (b.dataset.m) { cur = D.machines.find(m => m.id === b.dataset.m); F = {}; grabGps(); view = 'log'; vLog(); window.scrollTo(0, 0); return }
-  if (b.dataset.user) { store.set('cl_user', b.dataset.user); return go('home') }
-  if (b.id === 'othok') { const v = $('#oth').value.trim(); if (v) { store.set('cl_user', v); return go('home') } if (user()) return go('home'); return toast(t('pick')) }
   if (b.dataset.f) { filter = b.dataset.f; b.parentNode.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); return drawPick() }
   const s = b.closest('[data-seg]');
   if (s) {
@@ -554,8 +850,6 @@ document.addEventListener('click', e => {
     return;
   }
   if (b.id === 'save') return save();
-  if (b.id === 'back') { if (view === 'log') return go('pickM'); if (view === 'user' && !user()) return; return go('home') }
-  if (b.id === 'who') return go('user');
   if (b.id === 'flush') return flush(true);
 });
 document.addEventListener('input', e => {
@@ -566,7 +860,11 @@ document.addEventListener('input', e => {
   if (view === 'log') calc(); if (view === 'fuelin') fuelCalc(); if (view === 'dip' && id === 'meas') dipCalc();
 });
 document.addEventListener('change', async e => {
-  if (e.target.id === 'bm') F.bm = e.target.value;
+  const id = e.target.id;
+  if (id === 'bm') F.bm = e.target.value;
+  if (id === 'cday' && e.target.value) { R = null; return vCeo(e.target.value) }
+  if (id === 'mp') { mProj = e.target.value; return drawSetup() }
+  if (id === 'mm') { const km = e.target.value === 'Km'; $('#mhint').textContent = km ? 'Km meter: normal kilometres per litre (below min = alert).' : 'Hour meter: normal fuel use in litres per hour (above max = alert).'; $('#mn1').placeholder = km ? '2.5' : '12'; $('#mx1').placeholder = km ? '4' : '17'; return }
   const n = e.target.dataset.ph; if (!n || !e.target.files[0]) return;
   const box = $('#box_' + n);
   try {
@@ -580,13 +878,13 @@ window.addEventListener('online', () => { netLine(); flush() });
 window.addEventListener('offline', netLine);
 
 /* ================= start ================= */
-function start() {
-  header('Contech Site Log', '', false); bar('');
-  $('#app').innerHTML = `<div class="load"><span class="spin"></span>${L === 'ne' ? 'खुल्दैछ…' : 'Opening…'}</div>`;
-  call('init').then(d => { D = d; flush(); go(user() ? 'home' : 'user') })
-    .catch(e => { $('#app').innerHTML = `<div class="card done q"><div class="ok">${I.warn.replace('<svg', '<svg style="color:var(--warn)"')}</div><h2>${t('loadErr')}</h2><p class="sub">${esc(e && e.message || e)}</p></div>`; bar(`<button class="btn pri" id="retry">${t('retry')}</button>`); $('#retry').onclick = start });
+async function boot() {
+  if (!auth() || !ME) return vLogin();
+  if (isCEO()) return vCeo(iso(new Date()));
+  header(ME.pname || 'Contech Site Log', '', false); bar(''); loading();
+  try { D = await call('init'); flush(); go('home') } catch (e) { loadErr(e, boot) }
 }
-start(); netLine();
+boot(); netLine();
 }
 </script>
 </body>
