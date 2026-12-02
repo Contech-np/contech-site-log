@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: plain, sure, readable in strong sun – a site logbook, not software
+/* Contech Site Log v4 – one scrollable page per role. VOICE: plain, sure, readable in strong sun
    IDEA: the yellow machine logbook card a timekeeper carries; the CEO gets the one-page site register
    PICTURE: big meter reading + live fuel check (site); traffic-light site register (CEO)
    COLOUR and TYPE: light earthmover yellow ground, white cards, warm charcoal ink, red only for problems; Noto Sans + Devanagari
@@ -255,65 +255,106 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset
 .load{display:flex;flex-direction:column;align-items:center;gap:14px;padding:60px 0;color:var(--mute);font-weight:700}
 .load .spin{width:40px;height:40px}
 :root{--green:#2F9E44;--greenbg:#E3F7E6;--blue2:#1C7ED6;--bluebg2:#E7F1FD}
+html{font-size:16px}
+body{padding-bottom:40px}
+.field input,.field select,.field textarea,input.plain{min-height:50px;font-size:1rem;padding:10px 12px}
+.field input.bignum{font-size:1.45rem;padding-right:60px}
+.field .unit{font-size:.9rem}
+.seg button{min-height:48px;font-size:.95rem}
+.cond button{min-height:58px;font-size:.92rem;flex-direction:row}
+.chip{min-height:42px;min-width:52px;font-size:.92rem}
+.ph{min-height:118px}.ph.has img{height:118px}
+.lbl{font-size:.9rem;margin:12px 0 6px}
+.prev b{font-size:1.25rem}.calc b{font-size:1.2rem}
+.blk{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:16px;margin-bottom:16px;scroll-margin-top:122px}
+.blk.err{box-shadow:0 0 0 3px var(--bad),var(--sh)}
+.bh{display:flex;align-items:center;gap:10px;margin:-2px 0 4px;padding-bottom:10px;border-bottom:2px solid var(--brand2)}
+.bh .ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--brand2)}
+.bh .ico svg{width:24px;height:24px}
+.bh b{font-size:1.08rem;font-weight:800;flex:1;line-height:1.2}
+.bh small{font-weight:700;color:var(--mute);font-size:.8rem;text-align:right}
+.blk .btn.save{width:100%;margin-top:16px}
+.lbl.h2{font-size:.95rem;color:var(--ink);font-weight:800;margin-top:18px;display:flex;align-items:center;gap:8px}
+.jump{display:flex;gap:6px;overflow-x:auto;max-width:680px;margin:10px auto 0;scrollbar-width:none}
+.jump::-webkit-scrollbar{display:none}
+.jump button{flex:none;border:0;background:rgba(255,255,255,.8);border-radius:20px;padding:6px 12px;font-weight:800;font-size:.8rem;min-height:34px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.modes button{min-height:56px;border-radius:16px;border:2px solid var(--line2);background:#fff;font-weight:800;font-size:1.1rem;display:flex;align-items:center;justify-content:center;gap:8px}
+.modes button svg{width:22px;height:22px}
+.modes button.on{background:var(--blue2);border-color:var(--blue2);color:#fff}
+.tblwrap{overflow-x:auto;margin:0 -4px}
+.tbl{width:100%;border-collapse:collapse;font-size:.85rem}
+.tbl th{text-align:left;color:var(--mute);font-weight:700;font-size:.74rem;padding:6px;border-bottom:2px solid var(--line);vertical-align:bottom}
+.tbl td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+.tbl .n{text-align:right;white-space:nowrap}
+.tbl td b{font-weight:800}
+.tbl td small{display:block;color:var(--mute);font-weight:600}
+.stock{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.stock span{background:var(--bluebg2);color:var(--blue2);font-weight:800;border-radius:10px;padding:6px 10px;font-size:.85rem}
+.left{margin-top:10px;font-size:.88rem;color:var(--warn);font-weight:700}
+.hellocard .hello b{font-size:1.08rem}
+.prog .big{font-size:1.6rem}
+.headline{font-size:1.3rem}
+.kpi b{font-size:clamp(1.1rem,4.6vw,1.4rem)}
+.login{margin-top:4vh}
+.pinin{letter-spacing:8px}
 .top{border-bottom:4px solid var(--green)}
 .sn{background:var(--blue2);border-color:var(--blue2);color:#fff}
 .meter i{background:linear-gradient(90deg,#8CE99A,#2F9E44)}
 .c-info{background:var(--bluebg2);color:var(--blue2)}
 .btn.go{background:var(--green);color:#fff;border:0;box-shadow:0 4px 12px rgba(47,158,68,.3)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.chip{min-height:46px;min-width:58px;padding:0 14px;border-radius:23px;border:2px solid var(--line2);background:#fff;font-weight:800;font-size:.98rem;font-variant-numeric:tabular-nums}
+.chip{padding:0 14px;border-radius:23px;border:2px solid var(--line2);background:#fff;font-weight:800;font-variant-numeric:tabular-nums}
 .chip.on{background:var(--bluebg2);border-color:var(--blue2);color:var(--blue2)}
-.field select{-webkit-appearance:none;appearance:none;font-weight:600;padding-right:46px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231C7ED6' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center/20px}
-.mpick{border-left:6px solid var(--blue2)}
+.field select{-webkit-appearance:none;appearance:none;font-weight:600;padding-right:44px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231C7ED6' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/20px}
 .tag.tb{background:var(--bluebg2);color:var(--blue2)}.tag.tg{background:var(--greenbg);color:var(--green)}
 .prev{background:var(--greenbg)}.prev b{color:var(--green)}
 .cond [data-v=W].on{border-color:var(--green);background:var(--greenbg);color:var(--green)}
 .hide{display:none!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-@media(max-width:380px){html{font-size:16px}.acts{gap:10px}.act{padding:14px 12px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:380px){html{font-size:15px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
 <header class="top"><div class="in">
-  <button class="iconbtn hide" id="back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
   <div class="ttl"><b id="ttl">Contech Site Log</b><small id="sub"></small></div>
   <div class="lang" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="ne">नेपाली</button></div>
-</div></header>
+</div><nav class="jump hide" id="jump" aria-label="Go to"></nav></header>
 <div class="net" id="net"></div>
 <main class="wrap" id="app"></main>
-<div class="bar hide" id="bar"><div class="in" id="barin"></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 {
 /* ================= connection ================= */
 const FORCE_DEMO = false;
-const APP_LINK = 'https://contech-np.github.io/contech-site-log/';
 const API = (FORCE_DEMO || /[?&]demo/.test(location.search)) ? '' : 'https://script.google.com/macros/s/AKfycbxk3hJSOQjAr8H01YvuBF09z85zB_teazPPPc7xSMhusEOX0kFv2nauJuVBnJnHRyBO6A/exec';
 const LIVE = !!API;
 const $ = s => document.querySelector(s);
-const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const store = {get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch (e) { return d } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch (e) {} }, del(k) { try { localStorage.removeItem(k) } catch (e) {} }};
-const KEY = LIVE ? 'cl3_' : 'cl3demo_';
+const KEY = LIVE ? 'cl4_' : 'cl4demo_';
 
 /* ================= words ================= */
 const W = {
-en:{hello:'Namaste',logged:'logged',left:'left to log',allDone:'All machines logged today',log:'Log a machine',logS:'Meter reading, fuel, condition',fuelin:'Fuel received',fuelinS:'Diesel or petrol came to site',dip:'Tank check',dipS:'Measure fuel in the tank',bd:'Breakdown',bdS:'Machine has a problem',pendT:'Still to log today',doneT:'Logged today',none:'Nothing here',search:'Search machine or number',all:'All',pending:'Pending',done:'Logged',
- day:'Which day is this for?',tdy:'Today',yst:'Yesterday',reading:'Meter reading',prevR:'Last reading',startR:'Starting reading',endR:'Reading now (end of work)',worked:'Worked',fuel:'Fuel given',fuelL:'Litres put in this machine',fuelHint:'Write 0 if no fuel was given',eff:'Fuel use',normal:'Normal',high:'Too high – office will check',low:'Too low – office will check',
- cond:'Machine condition',W:'Working',I:'Idle',B:'Breakdown',N:'Not at site',idle:'Idle hours',bdh:'Breakdown hours',work:'Work done',workPh:'e.g. Excavation at Ch 2+450 to 2+600',photos:'Photos',mphoto:'Meter photo',fphoto:'Fuel slip photo',tap:'Tap to take photo',retake:'Tap to retake',needed:'Needed',optional:'Optional',ifFuel:'Needed when fuel given',
- fueltype:'Which fuel?',qty:'Litres received',rate:'Rate per litre (Rs.)',supp:'Supplier / pump name',bill:'Bill or challan number',bphoto:'Bill photo',book:'Should be in tank (book)',meas:'Measured in tank now',diff:'Difference',dphoto:'Dip stick / tank photo',whichM:'Which machine?',fault:'What is the problem?',faultPh:'e.g. Hydraulic hose burst, machine stopped',eta:'When will it be repaired?',bdphoto:'Photo of the problem',
- save:'Save',saving:'Sending…',saved:'Saved and sent to office',savedS:'The office can see it now.',queued:'Saved on this phone',queuedS:'No internet. It will send by itself when internet comes back.',next:'Next machine',lhr:'L/hr',home:'Home',
- fix:'Please fix the red boxes',req:'Please fill this',photoReq:'Please take this photo',endLess:'Cannot be less than last reading',tooMany:'More than 24 hours in one day – check the reading',offline:'No internet – entries will be saved on this phone and sent later',waiting:'waiting to send',sendNow:'Send now',demo:'Practice mode – sample data, nothing is sent to office',loadErr:'Could not load. Check internet and open again.',retry:'Try again',hrs:'hrs',km:'km',
- signin:'Log in',user:'Username',pin:'PIN',pinPh:'4 numbers',signinS:'Your username and PIN are given by the CEO.',logout:'Log out',todayEnt:'Sent today from this site',stock:'Fuel in store (book)'},
-ne:{hello:'नमस्ते',logged:'लग भयो',left:'लग गर्न बाँकी',allDone:'आज सबै मेसिन लग भयो',log:'मेसिन लग गर्नुहोस्',logS:'मिटर रिडिङ, इन्धन, अवस्था',fuelin:'इन्धन आयो',fuelinS:'साइटमा डिजेल वा पेट्रोल आयो',dip:'ट्यांकी जाँच',dipS:'ट्यांकीको इन्धन नाप्नुहोस्',bd:'मेसिन बिग्रियो',bdS:'मेसिनमा समस्या छ',pendT:'आज लग गर्न बाँकी',doneT:'आज लग भएका',none:'केही छैन',search:'मेसिन वा नम्बर खोज्नुहोस्',all:'सबै',pending:'बाँकी',done:'लग भयो',
- day:'कुन दिनको लग हो?',tdy:'आज',yst:'हिजो',reading:'मिटर रिडिङ',prevR:'अघिल्लो रिडिङ',startR:'सुरुको रिडिङ',endR:'अहिलेको रिडिङ (काम सकिँदा)',worked:'काम गरेको',fuel:'दिएको इन्धन',fuelL:'यो मेसिनमा हालेको लिटर',fuelHint:'इन्धन नदिएको भए ० लेख्नुहोस्',eff:'इन्धन खपत',normal:'ठीक छ',high:'धेरै भयो – अफिसले जाँच्छ',low:'कम भयो – अफिसले जाँच्छ',
- cond:'मेसिनको अवस्था',W:'काम गर्दै',I:'खाली बसेको',B:'बिग्रिएको',N:'साइटमा छैन',idle:'खाली बसेको घण्टा',bdh:'बिग्रिएको घण्टा',work:'गरेको काम',workPh:'जस्तै: चेनेज २+४५० देखि २+६०० खन्ने',photos:'फोटो',mphoto:'मिटरको फोटो',fphoto:'इन्धन पर्चीको फोटो',tap:'फोटो खिच्न थिच्नुहोस्',retake:'फेरि खिच्न थिच्नुहोस्',needed:'अनिवार्य',optional:'चाहिए मात्र',ifFuel:'इन्धन दिए अनिवार्य',
- fueltype:'कुन इन्धन?',qty:'आएको लिटर',rate:'प्रति लिटर दर (रु.)',supp:'सप्लायर / पम्पको नाम',bill:'बिल वा चलान नम्बर',bphoto:'बिलको फोटो',book:'ट्यांकीमा हुनुपर्ने (हिसाब)',meas:'अहिले ट्यांकीमा नापेको',diff:'फरक',dphoto:'डिप स्टिक / ट्यांकीको फोटो',whichM:'कुन मेसिन?',fault:'के समस्या छ?',faultPh:'जस्तै: हाइड्रोलिक पाइप फुट्यो, मेसिन रोकियो',eta:'कहिले बन्छ?',bdphoto:'समस्याको फोटो',
- save:'सेभ गर्नुहोस्',saving:'पठाउँदै…',saved:'सेभ भयो, अफिसमा पुग्यो',savedS:'अफिसले अहिले नै हेर्न सक्छ।',queued:'फोनमा सेभ भयो',queuedS:'इन्टरनेट छैन। इन्टरनेट आएपछि आफैं पठाउँछ।',next:'अर्को मेसिन',lhr:'लि./घण्टा',home:'गृहपृष्ठ',
- fix:'रातो बाकस भर्नुहोस्',req:'यो भर्नुहोस्',photoReq:'यो फोटो खिच्नुहोस्',endLess:'अघिल्लो रिडिङभन्दा कम हुन सक्दैन',tooMany:'एक दिनमा २४ घण्टाभन्दा बढी – रिडिङ जाँच्नुहोस्',offline:'इन्टरनेट छैन – फोनमा सेभ हुन्छ, पछि पठाउँछ',waiting:'पठाउन बाँकी',sendNow:'अहिले पठाउनुहोस्',demo:'अभ्यास मात्र – नमूना डेटा, अफिसमा केही जाँदैन',loadErr:'खुलेन। इन्टरनेट जाँचेर फेरि खोल्नुहोस्।',retry:'फेरि प्रयास',hrs:'घण्टा',km:'कि.मि.',
- signin:'लग इन',user:'युजरनेम',pin:'पिन',pinPh:'४ अंक',signinS:'युजरनेम र पिन CEO ले दिनुहुन्छ।',logout:'लग आउट',todayEnt:'आज यो साइटबाट पठाइएको',stock:'स्टोरमा इन्धन (हिसाब)'}
+en: {hello: 'Namaste', logged: 'logged', left: 'left', allDone: 'All machines logged today ✓', leftL: 'Still to log', log: 'Machine daily log', fuelin: 'Fuel received', dip: 'Tank check', bd: 'Breakdown', svc: 'Service / repair cost', list: 'Sent today',
+  day: 'Which day?', tdy: 'Today', yst: 'Yesterday', reading: 'Meter reading', prevR: 'Last reading', startR: 'Starting reading', endR: 'Reading now (end of work)', worked: 'Worked', fuel: 'Fuel given', fuelL: 'Litres put in this machine', eff: 'Fuel use', normal: 'Normal', high: 'Too high – office will check', low: 'Too low – office will check',
+  cond: 'Machine condition', W: 'Working', I: 'Idle', B: 'Breakdown', N: 'Not at site', idle: 'Idle hours', bdh: 'Breakdown hours', work: 'Work done', photos: 'Photos', mphoto: 'Meter photo', fphoto: 'Fuel slip photo', tap: 'Tap to take photo', retake: 'Tap to retake', needed: 'Needed', optional: 'Optional', ifFuel: 'Needed when fuel given',
+  fueltype: 'Which fuel?', qty: 'Litres received', rate: 'Rate per litre (Rs.)', supp: 'Supplier / pump', bill: 'Bill or challan number', bphoto: 'Bill photo', book: 'Should be in tank (book)', meas: 'Measured in tank now', diff: 'Difference', dphoto: 'Dip stick / tank photo', whichM: 'Which machine?', faultPh: 'e.g. Hydraulic hose burst, machine stopped', eta: 'When will it be repaired?', bdphoto: 'Photo of the problem',
+  save: 'Save', saving: 'Sending…', savedT: 'Saved ✓ – office can see it now', queuedT: 'Saved on this phone – will send when internet comes', lhr: 'L/hr', hrs: 'hrs', km: 'km',
+  fix: 'Please fix the red boxes', req: 'Please fill this', photoReq: 'Please take this photo', endLess: 'Cannot be less than last reading', tooMany: 'More than 24 hours in one day – check the reading', offline: 'No internet – entries are kept on this phone and sent later', waiting: 'waiting to send', sendNow: 'Send now', demo: 'Practice mode – sample data, nothing is sent to office', loadErr: 'Could not load. Check internet and try again.', retry: 'Try again',
+  signin: 'Log in', code: 'Login code', signinS: 'Type the login code given by the CEO.', logout: 'Log out', stock: 'in store',
+  typeEnd: 'Type end reading', typeHrs: 'Type hours worked', typeKm: 'Type km run', hrsWorked: 'Hours worked', kmRun: 'Km run', hourMeter: 'Hour meter', kmMeter: 'Km meter', normalUse: 'Normal', activity: 'What work was done?', choose: 'Choose…', pickOne: 'Please choose one', place: 'Chainage / place', placePh: 'e.g. Ch 2+450 to 2+600', operator: 'Operator / driver', operatorPh: 'Name', idleWhy: 'Why idle?', faultType: 'What is the problem?', faultMore: 'More detail', total: 'Total', suppPh: 'Choose or type', measHint: 'Measure with the dip stick, then type litres',
+  sdate: 'Service date', stype: 'Type of work', sdet: 'Details', sdetPh: 'e.g. Engine oil and 3 filters changed', scost: 'Total cost (Rs.)', svend: 'Workshop / vendor', sbill: 'Bill number', smeter: 'Meter reading at service', sphoto: 'Bill photo', noM: 'No machines for this site yet. The CEO adds them in the EQUIPMENT tab.', none: 'Nothing sent yet'},
+ne: {hello: 'नमस्ते', logged: 'लग भयो', left: 'बाँकी', allDone: 'आज सबै मेसिन लग भयो ✓', leftL: 'लग गर्न बाँकी', log: 'मेसिनको दैनिक लग', fuelin: 'इन्धन आयो', dip: 'ट्यांकी जाँच', bd: 'मेसिन बिग्रियो', svc: 'सर्भिस / मर्मत खर्च', list: 'आज पठाइएको',
+  day: 'कुन दिन?', tdy: 'आज', yst: 'हिजो', reading: 'मिटर रिडिङ', prevR: 'अघिल्लो रिडिङ', startR: 'सुरुको रिडिङ', endR: 'अहिलेको रिडिङ (काम सकिँदा)', worked: 'काम गरेको', fuel: 'दिएको इन्धन', fuelL: 'यो मेसिनमा हालेको लिटर', eff: 'इन्धन खपत', normal: 'ठीक छ', high: 'धेरै भयो – अफिसले जाँच्छ', low: 'कम भयो – अफिसले जाँच्छ',
+  cond: 'मेसिनको अवस्था', W: 'काम गर्दै', I: 'खाली बसेको', B: 'बिग्रिएको', N: 'साइटमा छैन', idle: 'खाली बसेको घण्टा', bdh: 'बिग्रिएको घण्टा', work: 'गरेको काम', photos: 'फोटो', mphoto: 'मिटरको फोटो', fphoto: 'इन्धन पर्चीको फोटो', tap: 'फोटो खिच्न थिच्नुहोस्', retake: 'फेरि खिच्न थिच्नुहोस्', needed: 'अनिवार्य', optional: 'चाहिए मात्र', ifFuel: 'इन्धन दिए अनिवार्य',
+  fueltype: 'कुन इन्धन?', qty: 'आएको लिटर', rate: 'प्रति लिटर दर (रु.)', supp: 'सप्लायर / पम्प', bill: 'बिल वा चलान नम्बर', bphoto: 'बिलको फोटो', book: 'ट्यांकीमा हुनुपर्ने (हिसाब)', meas: 'अहिले ट्यांकीमा नापेको', diff: 'फरक', dphoto: 'डिप स्टिक / ट्यांकीको फोटो', whichM: 'कुन मेसिन?', faultPh: 'जस्तै: हाइड्रोलिक पाइप फुट्यो, मेसिन रोकियो', eta: 'कहिले बन्छ?', bdphoto: 'समस्याको फोटो',
+  save: 'सेभ गर्नुहोस्', saving: 'पठाउँदै…', savedT: 'सेभ भयो ✓ – अफिसले हेर्न सक्छ', queuedT: 'फोनमा सेभ भयो – इन्टरनेट आएपछि पठाउँछ', lhr: 'लि./घण्टा', hrs: 'घण्टा', km: 'कि.मि.',
+  fix: 'रातो बाकस भर्नुहोस्', req: 'यो भर्नुहोस्', photoReq: 'यो फोटो खिच्नुहोस्', endLess: 'अघिल्लो रिडिङभन्दा कम हुन सक्दैन', tooMany: 'एक दिनमा २४ घण्टाभन्दा बढी – रिडिङ जाँच्नुहोस्', offline: 'इन्टरनेट छैन – फोनमा राखिन्छ, पछि पठाउँछ', waiting: 'पठाउन बाँकी', sendNow: 'अहिले पठाउनुहोस्', demo: 'अभ्यास मात्र – नमूना डेटा, अफिसमा केही जाँदैन', loadErr: 'खुलेन। इन्टरनेट जाँचेर फेरि प्रयास गर्नुहोस्।', retry: 'फेरि प्रयास',
+  signin: 'लग इन', code: 'लग इन कोड', signinS: 'CEO ले दिएको लग इन कोड लेख्नुहोस्।', logout: 'लग आउट', stock: 'स्टोरमा',
+  typeEnd: 'अन्तिम रिडिङ लेख्ने', typeHrs: 'काम गरेको घण्टा लेख्ने', typeKm: 'हिँडेको कि.मि. लेख्ने', hrsWorked: 'काम गरेको घण्टा', kmRun: 'हिँडेको कि.मि.', hourMeter: 'घण्टा मिटर', kmMeter: 'कि.मि. मिटर', normalUse: 'सामान्य', activity: 'के काम गर्‍यो?', choose: 'छान्नुहोस्…', pickOne: 'एउटा छान्नुहोस्', place: 'चेनेज / ठाउँ', placePh: 'जस्तै: चेनेज २+४५० देखि २+६००', operator: 'अपरेटर / चालक', operatorPh: 'नाम', idleWhy: 'किन खाली बस्यो?', faultType: 'के समस्या छ?', faultMore: 'थप विवरण', total: 'जम्मा', suppPh: 'छान्नुहोस् वा लेख्नुहोस्', measHint: 'डिप स्टिकले नापेर लिटर लेख्नुहोस्',
+  sdate: 'सर्भिस गरेको मिति', stype: 'कामको प्रकार', sdet: 'विवरण', sdetPh: 'जस्तै: इन्जिन आयल र ३ वटा फिल्टर फेरियो', scost: 'जम्मा खर्च (रु.)', svend: 'वर्कसप / पसल', sbill: 'बिल नम्बर', smeter: 'सर्भिस गर्दाको मिटर रिडिङ', sphoto: 'बिलको फोटो', noM: 'यो साइटमा अहिले मेसिन छैन। CEO ले EQUIPMENT ट्याबमा थप्नुहुन्छ।', none: 'अहिलेसम्म केही पठाइएको छैन'}
 };
-Object.assign(W.en, {typeEnd: 'Type end reading', typeHrs: 'Type hours worked', typeKm: 'Type km run', hrsWorked: 'Hours worked today', kmRun: 'Km run today', hourMeter: 'Hour meter', kmMeter: 'Km meter', normalUse: 'Normal', activity: 'What work was done?', choose: 'Choose…', pickOne: 'Please choose one', place: 'Chainage / place', placePh: 'e.g. Ch 2+450 to 2+600', operator: 'Operator / driver', operatorPh: 'Name', idleWhy: 'Why idle?', faultType: 'What is the problem?', faultMore: 'More detail', total: 'Total', suppPh: 'Choose or type', measHint: 'Measure with the dip stick, then type litres', stock: 'Fuel in store (book)'});
-Object.assign(W.ne, {typeEnd: 'अन्तिम रिडिङ लेख्ने', typeHrs: 'काम गरेको घण्टा लेख्ने', typeKm: 'हिँडेको कि.मि. लेख्ने', hrsWorked: 'आज काम गरेको घण्टा', kmRun: 'आज हिँडेको कि.मि.', hourMeter: 'घण्टा मिटर', kmMeter: 'कि.मि. मिटर', normalUse: 'सामान्य', activity: 'के काम गर्‍यो?', choose: 'छान्नुहोस्…', pickOne: 'एउटा छान्नुहोस्', place: 'चेनेज / ठाउँ', placePh: 'जस्तै: चेनेज २+४५० देखि २+६००', operator: 'अपरेटर / चालक', operatorPh: 'नाम', idleWhy: 'किन खाली बस्यो?', faultType: 'के समस्या छ?', faultMore: 'थप विवरण', total: 'जम्मा', suppPh: 'छान्नुहोस् वा लेख्नुहोस्', measHint: 'डिप स्टिकले नापेर लिटर लेख्नुहोस्', stock: 'स्टोरमा इन्धन (हिसाब)'});
 const LISTS = {
   heavy: [['Excavation / cutting', 'खन्ने / काट्ने'], ['Embankment filling', 'भराइ (फिलिङ)'], ['Loading tippers', 'टिपरमा लोड'], ['Spreading / grading', 'फैलाउने / ग्रेडिङ'], ['Compaction / rolling', 'रोलिङ / कम्प्याक्सन'], ['Sub-base / base course', 'सबबेस / बेस कोर्स'], ['Drain / ditch work', 'नाली काम'], ['Site clearing', 'साइट सफाइ'], ['Shifting to other site', 'अर्को साइट सार्ने'], ['Other', 'अन्य']],
   haul: [['Soil / earth carrying', 'माटो ढुवानी'], ['Aggregate / sand carrying', 'गिट्टी / बालुवा ढुवानी'], ['Boulder / stone carrying', 'ढुङ्गा ढुवानी'], ['Water sprinkling', 'पानी छर्ने'], ['Material from quarry / crusher', 'खानी / क्रसरबाट सामान'], ['Other', 'अन्य']],
@@ -321,16 +362,17 @@ const LISTS = {
   plant: [['Crushing', 'क्रसिङ'], ['Mixing', 'मिक्सिङ'], ['Generator running', 'जेनेरेटर चलाउने'], ['Other', 'अन्य']],
   idle: [['No work front', 'काम गर्ने ठाउँ छैन'], ['Operator absent', 'अपरेटर छैन'], ['Waiting for material', 'सामान पर्खिँदै'], ['Rain / weather', 'पानी / मौसम'], ['Fuel not available', 'इन्धन छैन'], ['Waiting for instruction', 'निर्देशन पर्खिँदै'], ['Local obstruction', 'स्थानीय अवरोध'], ['Other', 'अन्य']],
   fault: [['Engine', 'इन्जिन'], ['Hydraulic (hose / pump)', 'हाइड्रोलिक (पाइप / पम्प)'], ['Tyre / puncture', 'टायर / पंक्चर'], ['Track / undercarriage', 'ट्र्याक / अन्डरक्यारेज'], ['Electrical / battery', 'बिजुली / ब्याट्री'], ['Gear / transmission', 'गियर / ट्रान्समिसन'], ['Brake', 'ब्रेक'], ['Service due', 'सर्भिस गर्नुपर्ने'], ['Accident', 'दुर्घटना'], ['Other', 'अन्य']],
-  eta: [['Today', 'आज'], ['Tomorrow', 'भोलि'], ['In 2-3 days', '२-३ दिनमा'], ['In a week', 'एक हप्तामा'], ['Waiting for spare parts', 'पार्टस पर्खिँदै'], ['Not known', 'थाहा छैन']]
+  eta: [['Today', 'आज'], ['Tomorrow', 'भोलि'], ['In 2-3 days', '२-३ दिनमा'], ['In a week', 'एक हप्तामा'], ['Waiting for spare parts', 'पार्टस पर्खिँदै'], ['Not known', 'थाहा छैन']],
+  svc: [['Routine service (oil, filters)', 'नियमित सर्भिस (आयल, फिल्टर)'], ['Repair', 'मर्मत'], ['Spare parts', 'पार्टस'], ['Tyre', 'टायर'], ['Battery', 'ब्याट्री'], ['Hydraulic', 'हाइड्रोलिक'], ['Track / undercarriage', 'ट्र्याक / अन्डरक्यारेज'], ['Welding / body work', 'वेल्डिङ / बडी काम'], ['Grease / lubricants', 'ग्रिज / लुब्रिकेन्ट'], ['Other', 'अन्य']]
 };
 const SUPPLIERS = ['Nepal Oil Corporation depot', 'Local petrol pump', 'Transfer from Contech store'];
-const lbl = (list, en) => { const x = list.find(r => r[0] === en); return x ? (L === 'ne' ? x[1] : x[0]) : en };
 let L = store.get('cl_lang', 'en');
 const t = k => (W[L] && W[L][k]) || W.en[k] || k;
+const lbl = (list, en) => { const x = list.find(r => r[0] === en); return x ? (L === 'ne' ? x[1] : x[0]) : en };
 
 /* ================= dates (AD + BS) ================= */
-const BS = {2083:['2026-04-14','2026-05-15','2026-06-15','2026-07-17','2026-08-17','2026-09-17','2026-10-18','2026-11-17','2026-12-16','2027-01-15','2027-02-13','2027-03-15'],2084:['2027-04-14','2027-05-15','2027-06-15','2027-07-17','2027-08-17','2027-09-17','2027-10-17','2027-11-16','2027-12-16','2028-01-14','2028-02-13','2028-03-14']};
-const BSM = {en:['Baisakh','Jestha','Asar','Shrawan','Bhadra','Asoj','Kartik','Mangsir','Poush','Magh','Falgun','Chaitra'],ne:['बैशाख','जेठ','असार','साउन','भदौ','असोज','कात्तिक','मंसिर','पुस','माघ','फागुन','चैत']};
+const BS = {2083: ['2026-04-14', '2026-05-15', '2026-06-15', '2026-07-17', '2026-08-17', '2026-09-17', '2026-10-18', '2026-11-17', '2026-12-16', '2027-01-15', '2027-02-13', '2027-03-15'], 2084: ['2027-04-14', '2027-05-15', '2027-06-15', '2027-07-17', '2027-08-17', '2027-09-17', '2027-10-17', '2027-11-16', '2027-12-16', '2028-01-14', '2028-02-13', '2028-03-14']};
+const BSM = {en: ['Baisakh', 'Jestha', 'Asar', 'Shrawan', 'Bhadra', 'Asoj', 'Kartik', 'Mangsir', 'Poush', 'Magh', 'Falgun', 'Chaitra'], ne: ['बैशाख', 'जेठ', 'असार', 'साउन', 'भदौ', 'असोज', 'कात्तिक', 'मंसिर', 'पुस', 'माघ', 'फागुन', 'चैत']};
 const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 const isoAdd = (s, n) => { const d = new Date(s + 'T12:00:00'); d.setDate(d.getDate() + n); return iso(d) };
 function toBS(d) { const s = iso(d); let out = null; for (const y in BS) BS[y].forEach((m, i) => { if (m <= s) out = {y, m: i, d: Math.round((new Date(s) - new Date(m)) / 864e5) + 1} }); return out }
@@ -338,44 +380,50 @@ function dateLine(d) { const b = toBS(d), ad = d.toLocaleDateString('en-GB', {we
 
 /* ================= practice data (also used by the preview) ================= */
 const MOCK = (() => {
-  const T = iso(new Date()), Y = isoAdd(T, -1);
+  const T = iso(new Date()), Y = isoAdd(T, -1), RATE = {Diesel: 160, Petrol: 175};
   const db = {
     projects: [{code: 'PRJ001', name: 'Siraha Pkg 10 – Jamadah–Lagadi–Gadayani Road', short: 'Siraha Pkg 10', active: 'Yes', diesel: 438, petrol: 16.5}, {code: 'PRJ002', name: 'Suketar–Deurali–Kaphlepati Road', short: 'Suketar Road', active: 'Yes', diesel: 910, petrol: 40}, {code: 'PRJ003', name: 'Sindhulimadi–Udaypur–Katari Road', short: 'Sindhulimadi Road', active: 'Yes', diesel: 260, petrol: 22}, {code: 'PRJ004', name: 'Mirchaiya–Katari–Ghurmi Road', short: 'Mirchaiya Road', active: 'Yes', diesel: 120, petrol: 8}],
-    users: [{u: 'CEO', pin: '0000', name: 'Prakash Bohara', role: 'CEO', project: 'ALL', active: 'Yes'}, {u: 'PRJ001-1', pin: '1234', name: 'Ram Yadav', role: 'Site', project: 'PRJ001', active: 'Yes', last: ''}, {u: 'PRJ001-2', pin: '5521', name: 'Sita Mahato', role: 'Site', project: 'PRJ001', active: 'Yes', last: ''}, {u: 'PRJ002-1', pin: '7788', name: 'Hari Gurung', role: 'Site', project: 'PRJ002', active: 'Yes', last: ''}, {u: 'PRJ003-1', pin: '4410', name: 'Bikash Chaudhary', role: 'Site', project: 'PRJ003', active: 'Yes', last: ''}],
-    machines: [], days: {}
+    users: [{u: '01', name: 'Prakash Bohara', project: 'ALL', role: 'CEO', code: '0000', active: 'Yes'}, {u: '02', name: 'Ram Yadav', project: 'PRJ001', role: 'Site', code: '1234', active: 'Yes'}, {u: '03', name: 'Sita Mahato', project: 'PRJ001', role: 'Site', code: '5521', active: 'Yes'}, {u: '04', name: 'Hari Gurung', project: 'PRJ002', role: 'Site', code: '7788', active: 'Yes'}, {u: '05', name: 'Bikash Chaudhary', project: 'PRJ003', role: 'Site', code: '4410', active: 'Yes'}],
+    machines: [], days: {}, svc: []
   };
-  const mk = (p, id, name, cat, meter, fuel, min, max, last) => db.machines.push({project: p, id, name, cat, meter, fuel, min, max, last, active: 'Yes', own: 'Owned'});
-  mk('PRJ001','SMP-EXC-01','Excavator 20 t','Heavy machine','Hour','Diesel',12,17,4236); mk('PRJ001','SMP-LDR-01','Wheel loader','Heavy machine','Hour','Diesel',9,14,1057); mk('PRJ001','SMP-GRD-01','Motor grader','Heavy machine','Hour','Diesel',10,15,6133); mk('PRJ001','SMP-ROL-01','Vibratory roller 10 t','Heavy machine','Hour','Diesel',6,10,2311); mk('PRJ001','SMP-TIP-01','Tipper 10-wheel','Tipper','Km','Diesel',2.5,4,58508); mk('PRJ001','SMP-PKP-01','Pickup (site)','Light vehicle','Km','Diesel',9,13,84763); mk('PRJ001','SMP-MCY-01','Motorbike (survey)','Motorbike','Km','Petrol',35,50,22455);
-  mk('PRJ002','EXC-02','Excavator PC210','Heavy machine','Hour','Diesel',12,17,8120); mk('PRJ002','GRD-02','Motor grader','Heavy machine','Hour','Diesel',10,15,5290); mk('PRJ002','ROL-02','Roller 12 t','Heavy machine','Hour','Diesel',6,10,3001); mk('PRJ002','TIP-21','Tipper Na 3 Kha 4410','Tipper','Km','Diesel',2.5,4,91200); mk('PRJ002','TIP-22','Tipper Na 3 Kha 4411','Tipper','Km','Diesel',2.5,4,77310);
-  mk('PRJ003','EXC-03','Excavator 14 t','Heavy machine','Hour','Diesel',9,13,2210); mk('PRJ003','LDR-03','Backhoe loader','Heavy machine','Hour','Diesel',6,9,4120); mk('PRJ003','TIP-31','Tipper 6-wheel','Tipper','Km','Diesel',3,5,40115);
-  mk('PRJ004','EXC-04','Excavator 20 t','Heavy machine','Hour','Diesel',12,17,1550); mk('PRJ004','DOZ-04','Dozer D6','Heavy machine','Hour','Diesel',14,20,3320);
+  const mk = (p, id, name, cat, meter, fuel, min, max, last, tw, tf, tb) => db.machines.push({project: p, id, name, cat, meter, fuel, min, max, last, active: 'Yes', own: 'Owned', totWork: tw, totFuel: tf, totBd: tb, days: Math.round(tw / (meter === 'Hour' ? 7 : 120))});
+  mk('PRJ001', 'SMP-EXC-01', 'Excavator 20 t', 'Heavy machine', 'Hour', 'Diesel', 12, 17, 4236, 412, 5980, 18); mk('PRJ001', 'SMP-LDR-01', 'Wheel loader', 'Heavy machine', 'Hour', 'Diesel', 9, 14, 1057, 365, 4210, 0); mk('PRJ001', 'SMP-GRD-01', 'Motor grader', 'Heavy machine', 'Hour', 'Diesel', 10, 15, 6133, 290, 3770, 6); mk('PRJ001', 'SMP-ROL-01', 'Vibratory roller 10 t', 'Heavy machine', 'Hour', 'Diesel', 6, 10, 2311, 310, 2480, 0); mk('PRJ001', 'SMP-TIP-01', 'Tipper 10-wheel', 'Tipper', 'Km', 'Diesel', 2.5, 4, 58508, 6420, 2050, 0); mk('PRJ001', 'SMP-PKP-01', 'Pickup (site)', 'Light vehicle', 'Km', 'Diesel', 9, 13, 84763, 3900, 340, 0); mk('PRJ001', 'SMP-MCY-01', 'Motorbike (survey)', 'Motorbike', 'Km', 'Petrol', 35, 50, 22455, 2100, 48, 0);
+  mk('PRJ002', 'EXC-02', 'Excavator PC210', 'Heavy machine', 'Hour', 'Diesel', 12, 17, 8120, 520, 8840, 22); mk('PRJ002', 'GRD-02', 'Motor grader', 'Heavy machine', 'Hour', 'Diesel', 10, 15, 5290, 300, 3900, 0); mk('PRJ002', 'ROL-02', 'Roller 12 t', 'Heavy machine', 'Hour', 'Diesel', 6, 10, 3001, 280, 2240, 0); mk('PRJ002', 'TIP-21', 'Tipper Na 3 Kha 4410', 'Tipper', 'Km', 'Diesel', 2.5, 4, 91200, 7100, 2400, 0); mk('PRJ002', 'TIP-22', 'Tipper Na 3 Kha 4411', 'Tipper', 'Km', 'Diesel', 2.5, 4, 77310, 6600, 2300, 12);
+  mk('PRJ003', 'EXC-03', 'Excavator 14 t', 'Heavy machine', 'Hour', 'Diesel', 9, 13, 2210, 260, 2860, 41); mk('PRJ003', 'LDR-03', 'Backhoe loader', 'Heavy machine', 'Hour', 'Diesel', 6, 9, 4120, 330, 2410, 0); mk('PRJ003', 'TIP-31', 'Tipper 6-wheel', 'Tipper', 'Km', 'Diesel', 3, 5, 40115, 4100, 1100, 0);
+  mk('PRJ004', 'EXC-04', 'Excavator 20 t', 'Heavy machine', 'Hour', 'Diesel', 12, 17, 1550, 180, 2640, 0); mk('PRJ004', 'DOZ-04', 'Dozer D6', 'Heavy machine', 'Hour', 'Diesel', 14, 20, 3320, 150, 2700, 8);
   const day = d => db.days[d] || (db.days[d] = []);
-  const at = (h, m) => String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+  const now = () => new Date().toTimeString().slice(0, 5);
   const log = (d, p, id, worked, fuel, cond, idle, bdh, by, tm, work) => { const m = db.machines.find(x => x.project === p && x.id === id); let eff = '', check = ''; if (fuel > 0 && worked > 0) { if (m.meter === 'Hour') { eff = +(fuel / worked).toFixed(1); check = eff > m.max ? 'High' : 'Normal' } else { eff = +(worked / fuel).toFixed(1); check = eff < m.min ? 'Low' : 'Normal' } } else if (fuel > 0) check = 'Fuel, no work'; day(d).push({time: tm, prj: p, type: 'Log', id, name: m.name, meter: m.meter, worked, fuel, eff, check, cond, idle, bdh, work: work || '', by}) };
-  // sample day: yesterday complete, today partly sent
-  log(Y,'PRJ001','SMP-EXC-01',8,110,'Working',1,0,'Ram Yadav','17:40','Excavation Ch 3+100–3+220'); log(Y,'PRJ001','SMP-GRD-01',6,80,'Working',2,0,'Ram Yadav','17:44'); log(Y,'PRJ001','SMP-TIP-01',142,45,'Working',0,0,'Sita Mahato','18:02');
-  log(Y,'PRJ002','EXC-02',9,180,'Working',0,0,'Hari Gurung','18:10','Cutting Ch 6+400'); log(Y,'PRJ002','GRD-02',5,60,'Working',3,0,'Hari Gurung','18:12'); log(Y,'PRJ002','TIP-21',180,70,'Working',0,0,'Hari Gurung','18:15');
-  log(Y,'PRJ003','EXC-03',0,0,'Breakdown',0,8,'Bikash Chaudhary','16:30','Track chain broken');
-  log(T,'PRJ002','EXC-02',7.5,150,'Working',0.5,0,'Hari Gurung','16:05','Cutting Ch 6+520'); log(T,'PRJ002','ROL-02',6,45,'Working',1,0,'Hari Gurung','16:09'); log(T,'PRJ002','TIP-22',96,0,'Working',0,0,'Hari Gurung','16:20');
-  log(T,'PRJ003','LDR-03',5,40,'Working',2,0,'Bikash Chaudhary','15:40'); log(T,'PRJ003','EXC-03',0,0,'Breakdown',0,9,'Bikash Chaudhary','15:45','Waiting for track chain from Kathmandu');
-  day(T).push({time: '09:30', prj: 'PRJ003', type: 'Breakdown', id: 'EXC-03', name: 'Excavator 14 t', cond: 'Breakdown', work: 'Track chain broken · repair expected ' + isoAdd(T, 2), by: 'Bikash Chaudhary'});
+  log(Y, 'PRJ001', 'SMP-EXC-01', 8, 110, 'Working', 1, 0, 'Ram Yadav', '17:40', 'Excavation / cutting · At Ch 3+100–3+220'); log(Y, 'PRJ001', 'SMP-GRD-01', 6, 80, 'Working', 2, 0, 'Ram Yadav', '17:44'); log(Y, 'PRJ001', 'SMP-TIP-01', 142, 45, 'Working', 0, 0, 'Sita Mahato', '18:02');
+  log(Y, 'PRJ002', 'EXC-02', 9, 180, 'Working', 0, 0, 'Hari Gurung', '18:10', 'Cutting Ch 6+400'); log(Y, 'PRJ002', 'GRD-02', 5, 60, 'Working', 3, 0, 'Hari Gurung', '18:12'); log(Y, 'PRJ002', 'TIP-21', 180, 70, 'Working', 0, 0, 'Hari Gurung', '18:15');
+  log(Y, 'PRJ003', 'EXC-03', 0, 0, 'Breakdown', 0, 8, 'Bikash Chaudhary', '16:30', 'Track chain broken');
+  log(T, 'PRJ002', 'EXC-02', 7.5, 150, 'Working', 0.5, 0, 'Hari Gurung', '16:05', 'Cutting Ch 6+520'); log(T, 'PRJ002', 'ROL-02', 6, 45, 'Working', 1, 0, 'Hari Gurung', '16:09'); log(T, 'PRJ002', 'TIP-22', 96, 0, 'Working', 0, 0, 'Hari Gurung', '16:20');
+  log(T, 'PRJ003', 'LDR-03', 5, 40, 'Working', 2, 0, 'Bikash Chaudhary', '15:40'); log(T, 'PRJ003', 'EXC-03', 0, 0, 'Breakdown', 0, 9, 'Bikash Chaudhary', '15:45', 'Waiting for track chain from Kathmandu');
+  day(T).push({time: '09:30', prj: 'PRJ003', type: 'Breakdown', id: 'EXC-03', name: 'Excavator 14 t', cond: 'Breakdown', work: 'Track / undercarriage: chain broken · repair expected Waiting for spare parts', by: 'Bikash Chaudhary'});
   day(T).push({time: '08:15', prj: 'PRJ002', type: 'Tank check', ftype: 'Diesel', meas: 865, diff: -45, by: 'Hari Gurung'});
   day(T).push({time: '11:00', prj: 'PRJ001', type: 'Fuel in', ftype: 'Diesel', recv: 400, by: 'Sita Mahato'});
-  log(T,'PRJ001','SMP-EXC-01',7,96,'Working',1,0,'Ram Yadav','16:50','Excavation Ch 3+220–3+330');
-
+  log(T, 'PRJ001', 'SMP-EXC-01', 7, 96, 'Working', 1, 0, 'Ram Yadav', '16:50', 'Excavation / cutting · At Ch 3+220–3+330');
+  const sv = (d, at, p, id, stype, details, cost, vendor, bill, by) => { const m = db.machines.find(x => x.project === p && x.id === id); db.svc.push({at: d, time: at, sdate: d, prj: p, id, name: m.name, stype, work: details, cost, vendor, bill, by, type: 'Service'}) };
+  sv(isoAdd(T, -20), '10:20', 'PRJ001', 'SMP-EXC-01', 'Routine service (oil, filters)', 'Engine oil 24 L + 4 filters', 38500, 'Komatsu service centre, Lahan', '1182', 'Ram Yadav');
+  sv(isoAdd(T, -6), '14:05', 'PRJ001', 'SMP-GRD-01', 'Tyre', '2 front tyres', 96000, 'Lahan tyre house', 'T-551', 'Ram Yadav');
+  sv(isoAdd(T, -3), '12:10', 'PRJ003', 'EXC-03', 'Track / undercarriage', 'Track chain link + pins', 145000, 'Sindhuli workshop', 'SW-88', 'Bikash Chaudhary');
+  sv(isoAdd(T, -12), '09:40', 'PRJ002', 'EXC-02', 'Hydraulic', 'Boom hose replaced', 22500, 'Local workshop', '302', 'Hari Gurung');
+  sv(T, '10:45', 'PRJ002', 'TIP-22', 'Repair', 'Clutch plate', 31000, 'Dharan auto works', 'DA-19', 'Hari Gurung');
+  const prj = c => db.projects.find(p => p.code === c);
+  const costRows = code => db.machines.filter(m => !code || m.project === code).map(m => { const s = db.svc.filter(x => x.prj === m.project && x.id === m.id); const sc = s.reduce((a, x) => a + x.cost, 0); const fc = Math.round(m.totFuel * RATE[m.fuel]); const total = fc + sc; return {project: m.project, short: prj(m.project).short, id: m.id, name: m.name, meter: m.meter, work: m.totWork, fuel: m.totFuel, use: m.meter === 'Hour' ? +(m.totFuel / m.totWork).toFixed(1) : +(m.totWork / m.totFuel).toFixed(1), fuelCost: fc, svc: sc, n: s.length, last: s.map(x => x.sdate).sort().pop() || '', bd: m.totBd, total, per: +(total / m.totWork).toFixed(1), days: m.days} });
   const compute = d => {
     const rows = db.days[d] || [], closed = d < T;
     const sites = db.projects.filter(p => p.active === 'Yes').map(p => {
       const ms = db.machines.filter(m => m.project === p.code && m.active === 'Yes'), mine = rows.filter(r => r.prj === p.code);
-      const s = {code: p.code, name: p.name, short: p.short, machines: ms.length, logged: 0, hrs: 0, km: 0, idle: 0, bdh: 0, fuel: 0, recv: 0, fuelAlerts: 0, dip: '', entries: mine.length, last: '', alerts: [], down: 0, downNames: [], users: db.users.filter(u => u.project === p.code && u.active === 'Yes').length};
+      const s = {code: p.code, name: p.name, short: p.short, machines: ms.length, logged: 0, hrs: 0, km: 0, idle: 0, bdh: 0, fuel: 0, recv: 0, fuelAlerts: 0, dip: '', entries: mine.length, last: '', alerts: [], down: 0, downNames: [], users: db.users.filter(u => u.project === p.code).length};
       const down = {}, lid = {}; let fH = 0, hF = 0;
       mine.forEach(r => { if (r.time > s.last) s.last = r.time;
         if (r.type === 'Log') { s.logged++; lid[r.id] = 1; if (r.meter === 'Km') s.km += r.worked; else { s.hrs += r.worked; s.idle += +r.idle || 0; if (r.fuel > 0 && r.worked > 0) { fH += r.fuel; hF += r.worked } } s.bdh += +r.bdh || 0; s.fuel += r.fuel; if (r.cond === 'Breakdown' || r.bdh > 0) down[r.id] = r.name; if (r.check && r.check !== 'Normal') { s.fuelAlerts++; s.alerts.push({sev: 'Watch', kind: 'Fuel', text: `${r.name} (${r.id}): fuel ${r.check}` + (r.eff !== '' ? ` – ${r.eff} ${r.meter === 'Km' ? 'km/L' : 'L/hr'}` : ` – ${r.fuel} L`)}) } }
         else if (r.type === 'Fuel in') s.recv += r.recv;
         else if (r.type === 'Tank check') { s.dip = r.diff; if (Math.abs(r.diff) > 20) s.alerts.push({sev: 'Action', kind: 'Tank', text: `${r.ftype} tank ${r.diff > 0 ? '+' : ''}${r.diff} L vs book`}) }
         else if (r.type === 'Breakdown') { down[r.id] = r.name; s.alerts.push({sev: 'Action', kind: 'Breakdown', text: `Breakdown: ${r.name} (${r.id}) – ${r.work}`}) } });
-      s.down = Object.keys(down).length; s.downNames = Object.values(down); s.notLogged = ms.filter(m => !lid[m.id]).length;
-      s.lph = hF ? +(fH / hF).toFixed(1) : ''; const ab = s.hrs + s.idle + s.bdh; s.avail = ab ? Math.round((s.hrs + s.idle) / ab * 100) : ''; s.util = s.hrs + s.idle ? Math.round(s.hrs / (s.hrs + s.idle) * 100) : '';
+      s.down = Object.keys(down).length; s.downNames = Object.values(down); const nl = ms.filter(m => !lid[m.id]); s.notLogged = nl.length; s.notLoggedNames = nl.map(m => m.name);
+      s.lph = hF ? +(fH / hF).toFixed(1) : ''; const ab = s.hrs + s.idle + s.bdh; s.avail = ab ? Math.round((s.hrs + s.idle) / ab * 100) : '';
       s.status = !s.machines ? 'Setup' : (s.down || s.alerts.some(a => a.sev === 'Action') || (closed && !s.logged)) ? 'Red' : (s.fuelAlerts || s.notLogged) ? 'Amber' : 'Green';
       if (closed && s.machines && !s.logged) s.alerts.push({sev: 'Action', kind: 'Report', text: 'No machine logged'});
       return s });
@@ -386,329 +434,315 @@ const MOCK = (() => {
     const auto = [`${tot.reported} of ${tot.sites} sites sent entries · ${tot.logged} of ${tot.machines} machines logged.`, `${tot.hrs} machine-hours and ${tot.km} km worked · ${tot.fuel} L fuel issued${tot.lph !== '' ? ` (avg ${tot.lph} L/hr)` : ''}.`];
     const dn = sites.filter(s => s.down); if (dn.length) auto.push(`${tot.down} machine(s) down: ` + dn.map(s => s.name + ' – ' + s.downNames.join(', ')).join('; ') + '.');
     const fa = sites.filter(s => s.fuelAlerts); if (fa.length) auto.push('Fuel use outside normal at: ' + fa.map(s => `${s.name} (${s.fuelAlerts})`).join(', ') + '.');
-    const tk = sites.filter(s => s.alerts.some(a => a.kind === 'Tank')); if (tk.length) auto.push('Tank stock does not match book at: ' + tk.map(s => `${s.name} (${s.dip} L)`).join(', ') + '.');
     const si = sites.filter(s => s.machines && !s.entries); if (si.length) auto.push((closed ? 'No report from: ' : 'Not reported yet: ') + si.map(s => s.name).join(', ') + '.');
     return {date: d, closed, tot, sites, auto, today: T};
   };
-  const AI = {date: Y, text: 'Yesterday 3 of 4 sites reported. Work was steady on Siraha Pkg 10 and Suketar Road (23 machine-hours, 322 km). The main problem is Sindhulimadi–Udaypur–Katari: the 14 t excavator has been down since yesterday afternoon with a broken track chain, so excavation there has stopped – please confirm the spare-part dispatch from Kathmandu today. Suketar Road\'s excavator burned 20 L/hr against a normal 12–17 L/hr; ask the site in-charge to check the fuel slip and meter photo. Mirchaiya–Katari–Ghurmi sent nothing – call the site in-charge before 10 am.\n\nDecisions for you: (1) approve the track chain purchase for PRJ003, (2) ask for a fuel explanation from PRJ002.', at: '07:20'};
-  const me = (a, arg) => { const u = (!a.u && !a.p) ? {...db.users[0], dev: true} : db.users.find(x => x.u === String(a.u || '').toUpperCase() && x.pin === String(a.p || '')); if (!u) throw new Error('LOGIN: Wrong username or PIN'); if (u.active !== 'Yes') throw new Error('LOGIN: This username is switched off. Ask the CEO.'); if (u.role === 'CEO' && arg && arg.as) return {...u, project: arg.as, name: u.name + ' (CEO)'}; return u };
-  const prj = c => db.projects.find(p => p.code === c);
-  const admin = () => ({projects: db.projects.map(p => ({...p})), users: db.users.filter(u => u.role !== 'CEO').map(u => ({...u})), machines: db.machines.map(m => ({...m}))});
-  const pin = () => String(1000 + Math.floor(Math.random() * 9000));
+  const AI = {date: Y, text: 'Yesterday 3 of 4 sites reported. Work was steady on Siraha Pkg 10 and Suketar Road (23 machine-hours, 322 km). The main problem is Sindhulimadi–Udaypur–Katari: the 14 t excavator has been down since yesterday afternoon with a broken track chain, so excavation there has stopped – please confirm the spare-part dispatch from Kathmandu today. Suketar Road\'s excavator burned 20 L/hr against a normal 12–17 L/hr; ask the site in-charge to check the fuel slip and meter photo. Mirchaiya–Katari–Ghurmi sent nothing – call the site in-charge before 10 am.', at: '07:20'};
+  const me = (a, arg) => { const c = String((a && a.c) || '').trim(), u = c && db.users.find(x => x.code === c); if (!u) throw new Error(c ? 'LOGIN: Wrong login code' : 'LOGIN: Type your login code'); if (u.role === 'CEO' && arg && arg.as) return {...u, project: arg.as, name: u.name + ' (CEO)', ceo: true}; return u };
   return {
-    login: (a, au) => { const u = me(au); return {u: u.u, name: u.name, role: u.role, project: u.project, pname: u.role === 'CEO' ? 'All projects' : prj(u.project).name, dev: !!u.dev} },
-    init: (a, au) => { const u = me(au, a), p = prj(u.project), logged = {}; [T, Y].forEach(d => (db.days[d] || []).forEach(r => { if (r.prj === u.project && r.type === 'Log') logged[d + '|' + r.id] = 1 }));
-      return {project: p.code, pname: p.name, short: p.short, name: u.name, u: u.u, machines: db.machines.filter(m => m.project === p.code && m.active === 'Yes').map(m => ({...m})), logged, entries: (db.days[T] || []).filter(r => r.prj === p.code).slice().reverse(), stock: {Diesel: p.diesel, Petrol: p.petrol}, today: T} },
-    saveLog: (r, au) => { const u = me(au, r), m = db.machines.find(x => x.project === u.project && x.id === r.id); if ((db.days[r.date] || []).some(x => x.prj === u.project && x.type === 'Log' && x.id === r.id)) throw new Error('Already logged for this date. Ask the office to correct it.'); log(r.date, u.project, r.id, +(r.end - r.start).toFixed(1), +r.fuel || 0, r.cond, r.idle, r.bdh, u.name, new Date().toTimeString().slice(0, 5), r.work); m.last = Math.max(m.last ?? 0, r.end); prj(u.project)[m.fuel === 'Petrol' ? 'petrol' : 'diesel'] -= +r.fuel || 0; return {ok: true} },
-    saveFuel: (r, au) => { const u = me(au, r); day(T).push({time: new Date().toTimeString().slice(0, 5), prj: u.project, type: 'Fuel in', ftype: r.fuel, recv: r.qty, by: u.name}); prj(u.project)[r.fuel === 'Petrol' ? 'petrol' : 'diesel'] += r.qty; return {ok: true} },
-    saveDip: (r, au) => { const u = me(au, r), p = prj(u.project), b = r.fuel === 'Petrol' ? p.petrol : p.diesel; day(T).push({time: new Date().toTimeString().slice(0, 5), prj: u.project, type: 'Tank check', ftype: r.fuel, meas: r.meas, diff: +(r.meas - b).toFixed(1), by: u.name}); return {ok: true} },
-    saveBreakdown: (r, au) => { const u = me(au, r), m = db.machines.find(x => x.project === u.project && x.id === r.id); day(T).push({time: new Date().toTimeString().slice(0, 5), prj: u.project, type: 'Breakdown', id: m.id, name: m.name, cond: 'Breakdown', work: r.fault + (r.eta ? ' · repair expected ' + r.eta : ''), by: u.name}); return {ok: true} },
-    ceoHome: (a, au) => { me(au); const R = compute(a.date || T); R.ai = AI; return R },
-    projectDay: (a, au) => { me(au); const p = prj(a.code); return {code: p.code, name: p.name, date: a.date, entries: (db.days[a.date] || []).filter(r => r.prj === a.code).slice().reverse(), stock: {Diesel: p.diesel, Petrol: p.petrol}} },
-    admin: (a, au) => { me(au); return admin() },
-    addProject: (a, au) => { me(au); const c = String(a.code || '').trim().toUpperCase(); if (!/^[A-Z0-9]{2,8}$/.test(c)) throw new Error('Project code: 2–8 letters/numbers, no spaces (e.g. PRJ005)'); if (prj(c)) throw new Error('Code ' + c + ' already used'); if (!a.name) throw new Error('Project name missing'); db.projects.push({code: c, name: a.name, short: a.short || a.name.split(/\s+[–-]\s+/)[0], loc: a.loc, incharge: a.incharge, active: 'Yes', diesel: +a.diesel || 0, petrol: +a.petrol || 0}); return admin() },
-    setProject: (a, au) => { me(au); prj(a.code).active = a.active; return admin() },
-    addUser: (a, au) => { me(au); const p = prj(a.project); if (!p) throw new Error('Choose a project'); if (!a.name) throw new Error('Write the staff name'); const mine = db.users.filter(u => u.project === p.code); if (mine.filter(u => u.active === 'Yes').length >= 5) throw new Error('This site already has 5 users. Switch one off first.'); let n = 1, ex; for (; n <= 5; n++) { ex = mine.find(u => u.u === p.code + '-' + n); if (!ex || ex.active !== 'Yes') break } const nu = {u: p.code + '-' + n, pin: pin(), name: a.name, role: 'Site', project: p.code, active: 'Yes', last: ''}; if (ex) Object.assign(ex, nu); else db.users.push(nu); return {...nu, pname: p.name, admin: admin()} },
-    setUser: (a, au) => { me(au); const x = db.users.find(u => u.u === a.u); if (a.active === 'Yes' && db.users.filter(u => u.project === x.project && u.active === 'Yes').length >= 5) throw new Error('Site already has 5 active users'); x.active = a.active; return admin() },
-    resetPin: (a, au) => { me(au); const x = db.users.find(u => u.u === a.u); x.pin = pin(); return {...x, admin: admin()} },
-    addMachine: (a, au) => { me(au); const id = String(a.id || '').trim().toUpperCase().replace(/\s+/g, '-'); if (!a.project) throw new Error('Choose a project'); if (!id) throw new Error('Machine ID / number missing'); if (!a.name) throw new Error('Machine name missing'); if (db.machines.some(m => m.project === a.project && m.id === id)) throw new Error(id + ' already in ' + a.project); db.machines.push({project: a.project, id, name: a.name, cat: a.cat, own: a.own, fuel: a.fuel, meter: a.meter, min: a.min === '' ? null : +a.min, max: a.max === '' ? null : +a.max, last: a.start === '' ? null : +a.start, active: 'Yes'}); return admin() },
-    setMachine: (a, au) => { me(au); db.machines.find(m => m.project === a.project && m.id === a.id).active = a.active; return admin() }
+    login: (a, au) => { const u = me(au); return {u: u.u, name: u.name, role: u.role, project: u.project, pname: u.role === 'CEO' ? 'All projects' : prj(u.project).name} },
+    init: (a, au) => { const u = me(au, a); if (u.role === 'CEO' && !u.ceo) throw new Error('Not allowed for this user'); const p = prj(u.project), dd = u.ceo && a.date ? a.date : T, logged = {};
+      [T, Y].forEach(d => (db.days[d] || []).forEach(r => { if (r.prj === u.project && r.type === 'Log') logged[d + '|' + r.id] = 1 }));
+      const entries = (db.days[dd] || []).filter(r => r.prj === p.code).concat(db.svc.filter(x => x.prj === p.code && x.at === dd)).sort((x, y) => x.time.localeCompare(y.time)).reverse();
+      const out = {project: p.code, pname: p.name, short: p.short, name: u.name, u: u.u, machines: db.machines.filter(m => m.project === p.code && m.active === 'Yes').map(m => ({...m})), logged, entries, stock: {Diesel: p.diesel, Petrol: p.petrol}, today: T, day: dd};
+      if (u.ceo) { out.costs = costRows(p.code); out.services = db.svc.filter(x => x.prj === p.code).slice().reverse() }
+      return out },
+    saveLog: (r, au) => { const u = me(au, r), m = db.machines.find(x => x.project === u.project && x.id === r.id); if ((db.days[r.date] || []).some(x => x.prj === u.project && x.type === 'Log' && x.id === r.id)) throw new Error('Already logged for this date. Ask the office to correct it.'); const w = +(r.end - r.start).toFixed(1); log(r.date, u.project, r.id, w, +r.fuel || 0, r.cond, r.idle, r.bdh, u.name, now(), r.work); m.last = Math.max(m.last ?? 0, r.end); m.totWork += w; m.totFuel += +r.fuel || 0; prj(u.project)[m.fuel === 'Petrol' ? 'petrol' : 'diesel'] -= +r.fuel || 0; return {ok: true} },
+    saveFuel: (r, au) => { const u = me(au, r); day(T).push({time: now(), prj: u.project, type: 'Fuel in', ftype: r.fuel, recv: r.qty, by: u.name}); prj(u.project)[r.fuel === 'Petrol' ? 'petrol' : 'diesel'] += r.qty; return {ok: true} },
+    saveDip: (r, au) => { const u = me(au, r), p = prj(u.project), b = r.fuel === 'Petrol' ? p.petrol : p.diesel; day(T).push({time: now(), prj: u.project, type: 'Tank check', ftype: r.fuel, meas: r.meas, diff: +(r.meas - b).toFixed(1), by: u.name}); return {ok: true} },
+    saveBreakdown: (r, au) => { const u = me(au, r), m = db.machines.find(x => x.project === u.project && x.id === r.id); day(T).push({time: now(), prj: u.project, type: 'Breakdown', id: m.id, name: m.name, cond: 'Breakdown', work: r.fault + (r.eta ? ' · repair expected ' + r.eta : ''), by: u.name}); return {ok: true} },
+    saveService: (r, au) => { const u = me(au, r), m = db.machines.find(x => x.project === u.project && x.id === r.id); if (!(r.cost > 0)) throw new Error('Cost missing'); db.svc.push({at: T, time: now(), sdate: r.date, prj: u.project, id: m.id, name: m.name, stype: r.stype, work: r.details, cost: +r.cost, vendor: r.vendor, bill: r.bill, by: u.name, type: 'Service'}); return {ok: true} },
+    ceoHome: (a, au) => { const u = me(au); if (u.role !== 'CEO') throw new Error('Not allowed for this user'); const d = a.date || T, R = compute(d); R.ai = AI; R.costs = costRows().sort((x, y) => y.total - x.total).slice(0, 12); const mo = d.slice(0, 7), sp = {}; db.svc.filter(x => x.sdate.slice(0, 7) === mo).forEach(x => sp[x.prj] = (sp[x.prj] || 0) + x.cost); R.spend = {month: mo, total: Object.values(sp).reduce((x, y) => x + y, 0), sites: Object.keys(sp).map(k => ({code: k, short: prj(k).short, cost: sp[k]})).sort((x, y) => y.cost - x.cost)}; return R }
   };
 })();
 
 const auth = () => store.get(KEY + 'auth', null);
-const SITE_FNS = ['init', 'saveLog', 'saveFuel', 'saveDip', 'saveBreakdown'];
+const SITE_FNS = ['init', 'saveLog', 'saveFuel', 'saveDip', 'saveBreakdown', 'saveService'];
 const call = (fn, arg = {}) => new Promise((res, rej) => {
   const au = auth() || {};
-  if (ME && ME.role === 'CEO' && asP && SITE_FNS.includes(fn) && arg.as === undefined) arg = {...arg, as: asP};
+  if (isCEO() && siteCode && SITE_FNS.includes(fn) && arg.as === undefined) arg = {...arg, as: siteCode};
   if (API) fetch(API, {method: 'POST', body: JSON.stringify({fn, arg, auth: au}), redirect: 'follow'})
-    .then(r => r.json()).then(j => j.ok ? res(j.data) : rej(new Error(j.error))).catch(rej);
-  else setTimeout(() => { try { res(JSON.parse(JSON.stringify(MOCK[fn](arg, au)))) } catch (e) { rej(e) } }, 350);
+    .then(r => r.json()).then(j => j.ok ? res(j.data) : rej(Object.assign(new Error(j.error), {srv: true}))).catch(rej);
+  else setTimeout(() => { try { res(JSON.parse(JSON.stringify(MOCK[fn](arg, au)))) } catch (e) { e.srv = true; rej(e) } }, 300);
 });
 
 /* ================= icons ================= */
-const S = (p, vb = '0 0 24 24') => `<svg viewBox="${vb}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const S = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const I = {
-  cam: S('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>'), check: S('<path d="M5 12.5l4.5 4.5L19 7.5"/>'), chev: S('<path d="M9 5l7 7-7 7"/>'),
-  search: S('<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>'), warn: S('<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/>'),
+  cam: S('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>'), check: S('<path d="M5 12.5l4.5 4.5L19 7.5"/>'), chev: S('<path d="M9 5l7 7-7 7"/>'), warn: S('<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/>'),
   log: S('<rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M9 8.5h6M9 12h6M9 15.5h3.5"/>'),
   fuel: S('<path d="M5 20V5.5A1.5 1.5 0 0 1 6.5 4h6A1.5 1.5 0 0 1 14 5.5V20M4 20h11M5 10h9"/><path d="M14 8l3 2.5v6a1.5 1.5 0 0 0 3 0V9l-2.5-2.5"/>'),
   dip: S('<rect x="4" y="8" width="16" height="12" rx="2.5"/><path d="M4 14.5h16"/><path d="M12 3v9"/>'),
   bd: S('<path d="M14.5 6.5a3.5 3.5 0 0 0-4.6 4.6L4 17l3 3 5.9-5.9a3.5 3.5 0 0 0 4.6-4.6l-2.2 2.2-2.1-.6-.6-2.1z"/>'),
-  home: S('<path d="M4 11l8-6.5 8 6.5V20h-5v-5h-6v5H4z"/>'), send: S('<path d="M4 12l16-8-6 16-2.5-6.5z"/>'),
-  user: S('<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1-3.5 3.8-5.5 7-5.5s6 2 7 5.5"/>'), users: S('<circle cx="9" cy="9" r="3.2"/><path d="M3 19c.8-3 3.2-4.6 6-4.6s5.2 1.6 6 4.6"/><circle cx="17" cy="8" r="2.6"/><path d="M16.5 13.2c2.4.2 4 1.7 4.5 4.3"/>'),
+  svc: S('<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M9 14h6M9 17h4"/>'),
+  list: S('<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>'),
+  send: S('<path d="M4 12l16-8-6 16-2.5-6.5z"/>'), user: S('<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1-3.5 3.8-5.5 7-5.5s6 2 7 5.5"/>'),
   grid: S('<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>'),
-  gear: S('<circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/>'),
-  spark: S('<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>'),
-  out: S('<path d="M10 5H5v14h5M15 8l4 4-4 4M19 12H9"/>'), plus: S('<path d="M12 5v14M5 12h14"/>'), wa: S('<path d="M5 19l1.2-3.6A7.5 7.5 0 1 1 9 18.4z"/><path d="M9.5 9.5c.3 2 1.8 3.6 4 4.2l1-1.1 1.6.8-.4 1.5c-3.2.2-6.6-3-6.5-6.4l1.5-.4.8 1.6z"/>')
+  site: S('<path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6"/>'), spark: S('<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>'),
+  out: S('<path d="M10 5H5v14h5M15 8l4 4-4 4M19 12H9"/>'), money: S('<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9.5v5M18 9.5v5"/>')
 };
 const MI = {
-  'Heavy machine': '<svg viewBox="0 0 40 40"><rect x="4" y="27" width="20" height="7" rx="3.5" fill="#1F1B0F"/><circle cx="9" cy="30.5" r="1.6" fill="#FFD43B"/><circle cx="19" cy="30.5" r="1.6" fill="#FFD43B"/><rect x="7" y="17" width="13" height="10" rx="1.5" fill="#FFD43B" stroke="#1F1B0F" stroke-width="1.6"/><rect x="9.5" y="19" width="5" height="4.5" fill="#BFE3F2" stroke="#1F1B0F" stroke-width="1.2"/><path d="M20 20L29 10l6 7" stroke="#1F1B0F" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M33 16l4 6h-7z" fill="#1F1B0F"/></svg>',
-  Tipper: '<svg viewBox="0 0 40 40"><path d="M3 12h20v13H3z" fill="#FFD43B" stroke="#1F1B0F" stroke-width="1.6"/><path d="M23 16h7l5 5v4H23z" fill="#1F1B0F"/><rect x="25" y="17.5" width="4" height="3" fill="#BFE3F2"/><circle cx="9" cy="28" r="3.6" fill="#1F1B0F"/><circle cx="29" cy="28" r="3.6" fill="#1F1B0F"/></svg>',
-  Tanker: '<svg viewBox="0 0 40 40"><rect x="3" y="13" width="21" height="11" rx="5.5" fill="#7CC4E8" stroke="#1F1B0F" stroke-width="1.6"/><path d="M24 16h6l5 5v4H24z" fill="#1F1B0F"/><circle cx="9" cy="28" r="3.6" fill="#1F1B0F"/><circle cx="29" cy="28" r="3.6" fill="#1F1B0F"/></svg>',
-  'Light vehicle': '<svg viewBox="0 0 40 40"><path d="M4 24l4-8h14l6 5h7v6H4z" fill="#FFD43B" stroke="#1F1B0F" stroke-width="1.6"/><path d="M11 17h6v4H9z" fill="#BFE3F2"/><circle cx="11" cy="28" r="3.6" fill="#1F1B0F"/><circle cx="29" cy="28" r="3.6" fill="#1F1B0F"/></svg>',
-  Motorbike: '<svg viewBox="0 0 40 40"><circle cx="10" cy="26" r="6" fill="none" stroke="#1F1B0F" stroke-width="3"/><circle cx="30" cy="26" r="6" fill="none" stroke="#1F1B0F" stroke-width="3"/><path d="M10 26l8-10h7l5 10M20 16l-3-5h-4" stroke="#1F1B0F" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M17 20h9" stroke="#FFC400" stroke-width="4" stroke-linecap="round"/></svg>',
-  Plant: '<svg viewBox="0 0 40 40"><rect x="5" y="14" width="22" height="16" rx="2" fill="#FFD43B" stroke="#1F1B0F" stroke-width="1.6"/><path d="M27 18h6v12h-6M10 14V8h6v6" stroke="#1F1B0F" stroke-width="2" fill="none"/><circle cx="16" cy="22" r="4" fill="none" stroke="#1F1B0F" stroke-width="2"/></svg>'
+  'Heavy machine': '<svg viewBox="0 0 40 40"><rect x="4" y="27" width="20" height="7" rx="3.5" fill="#1F1B0F"/><circle cx="9" cy="30.5" r="1.6" fill="#FFD43B"/><circle cx="19" cy="30.5" r="1.6" fill="#FFD43B"/><rect x="7" y="17" width="13" height="10" rx="1.5" fill="#FFD43B" stroke="#1F1B0F" stroke-width="1.6"/><rect x="9.5" y="19" width="5" height="4.5" fill="#BFE3F2" stroke="#1F1B0F" stroke-width="1.2"/><path d="M20 20L29 10l6 7" stroke="#1F1B0F" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M33 16l4 6h-7z" fill="#1F1B0F"/></svg>'
 };
-const CATS = ['Heavy machine', 'Tipper', 'Tanker', 'Light vehicle', 'Motorbike', 'Plant'];
-const micon = c => MI[c] || MI['Heavy machine'];
 
 /* ================= state ================= */
-let D = null, ME = store.get(KEY + 'me', null), view = 'login', cur = null, F = {}, busy = false, filter = 'pending', q = '';
-let asP = store.get(KEY + 'as', null), CP = store.get(KEY + 'cp', []);
-let R = null, ceoDate = null, AD = null, site = null, newU = null, mProj = '', lastFn = null;
+let ME = store.get(KEY + 'me', null), D = null, R = null, view = 'login', F = {}, busy = {};
+let mode = store.get(KEY + 'mode', 'ceo'), siteCode = store.get(KEY + 'site', ''), ceoDate = iso(new Date()), gps = '';
 const queue = () => store.get(KEY + 'queue', []);
-const loggedOn = (id, d) => D && D.logged[d + '|' + id];
-const loggedToday = id => loggedOn(id, iso(new Date()));
+const isCEO = () => !!(ME && ME.role === 'CEO');
+const loggedToday = id => D && D.logged[iso(new Date()) + '|' + id];
 const unitOf = m => m.meter === 'Hour' ? t('hrs') : t('km');
 const initials = s => String(s || '?').trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
 const fmtN = n => (n === '' || n == null || isNaN(n)) ? '—' : (Math.round(n * 10) / 10).toLocaleString('en-IN');
-const isCEO = () => ME && ME.role === 'CEO';
+const rs = n => (n === '' || n == null || isNaN(n)) ? '—' : 'Rs ' + Math.round(n).toLocaleString('en-IN');
 const brief = p => p ? `${p.code} (${p.short || String(p.name || '').split(/\s+[–-]\s+/)[0]})` : '';
-const projOpts = (list, sel, first) => (first ? `<option value="">${first}</option>` : '') + list.map(p => `<option value="${esc(p.code)}" ${p.code === sel ? 'selected' : ''}>${esc(brief(p))}</option>`).join('');
+const hasLastR = m => m.last != null && m.last !== '';
+const actList = m => m.cat === 'Tipper' || m.cat === 'Tanker' ? LISTS.haul : m.cat === 'Light vehicle' || m.cat === 'Motorbike' ? LISTS.light : m.cat === 'Plant' ? LISTS.plant : LISTS.heavy;
+const remember = (k, v) => { if (!v) return; const a = store.get(KEY + k, []).filter(x => x !== v); a.unshift(v); store.set(KEY + k, a.slice(0, 12)) };
+const NE_DIG = {'०': 0, '१': 1, '२': 2, '३': 3, '४': 4, '५': 5, '६': 6, '७': 7, '८': 8, '९': 9};
+const numOf = v => { if (v === '' || v == null) return NaN; return parseFloat(String(v).replace(/[०-९]/g, c => NE_DIG[c])) };
 
-function toast(msg) { const el = $('#toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 2800) }
-function header(title, sub, back) {
-  $('#ttl').textContent = title || 'Contech Site Log';
-  $('#sub').textContent = sub ?? dateLine(new Date());
-  $('#back').classList.toggle('hide', !back);
+function toast(msg, ms) { const el = $('#toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), ms || 3000) }
+function header(title, sub) {
+  $('#ttl').textContent = title || 'Contech Site Log'; $('#sub').textContent = sub ?? dateLine(new Date());
   document.querySelectorAll('[data-lang]').forEach(b => b.classList.toggle('on', b.dataset.lang === L));
   document.documentElement.lang = L === 'ne' ? 'ne' : 'en';
 }
-function bar(html) { $('#barin').innerHTML = html || ''; $('#barin').classList.remove('tabs'); $('#bar').classList.toggle('hide', !html) }
-function tabs(on) {
-  bar(`<button data-tab="ceo" class="${on === 'ceo' ? 'on' : ''}">${I.grid}All sites</button><button data-tab="staff" class="${on === 'staff' ? 'on' : ''}">${I.users}Staff</button><button data-tab="setup" class="${on === 'setup' ? 'on' : ''}">${I.gear}Projects &amp; machines</button>`);
-  $('#barin').classList.add('tabs');
+function jumpBar(show) {
+  const j = $('#jump'); j.classList.toggle('hide', !show); if (!show) return;
+  j.innerHTML = [['log', t('log')], ['fuel', t('fuelin')], ['tank', t('dip')], ['bd', t('bd')], ['svc', t('svc')], ['list', t('list')]].map(([k, v]) => `<button data-jump="${k}">${esc(v)}</button>`).join('');
 }
 function netLine() { const n = $('#net'); n.textContent = t('offline'); n.classList.toggle('show', !navigator.onLine) }
-const loading = () => { $('#app').innerHTML = `<div class="load"><span class="spin"></span>${L === 'ne' ? 'खुल्दैछ…' : 'Opening…'}</div>` };
+const loading = () => `<div class="load"><span class="spin"></span>${L === 'ne' ? 'खुल्दैछ…' : 'Opening…'}</div>`;
 const demoHint = () => LIVE ? '' : `<div class="banner demo">${t('demo')}</div>`;
 
-/* ================= login ================= */
-function vLogin(msg) {
-  view = 'login'; header('Contech Site Log', dateLine(new Date()), false);
-  $('#app').innerHTML = `<div class="login">${demoHint()}
-    <div class="logo">${micon('Heavy machine')}</div><h1>Contech Site Log</h1><p class="sub">${t('signinS')}</p>
-    <form class="card" id="lf" autocomplete="on">
-      <label class="lbl" for="lu">${t('user')}</label><div class="field"><input id="lu" class="uname" autocapitalize="characters" autocomplete="username" placeholder="PRJ001-1" value="${esc(store.get(KEY + 'lastU', ''))}"></div>
-      <label class="lbl" for="lp">${t('pin')}</label><div class="field"><input id="lp" class="pinin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="••••" maxlength="8"></div>
-      ${msg ? `<div class="err">${esc(msg)}</div>` : ''}
-      ${LIVE ? '' : `<p class="hint">Practice logins – CEO: <b>CEO</b> / <b>0000</b> · Site staff: <b>PRJ001-1</b> / <b>1234</b></p>`}
-    </form></div>`;
-  bar(`<button class="btn pri" id="dologin">${I.user}${t('signin')}</button>`);
+/* ================= small builders ================= */
+const reqT = () => `<span class="req">${t('needed')}</span>`, optT = () => `<span class="opt">${t('optional')}</span>`;
+const emsg = id => `<div class="emsg" id="e_${id}">${I.warn.replace('<svg', '<svg width="18" height="18"')}<span></span></div>`;
+const lab = (id, text, tag) => `<label class="lbl" for="${id}">${esc(text)} ${tag || ''}</label>`;
+const numField = (id, unit, ph) => `<div class="field" id="w_${id}"><input id="${id}" class="bignum" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" value="${esc(F[id] ?? '')}" placeholder="${esc(ph ?? '')}"><span class="unit">${esc(unit)}</span></div>${emsg(id)}`;
+const textField = (id, ph, list) => `<div class="field" id="w_${id}"><input id="${id}" type="text" autocomplete="off" ${list ? `list="dl_${id}"` : ''} value="${esc(F[id] ?? '')}" placeholder="${esc(ph || '')}">${list ? `<datalist id="dl_${id}">${list.map(x => `<option value="${esc(x)}">`).join('')}</datalist>` : ''}</div>${emsg(id)}`;
+const chips = (id, vals, unit) => `<div class="chips">${vals.map(v => `<button type="button" class="chip ${String(F[id] ?? '') === String(v) ? 'on' : ''}" data-chip="${id}" data-v="${v}">${v}${unit ? ' ' + unit : ''}</button>`).join('')}</div>`;
+const sel = (id, list, first) => `<div class="field" id="w_${id}"><select id="${id}">${first ? `<option value="">${esc(first)}</option>` : ''}${list.map(([en, ne]) => `<option value="${esc(en)}" ${F[id] === en ? 'selected' : ''}>${esc(L === 'ne' ? ne : en)}</option>`).join('')}</select></div>${emsg(id)}`;
+const seg = (id, opts) => `<div class="seg" data-seg="${id}">${opts.map(([v, txt]) => `<button type="button" data-v="${v}" class="${F[id] === v ? 'on' : ''}">${esc(txt)}</button>`).join('')}</div>`;
+const mSel = id => `<div class="field" id="w_${id}"><select id="${id}">${D.machines.map(x => `<option value="${esc(x.id)}" ${x.id === F[id] ? 'selected' : ''}>${esc(x.name)} – ${esc(x.id)}</option>`).join('')}</select></div>`;
+function photoBox(name, label, sub) {
+  const has = F[name];
+  return `<label class="ph ${has ? 'has' : ''}" id="box_${name}">${has ? `<img src="${F[name]}" alt=""><span class="tick">${I.check}</span><span class="retake">${t('retake')}</span>` : `${I.cam}<b>${esc(label)}</b><small>${esc(sub || t('tap'))}</small>`}<input type="file" accept="image/*" capture="environment" data-ph="${name}" aria-label="${esc(label)}"></label>`;
 }
-async function doLogin() {
-  const u = $('#lu').value.trim().toUpperCase(), p = $('#lp').value.trim();
-  if (!u || !p) return vLogin(t('req'));
-  const b = $('#dologin'); b.disabled = true; b.innerHTML = `<span class="spin"></span>`;
-  store.set(KEY + 'auth', {u, p});
-  try { ME = await call('login'); store.set(KEY + 'me', ME); store.set(KEY + 'lastU', u); boot() }
-  catch (e) { store.del(KEY + 'auth'); vLogin(String(e.message || e).replace(/^LOGIN:\s*/, '')) }
-}
-function logout() { $('#toast').classList.remove('show'); asP = null; store.del(KEY + 'as'); store.del(KEY + 'auth'); store.del(KEY + 'me'); ME = null; D = null; R = null; AD = null; vLogin() }
-function failed(e) {
-  const m = String(e && e.message || e);
-  if (/^LOGIN:/.test(m)) { logout(); vLogin(m.replace(/^LOGIN:\s*/, '')); return true }
-  return false;
-}
-function loadErr(e, again) {
-  if (failed(e)) return;
-  $('#app').innerHTML = `<div class="card done q"><div class="ok">${I.warn.replace('<svg', '<svg style="color:var(--warn)"')}</div><h2>${t('loadErr')}</h2><p class="sub">${esc(e && e.message || e)}</p></div>`;
-  bar(`${ME && ME.dev ? '' : `<button class="btn sec" id="lo">${I.out}${t('logout')}</button>`}<button class="btn pri" id="retry">${t('retry')}</button>`); $('#retry').onclick = again;
-}
+const bh = (icon, cls, title, right) => `<div class="bh"><span class="ico ${cls}">${icon}</span><b>${esc(title)}</b>${right ? `<small>${right}</small>` : ''}</div>`;
+const saveBtn = (k, red) => `<button class="btn ${red ? 'red' : 'go'} save" data-save="${k}">${I.send}${t('save')}</button>`;
 
-/* ================= SITE views ================= */
-function vHome() {
-  header(isCEO() ? brief({code: D.project, short: D.short, name: D.pname}) : D.pname, (isCEO() ? 'CEO view · ' : D.project + ' · ') + dateLine(new Date()), isCEO());
-  const ms = D.machines, done = ms.filter(m => loggedToday(m.id)), pend = ms.filter(m => !loggedToday(m.id));
-  const n = done.length, tot = ms.length, pct = tot ? Math.round(n / tot * 100) : 0, qn = queue().length;
-  $('#app').innerHTML = demoHint()
-  + (isCEO() ? `<div class="card" style="background:var(--brand2);border-color:var(--line2)"><label class="lbl" for="openp">Project (CEO view)</label><div class="field"><select id="openp">${projOpts(CP, D.project)}</select></div><p class="hint">Entries you save here are recorded as ${esc(D.name)}.</p><button class="btn sec" id="toceo" style="width:100%;margin-top:10px">${I.grid}Back to all sites</button></div>` : '')
-  + (qn ? `<div class="banner">${I.warn.replace('<svg', '<svg width="22" height="22"')}<span>${qn} ${t('waiting')}</span><button id="flush">${t('sendNow')}</button></div>` : '')
-  + `<div class="card"><div class="hello"><span class="avatar">${esc(initials(D.name))}</span><div style="flex:1"><b>${t('hello')}, ${esc(D.name)}</b><p class="sub">${esc(D.u)} · ${esc(D.project)}</p></div>${isCEO() ? '' : `<button class="btn sec sm" id="lo">${t('logout')}</button>`}</div>
-     <div class="prog"><div class="row"><div class="big num">${n}<span> / ${tot} ${t('logged')}</span></div><b style="color:${pend.length ? 'var(--warn)' : 'var(--ok)'}">${pend.length ? pend.length + ' ' + t('left') : '✓ ' + t('allDone')}</b></div>
-     <div class="meter ${pct === 100 ? 'full' : ''}"><i style="width:${pct}%"></i></div></div></div>
-   <div class="acts">
-     <button class="act main" data-go="pickM"><span class="ico">${I.log}</span><span><b style="font-size:1.15rem">${t('log')}</b><br><small>${t('logS')}</small></span><span class="go">${I.chev}</span></button>
-     <button class="act" data-go="fuelin"><span class="ico b">${I.fuel}</span><b>${t('fuelin')}</b><small>${t('fuelinS')}</small></button>
-     <button class="act" data-go="dip"><span class="ico t">${I.dip}</span><b>${t('dip')}</b><small>${t('dipS')}</small></button>
-     <button class="act" data-go="bd" style="grid-column:1/-1;flex-direction:row;align-items:center;min-height:84px"><span class="ico r">${I.bd}</span><span><b>${t('bd')}</b><br><small>${t('bdS')}</small></span></button>
-   </div>
-   <div class="h">${t('pendT')} <small>${pend.length}</small></div>
-   <div class="list">${pend.length ? pend.map(rowM).join('') : `<div class="card empty">✓ ${t('allDone')}</div>`}</div>
-   ${done.length ? `<details class="fold" style="margin-top:16px"><summary><span>${t('doneT')}</span><span class="pill p-ok">${done.length}</span></summary><div class="list">${done.map(rowM).join('')}</div></details>` : ''}
-   <details class="fold" style="margin-top:8px"><summary><span>${t('todayEnt')}</span><span class="pill p-y">${D.entries.length}</span></summary><div class="card">${D.entries.length ? D.entries.map(entRow).join('') : `<div class="empty">${t('none')}</div>`}
-     <div class="sum"><div><span>${t('stock')} · Diesel</span><b class="num">${fmtN(D.stock.Diesel)} L</b></div><div><span>${t('stock')} · Petrol</span><b class="num">${fmtN(D.stock.Petrol)} L</b></div></div></div></details>`;
-  bar('');
+/* ================= the site page: one long scroll ================= */
+const SEC_IDS = {
+  log: ['lstart', 'lend', 'lwk', 'lfuel', 'lbdh', 'lidle', 'liwhy', 'lact', 'lplace', 'lop', 'mp', 'fp', 'lcond', 'lrm'],
+  fuel: ['fqty', 'frate', 'fsupp', 'fbill', 'bp'], tank: ['tmeas', 'dp'], bd: ['bft', 'bfault', 'beta', 'bdp'],
+  svc: ['stype', 'sdet', 'scost', 'svend', 'sbill', 'smeter', 'sp']
+};
+const curM = () => D.machines.find(m => m.id === F.lm);
+function pendingFirst() { const p = D.machines.filter(m => !loggedToday(m.id)); return p.length ? p[0].id : (D.machines[0] && D.machines[0].id) }
+
+function secLog() {
+  if (!D.machines.length) return bh(I.log, '', t('log')) + `<div class="empty">${t('noM')}</div>`;
+  if (!curM()) F.lm = pendingFirst();
+  const m = curM(), u = unitOf(m), hasLast = hasLastR(m), hr = m.meter === 'Hour';
+  F.lday = F.lday || 'tdy'; F.lcond = F.lcond || 'W'; F.lrm = hasLast ? (F.lrm || 'end') : 'end';
+  if (F.lop == null) F.lop = store.get(KEY + 'op_' + m.id, '');
+  const pend = D.machines.filter(x => !loggedToday(x.id)), done = loggedToday(m.id);
+  const opts = pend.concat(D.machines.filter(x => loggedToday(x.id)));
+  return bh(I.log, '', t('log'), pend.length ? `${pend.length} ${t('left')}` : '✓')
+  + lab('lm', t('whichM')) + `<div class="field" id="w_lm"><select id="lm">${opts.map(x => `<option value="${esc(x.id)}" ${x.id === m.id ? 'selected' : ''}>${loggedToday(x.id) ? '✓ ' : ''}${esc(x.name)} – ${esc(x.id)}</option>`).join('')}</select></div>
+    <div class="tags"><span class="tag tb">${esc(m.fuel)}</span><span class="tag tg">${hr ? t('hourMeter') : t('kmMeter')}</span>${m.max ? `<span class="tag">${t('normalUse')} ${hr ? `≤ ${m.max} ${t('lhr')}` : `≥ ${m.min ?? '—'} km/L`}</span>` : ''}${done ? `<span class="tag tg">✓ ${t('logged')}</span>` : ''}</div>`
+  + lab('', t('day')) + seg('lday', [['tdy', t('tdy')], ['yst', t('yst')]])
+  + `<div class="lbl h2">${t('reading')} ${reqT()}</div>`
+  + (hasLast ? `<div class="prev"><span>${t('prevR')}</span><b class="num">${esc(fmtN(+m.last))} <small style="font-size:.85rem">${u}</small></b></div><div style="margin-top:10px">${seg('lrm', [['end', t('typeEnd')], ['wk', hr ? t('typeHrs') : t('typeKm')]])}</div>`
+             : lab('lstart', t('startR')) + numField('lstart', u))
+  + (F.lrm === 'wk' ? lab('lwk', hr ? t('hrsWorked') : t('kmRun')) + numField('lwk', u) + chips('lwk', hr ? [1, 2, 4, 6, 8, 10] : [10, 20, 50, 100, 150], '')
+                    : lab('lend', t('endR')) + numField('lend', u))
+  + `<div id="lcalc1"></div>`
+  + `<div class="lbl h2">${t('fuel')}</div>` + lab('lfuel', t('fuelL')) + numField('lfuel', 'L', '0') + chips('lfuel', [0, 20, 40, 60, 100, 150, 200], 'L') + `<div id="lcalc2"></div>`
+  + `<div class="lbl h2">${t('cond')}</div><div class="cond" data-seg="lcond">${['W', 'I', 'B', 'N'].map(v => `<button type="button" data-v="${v}" class="${F.lcond === v ? 'on' : ''}"><i></i>${t(v)}</button>`).join('')}</div>`
+  + (F.lcond === 'B' ? lab('lbdh', t('bdh')) + numField('lbdh', t('hrs')) + chips('lbdh', [1, 2, 4, 8, 10], '') : '')
+  + (hr && (F.lcond === 'W' || F.lcond === 'I') ? lab('lidle', t('idle'), optT()) + numField('lidle', t('hrs')) + chips('lidle', [0, 1, 2, 4, 8], '') + lab('liwhy', t('idleWhy'), optT()) + sel('liwhy', LISTS.idle, t('choose')) : '')
+  + `<div class="lbl h2">${t('work')} ${F.lcond === 'W' ? reqT() : optT()}</div>` + lab('lact', t('activity')) + sel('lact', actList(m), t('choose'))
+  + lab('lplace', t('place'), optT()) + textField('lplace', t('placePh'))
+  + lab('lop', t('operator'), optT()) + textField('lop', t('operatorPh'), store.get(KEY + 'ops', []))
+  + `<div class="lbl h2">${t('photos')} ${reqT()}</div><div class="photos">${photoBox('mp', t('mphoto'), t('needed'))}${photoBox('fp', t('fphoto'), numOf(F.lfuel) > 0 ? t('needed') : t('ifFuel'))}</div>${emsg('ph_log')}`
+  + saveBtn('log');
+}
+function secFuel() {
+  F.fft = F.fft || 'Diesel'; if (F.frate == null) F.frate = store.get(KEY + 'rate_' + F.fft, '');
+  return bh(I.fuel, 'b', t('fuelin'), `${t('stock')}: ${fmtN(+(D.stock[F.fft] ?? 0))} L`)
+  + lab('', t('fueltype')) + seg('fft', [['Diesel', 'Diesel'], ['Petrol', 'Petrol']])
+  + lab('fqty', t('qty'), reqT()) + numField('fqty', 'L') + chips('fqty', [200, 500, 1000, 2000, 3000], 'L')
+  + lab('frate', t('rate'), optT()) + numField('frate', 'Rs') + `<div id="fcalc"></div>`
+  + lab('fsupp', t('supp'), optT()) + textField('fsupp', t('suppPh'), [...new Set(store.get(KEY + 'supps', []).concat(SUPPLIERS))])
+  + lab('fbill', t('bill'), optT()) + textField('fbill', '')
+  + `<div class="lbl h2">${t('bphoto')} ${reqT()}</div><div class="photos one">${photoBox('bp', t('bphoto'), t('needed'))}</div>${emsg('ph_fuel')}`
+  + saveBtn('fuel');
+}
+function secTank() {
+  F.tft = F.tft || 'Diesel';
+  return bh(I.dip, 't', t('dip'))
+  + lab('', t('fueltype')) + seg('tft', [['Diesel', 'Diesel'], ['Petrol', 'Petrol']])
+  + `<div class="prev" style="margin-top:12px"><span>${t('book')}</span><b class="num">${esc(fmtN(+(D.stock[F.tft] ?? 0)))} L</b></div>`
+  + lab('tmeas', t('meas'), reqT()) + numField('tmeas', 'L') + `<div class="hint">${t('measHint')}</div><div id="tcalc"></div>`
+  + `<div class="lbl h2">${t('dphoto')} ${reqT()}</div><div class="photos one">${photoBox('dp', t('dphoto'), t('needed'))}</div>${emsg('ph_tank')}`
+  + saveBtn('tank');
+}
+function secBd() {
+  if (!D.machines.length) return bh(I.bd, 'r', t('bd')) + `<div class="empty">${t('noM')}</div>`;
+  if (!F.bm || !D.machines.find(m => m.id === F.bm)) F.bm = D.machines[0].id;
+  return bh(I.bd, 'r', t('bd'))
+  + lab('bm', t('whichM')) + mSel('bm')
+  + lab('bft', t('faultType'), reqT()) + sel('bft', LISTS.fault, t('choose'))
+  + lab('bfault', t('faultMore'), `<span class="opt" id="bmoreTag">${F.bft === 'Other' ? t('needed') : t('optional')}</span>`) + `<div class="field" id="w_bfault"><textarea id="bfault" placeholder="${esc(t('faultPh'))}">${esc(F.bfault ?? '')}</textarea></div>${emsg('bfault')}`
+  + lab('beta', t('eta'), optT()) + sel('beta', LISTS.eta, t('choose'))
+  + `<div class="lbl h2">${t('bdphoto')} ${optT()}</div><div class="photos one">${photoBox('bdp', t('bdphoto'), t('optional'))}</div>`
+  + saveBtn('bd', true);
+}
+function secSvc() {
+  if (!D.machines.length) return bh(I.svc, 'y', t('svc')) + `<div class="empty">${t('noM')}</div>`;
+  if (!F.sm || !D.machines.find(m => m.id === F.sm)) F.sm = D.machines[0].id;
+  const T = iso(new Date()); F.sdate = F.sdate || T;
+  return bh(I.svc, 'y', t('svc'))
+  + lab('sm', t('whichM')) + mSel('sm')
+  + lab('sdate', t('sdate')) + `<div class="field" id="w_sdate"><input id="sdate" type="date" value="${esc(F.sdate)}" max="${T}" min="${isoAdd(T, -60)}"></div>${emsg('sdate')}`
+  + lab('stype', t('stype'), reqT()) + sel('stype', LISTS.svc, t('choose'))
+  + lab('sdet', t('sdet'), optT()) + textField('sdet', t('sdetPh'))
+  + lab('scost', t('scost'), reqT()) + numField('scost', 'Rs')
+  + lab('svend', t('svend'), optT()) + textField('svend', t('suppPh'), store.get(KEY + 'vends', []))
+  + `<div class="two"><div>${lab('sbill', t('sbill'), optT())}${textField('sbill', '')}</div><div>${lab('smeter', t('smeter'), optT())}${numField('smeter', '')}</div></div>`
+  + `<div class="lbl h2">${t('sphoto')} ${reqT()}</div><div class="photos one">${photoBox('sp', t('sphoto'), t('needed'))}</div>${emsg('ph_svc')}`
+  + saveBtn('svc');
 }
 function entRow(r) {
   const unit = r.meter === 'Km' ? 'km' : 'hrs';
   let main = '', sub = '';
   if (r.type === 'Log') { main = `${r.name} · ${fmtN(r.worked)} ${unit}`; sub = `${r.cond}${r.fuel ? ` · ${r.fuel} L fuel` : ''}${r.check && r.check !== 'Normal' ? ` · fuel ${r.check}` : ''}${r.work ? ' · ' + r.work : ''}` }
-  else if (r.type === 'Fuel in') { main = `${t('fuelin')} · ${r.ftype} ${fmtN(r.recv)} L`; sub = '' }
+  else if (r.type === 'Fuel in') { main = `${t('fuelin')} · ${r.ftype} ${fmtN(r.recv)} L` }
   else if (r.type === 'Tank check') { main = `${t('dip')} · ${r.ftype} ${fmtN(r.meas)} L`; sub = `${t('diff')} ${r.diff > 0 ? '+' : ''}${r.diff} L` }
+  else if (r.type === 'Service') { main = `${t('svc')} · ${r.name} · ${rs(r.cost)}`; sub = [lbl(LISTS.svc, r.stype), r.work, r.vendor, r.sdate && r.sdate !== D.day ? 'done ' + r.sdate : ''].filter(Boolean).join(' · ') }
   else { main = `${t('bd')} · ${r.name}`; sub = r.work }
-  const bad = (r.type === 'Breakdown' || r.cond === 'Breakdown' || (r.check && r.check !== 'Normal') || (r.type === 'Tank check' && Math.abs(r.diff) > 20));
+  const bad = r.type === 'Breakdown' || r.cond === 'Breakdown' || (r.check && r.check !== 'Normal') || (r.type === 'Tank check' && Math.abs(r.diff) > 20);
   const ph = [r.ph1, r.ph2].filter(Boolean).map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener">photo ${i + 1}</a>`).join(' · ');
   return `<div class="ent"><time>${esc(r.time)}</time><div class="tx"><b style="${bad ? 'color:var(--bad)' : ''}">${esc(main)}</b><small>${esc(sub)}${sub ? ' · ' : ''}${esc(r.by || '')}${ph ? ' · ' + ph : ''}</small></div></div>`;
 }
-function rowM(m) {
-  const ok = loggedToday(m.id);
-  return `<button class="mrow" data-m="${esc(m.id)}"><span class="mic">${micon(m.cat)}</span><span class="mname"><b>${esc(m.name)}</b><small>${esc(m.id)} · ${esc(m.last ?? '—')} ${unitOf(m)}</small></span><span class="pill ${ok ? 'p-ok' : 'p-pend'}">${ok ? '✓ ' + t('done') : t('pending')}</span></button>`;
+function secList() {
+  const isToday = D.day === iso(new Date());
+  return bh(I.list, 't', isToday ? t('list') : 'Entries on ' + D.day, String(D.entries.length))
+   + (D.entries.length ? D.entries.map(entRow).join('') : `<div class="empty">${t('none')}</div>`);
 }
-function vPick() {
-  header(t('log'), D.pname, true);
-  $('#app').innerHTML = `<div class="search">${I.search}<input class="plain" id="q" type="search" placeholder="${esc(t('search'))}" value="${esc(q)}" autocomplete="off"></div>
-   <div class="seg" style="margin-bottom:14px"><button data-f="pending" class="${filter === 'pending' ? 'on' : ''}">${t('pending')}</button><button data-f="all" class="${filter === 'all' ? 'on' : ''}">${t('all')}</button></div>
-   <div class="list" id="mlist"></div>`;
-  drawPick(); bar('');
+function helloCard() {
+  const ms = D.machines, pend = ms.filter(m => !loggedToday(m.id)), n = ms.length - pend.length, tot = ms.length, pct = tot ? Math.round(n / tot * 100) : 0, qn = queue().length;
+  return (qn ? `<div class="banner">${I.warn.replace('<svg', '<svg width="22" height="22"')}<span>${qn} ${t('waiting')}</span><button id="flush">${t('sendNow')}</button></div>` : '')
+  + `<div class="card hellocard"><div class="hello"><span class="avatar">${esc(initials(D.name))}</span><div style="flex:1"><b>${t('hello')}, ${esc(D.name)}</b><p class="sub">${isCEO() ? 'CEO' : 'User ' + esc(D.u)} · ${esc(brief({code: D.project, short: D.short, name: D.pname}))}</p></div>${isCEO() || (ME && ME.dev) ? '' : `<button class="btn sec sm" id="lo">${t('logout')}</button>`}</div>
+   <div class="prog"><div class="row"><div class="big num">${n}<span> / ${tot} ${t('logged')}</span></div><b style="color:${pend.length ? 'var(--warn)' : 'var(--ok)'}">${pend.length ? pend.length + ' ' + t('left') : t('allDone')}</b></div>
+   <div class="meter ${pct === 100 ? 'full' : ''}"><i style="width:${pct}%"></i></div></div>
+   ${pend.length ? `<div class="left">${t('leftL')}: ${esc(pend.map(m => m.name).slice(0, 8).join(', '))}${pend.length > 8 ? '…' : ''}</div>` : ''}
+   <div class="stock"><span>Diesel ${t('stock')} ${fmtN(D.stock.Diesel)} L</span><span>Petrol ${t('stock')} ${fmtN(D.stock.Petrol)} L</span></div></div>`;
 }
-function drawPick() {
-  const s = q.trim().toLowerCase();
-  const ms = D.machines.filter(m => (filter === 'all' || !loggedToday(m.id)) && (!s || (m.name + ' ' + m.id).toLowerCase().includes(s)));
-  $('#mlist').innerHTML = ms.length ? ms.map(rowM).join('') : `<div class="card empty">${filter === 'pending' && !s ? '✓ ' + t('allDone') : t('none')}</div>`;
+const SECS = {log: secLog, fuel: secFuel, tank: secTank, bd: secBd, svc: secSvc, list: secList};
+function siteBlocks() {
+  return `<div id="hello">${helloCard()}</div>` + ['log', 'fuel', 'tank', 'bd', 'svc', 'list'].map(k => `<section class="blk" id="sec_${k}">${SECS[k]()}</section>`).join('');
 }
-const stepH = (n, title, tag) => `<div class="sh"><span class="sn">${n}</span><b>${title}</b>${tag || ''}</div>`;
-const reqT = () => `<span class="req">${t('needed')}</span>`, optT = () => `<span class="opt">${t('optional')}</span>`;
-const emsg = id => `<div class="emsg" id="e_${id}">${I.warn.replace('<svg', '<svg width="18" height="18"')}<span></span></div>`;
-function photoBox(name, label, sub) {
-  const has = F[name];
-  return `<label class="ph ${has ? 'has' : ''}" id="box_${name}">${has ? `<img src="${F[name]}" alt=""><span class="tick">${I.check}</span><span class="retake">${t('retake')}</span>` : `${I.cam}<b>${label}</b><small>${sub || t('tap')}</small>`}<input type="file" accept="image/*" capture="environment" data-ph="${name}" aria-label="${esc(label)}"></label>`;
-}
-/* number box: phone number pad, Nepali digits accepted, no spinner */
-const numField = (id, unit, val, ph) => `<div class="field" id="f_${id}"><input id="${id}" class="bignum" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" value="${esc(val ?? '')}" placeholder="${esc(ph ?? '')}"><span class="unit">${esc(unit)}</span></div>${emsg(id)}`;
-/* quick-tap values under a number box */
-const chips = (id, vals, unit) => `<div class="chips">${vals.map(v => `<button type="button" class="chip ${String(F[id] ?? '') === String(v) ? 'on' : ''}" data-chip="${id}" data-v="${v}">${v}${unit ? ' ' + unit : ''}</button>`).join('')}</div>`;
-/* drop-down from a [english, nepali] list; saves the English value */
-const sel = (id, list, val, first) => `<div class="field" id="f_${id}"><select id="${id}">${first ? `<option value="">${esc(first)}</option>` : ''}${list.map(([en, ne]) => `<option value="${esc(en)}" ${val === en ? 'selected' : ''}>${esc(L === 'ne' ? ne : en)}</option>`).join('')}</select></div>${emsg(id)}`;
-/* typed text with a drop-down of earlier answers */
-const listField = (id, val, items, ph) => `<div class="field" id="f_${id}"><input id="${id}" type="text" list="dl_${id}" autocomplete="off" value="${esc(val ?? '')}" placeholder="${esc(ph || '')}"><datalist id="dl_${id}">${items.map(x => `<option value="${esc(x)}">`).join('')}</datalist></div>${emsg(id)}`;
-const remember = (k, v) => { if (!v) return; const a = store.get(KEY + k, []).filter(x => x !== v); a.unshift(v); store.set(KEY + k, a.slice(0, 12)) };
-const actList = m => m.cat === 'Tipper' || m.cat === 'Tanker' ? LISTS.haul : m.cat === 'Light vehicle' || m.cat === 'Motorbike' ? LISTS.light : m.cat === 'Plant' ? LISTS.plant : LISTS.heavy;
-const hasLastR = m => m.last != null && m.last !== '';
+function drawSec(k) { const el = $('#sec_' + k); if (el) el.innerHTML = SECS[k](); afterDraw() }
+function drawHello() { const el = $('#hello'); if (el) el.innerHTML = helloCard() }
+function afterDraw() { calcLog(); calcFuel(); calcTank() }
 
-function vLog() {
-  const m = cur, u = unitOf(m), hasLast = hasLastR(m), hr = m.meter === 'Hour';
-  F.day = F.day || 'tdy'; F.cond = F.cond || 'W'; F.rmode = hasLast ? (F.rmode || 'end') : 'end';
-  if (F.op == null) F.op = store.get(KEY + 'op_' + m.id, '');
-  header(m.name, m.id + ' · ' + m.fuel, true);
-  $('#app').innerHTML = `
-  <div class="card mhead mpick"><span class="mic">${micon(m.cat)}</span><div style="flex:1">
-    <label class="lbl" for="msel" style="margin:0 0 6px">${t('whichM')}</label>
-    <div class="field"><select id="msel">${D.machines.map(x => `<option value="${esc(x.id)}" ${x.id === m.id ? 'selected' : ''}>${loggedToday(x.id) ? '✓ ' : ''}${esc(x.name)} – ${esc(x.id)}</option>`).join('')}</select></div>
-    <div class="tags"><span class="tag tb">${esc(m.fuel)}</span><span class="tag tg">${hr ? t('hourMeter') : t('kmMeter')}</span>${m.max ? `<span class="tag">${t('normalUse')} ${hr ? `≤ ${m.max} ${t('lhr')}` : `≥ ${m.min ?? '—'} km/L`}</span>` : ''}</div></div></div>
-  <section class="step">${stepH(1, t('day'))}<div class="seg" data-seg="day"><button data-v="tdy" class="${F.day === 'tdy' ? 'on' : ''}">${t('tdy')}</button><button data-v="yst" class="${F.day === 'yst' ? 'on' : ''}">${t('yst')}</button></div></section>
-  <section class="step">${stepH(2, t('reading'), reqT())}
-    ${hasLast ? `<div class="prev"><span>${t('prevR')}</span><b class="num">${esc(fmtN(+m.last))} <small style="font-size:.9rem">${u}</small></b></div>
-      <div class="seg" data-seg="rmode" style="margin-top:12px"><button data-v="end" class="${F.rmode === 'end' ? 'on' : ''}">${t('typeEnd')}</button><button data-v="wk" class="${F.rmode === 'wk' ? 'on' : ''}">${hr ? t('typeHrs') : t('typeKm')}</button></div>` : `<label class="lbl" for="start">${t('startR')}</label>${numField('start', u, F.start)}`}
-    ${F.rmode === 'wk'
-      ? `<label class="lbl" for="wk">${hr ? t('hrsWorked') : t('kmRun')}</label>${numField('wk', u, F.wk)}${chips('wk', hr ? [1, 2, 4, 6, 8, 10] : [10, 20, 50, 100, 150], '')}`
-      : `<label class="lbl" for="end">${t('endR')}</label>${numField('end', u, F.end)}`}
-    <div id="calc1"></div></section>
-  <section class="step">${stepH(3, t('fuel'))}<label class="lbl" for="fuel">${t('fuelL')}</label>${numField('fuel', 'L', F.fuel, '0')}
-    ${chips('fuel', [0, 20, 40, 60, 100, 150, 200], 'L')}<div id="calc2"></div></section>
-  <section class="step">${stepH(4, t('cond'))}
-    <div class="cond" data-seg="cond">${['W', 'I', 'B', 'N'].map(v => `<button data-v="${v}" class="${F.cond === v ? 'on' : ''}"><i></i>${t(v)}</button>`).join('')}</div>
-    <div id="bdhWrap" class="${F.cond === 'B' ? '' : 'hide'}"><label class="lbl" for="bdh">${t('bdh')}</label>${numField('bdh', t('hrs'), F.bdh)}${chips('bdh', [1, 2, 4, 8, 10], '')}</div>
-    <div id="idleWrap" class="${hr && F.cond !== 'N' && F.cond !== 'B' ? '' : 'hide'}"><label class="lbl" for="idle">${t('idle')} <span class="opt">${t('optional')}</span></label>${numField('idle', t('hrs'), F.idle)}${chips('idle', [0, 1, 2, 4, 8], '')}
-      <label class="lbl" for="iwhy">${t('idleWhy')} <span class="opt">${t('optional')}</span></label>${sel('iwhy', LISTS.idle, F.iwhy, t('choose'))}</div></section>
-  <section class="step">${stepH(5, t('work'), F.cond === 'W' ? reqT() : optT())}
-    <label class="lbl" for="act">${t('activity')}</label>${sel('act', actList(m), F.act, t('choose'))}
-    <label class="lbl" for="place">${t('place')} <span class="opt">${t('optional')}</span></label><div class="field"><input id="place" type="text" autocomplete="off" value="${esc(F.place ?? '')}" placeholder="${esc(t('placePh'))}"></div>
-    <label class="lbl" for="op">${t('operator')} <span class="opt">${t('optional')}</span></label>${listField('op', F.op, store.get(KEY + 'ops', []), t('operatorPh'))}</section>
-  <section class="step">${stepH(6, t('photos'), reqT())}<div class="photos">${photoBox('mp', t('mphoto'), t('needed'))}${photoBox('fp', t('fphoto'), t('ifFuel'))}</div>${emsg('ph')}</section>`;
-  bar(`<button class="btn go" id="save">${I.send}${t('save')}</button>`);
-  calc();
-}
-/* start / end / worked from what was typed */
+/* live numbers under the boxes */
 function readings() {
-  const m = cur, n = id => { const v = $('#' + id)?.value; return v === '' || v == null ? NaN : parseFloat(v) };
-  const start = hasLastR(m) ? +m.last : n('start');
-  const end = F.rmode === 'wk' ? (isNaN(n('wk')) ? NaN : +(start + n('wk')).toFixed(1)) : n('end');
+  const m = curM(); if (!m) return {start: NaN, end: NaN};
+  const start = hasLastR(m) ? +m.last : numOf(F.lstart);
+  const end = F.lrm === 'wk' ? (isNaN(numOf(F.lwk)) ? NaN : +(start + numOf(F.lwk)).toFixed(1)) : numOf(F.lend);
   return {start, end};
 }
-function calc() {
-  const m = cur; if (!m || view !== 'log') return;
-  const {start, end} = readings(), fuel = parseFloat($('#fuel')?.value) || 0, u = unitOf(m);
+function calcLog() {
+  const c1 = $('#lcalc1'), c2 = $('#lcalc2'), m = D && curM(); if (!c1 || !m) return;
+  const {start, end} = readings(), fuel = numOf(F.lfuel) || 0, u = unitOf(m);
   let h1 = '', h2 = '';
   if (!isNaN(end) && !isNaN(start)) {
     const used = +(end - start).toFixed(1), bad = used < 0 || (m.meter === 'Hour' && used > 24);
-    h1 = F.rmode === 'wk'
-      ? `<div class="calc ${bad ? 'c-bad' : 'c-info'}"><span>${t('endR')}</span><b class="num">${fmtN(end)} ${u}</b></div>`
-      : `<div class="calc ${bad ? 'c-bad' : 'c-info'}"><span>${t('worked')}</span><b class="num">${fmtN(used)} ${u}</b></div>`;
+    h1 = F.lrm === 'wk' ? `<div class="calc ${bad ? 'c-bad' : 'c-info'}"><span>${t('endR')}</span><b class="num">${fmtN(end)} ${u}</b></div>` : `<div class="calc ${bad ? 'c-bad' : 'c-info'}"><span>${t('worked')}</span><b class="num">${fmtN(used)} ${u}</b></div>`;
     if (fuel > 0 && used > 0) {
-      const eff = m.meter === 'Hour' ? fuel / used : used / fuel, eu = m.meter === 'Hour' ? t('lhr') : t('km') + '/L';
+      const eff = m.meter === 'Hour' ? fuel / used : used / fuel, eu = m.meter === 'Hour' ? t('lhr') : 'km/L';
       const hi = m.meter === 'Hour' && m.max && eff > m.max, lo = m.meter !== 'Hour' && m.min && eff < m.min;
       h2 = `<div class="calc ${hi || lo ? 'c-bad' : 'c-ok'}"><span>${t('eff')}: ${hi ? t('high') : lo ? t('low') : t('normal')}</span><b class="num">${eff.toFixed(1)} ${eu}</b></div>`;
     }
   }
-  $('#calc1').innerHTML = h1; $('#calc2').innerHTML = h2;
+  c1.innerHTML = h1; c2.innerHTML = h2;
   const fp = $('#box_fp'); if (fp && !F.fp) fp.querySelector('small').textContent = fuel > 0 ? t('needed') : t('ifFuel');
 }
-function vFuel() {
-  F.ft = F.ft || 'Diesel';
-  if (F.rate == null) F.rate = store.get(KEY + 'rate_' + F.ft, '');
-  header(t('fuelin'), D.pname, true);
-  $('#app').innerHTML = `
-  <section class="step">${stepH(1, t('fueltype'))}<div class="seg" data-seg="ft"><button data-v="Diesel" class="${F.ft === 'Diesel' ? 'on' : ''}">Diesel</button><button data-v="Petrol" class="${F.ft === 'Petrol' ? 'on' : ''}">Petrol</button></div>
-    <div class="prev" style="margin-top:12px"><span>${t('stock')}</span><b class="num">${esc(fmtN(+(D.stock[F.ft] ?? 0)))} L</b></div></section>
-  <section class="step">${stepH(2, t('qty'), reqT())}${numField('qty', 'L', F.qty)}${chips('qty', [200, 500, 1000, 2000, 3000], 'L')}
-    <label class="lbl" for="rate">${t('rate')} <span class="opt">${t('optional')}</span></label>${numField('rate', 'Rs', F.rate)}<div id="calc3"></div></section>
-  <section class="step">${stepH(3, t('supp'), optT())}${listField('supp', F.supp, [...new Set(store.get(KEY + 'supps', []).concat(SUPPLIERS))], t('suppPh'))}
-    <label class="lbl" for="bill">${t('bill')}</label><div class="field"><input id="bill" type="text" autocomplete="off" value="${esc(F.bill ?? '')}"></div></section>
-  <section class="step">${stepH(4, t('bphoto'), reqT())}<div class="photos one">${photoBox('bp', t('bphoto'), t('needed'))}</div>${emsg('ph')}</section>`;
-  bar(`<button class="btn go" id="save">${I.send}${t('save')}</button>`); fuelCalc();
+function calcFuel() { const el = $('#fcalc'); if (!el) return; const q = numOf(F.fqty), r = numOf(F.frate); el.innerHTML = q > 0 && r > 0 ? `<div class="calc c-info"><span>${t('total')}</span><b class="num">${rs(q * r)}</b></div>` : '' }
+function calcTank() { const el = $('#tcalc'); if (!el) return; const v = numOf(F.tmeas); if (isNaN(v)) { el.innerHTML = ''; return } const d = v - (+(D.stock[F.tft] ?? 0)); el.innerHTML = `<div class="calc ${Math.abs(d) > 20 ? 'c-bad' : 'c-ok'}"><span>${t('diff')}</span><b class="num">${d > 0 ? '+' : ''}${d.toFixed(1)} L</b></div>` }
+
+/* ================= login ================= */
+function vLogin(msg) {
+  view = 'login'; header('Contech Site Log', dateLine(new Date())); jumpBar(false);
+  $('#app').innerHTML = `<div class="login">${demoHint()}<div class="logo">${MI['Heavy machine']}</div><h1>Contech Site Log</h1><p class="sub">${t('signinS')}</p>
+    <form class="card" id="lf" autocomplete="on">${lab('lc', t('code'))}<div class="field"><input id="lc" class="pinin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="••••" maxlength="12"></div>
+      ${msg ? `<div class="err">${esc(msg)}</div>` : ''}${LIVE ? '' : `<p class="hint">Practice codes – CEO: <b>0000</b> · Site staff: <b>1234</b></p>`}
+      <button class="btn pri" id="dologin" type="submit" style="width:100%;margin-top:14px">${I.user}${t('signin')}</button></form></div>`;
 }
-function fuelCalc() { const el = $('#calc3'); if (!el) return; const q2 = parseFloat($('#qty')?.value), r = parseFloat($('#rate')?.value); el.innerHTML = q2 > 0 && r > 0 ? `<div class="calc c-info"><span>${t('total')}</span><b class="num">Rs ${Math.round(q2 * r).toLocaleString('en-IN')}</b></div>` : '' }
-function vDip() {
-  F.ft = F.ft || 'Diesel'; header(t('dip'), D.pname, true);
-  $('#app').innerHTML = `
-  <section class="step">${stepH(1, t('fueltype'))}<div class="seg" data-seg="ft"><button data-v="Diesel" class="${F.ft === 'Diesel' ? 'on' : ''}">Diesel</button><button data-v="Petrol" class="${F.ft === 'Petrol' ? 'on' : ''}">Petrol</button></div>
-    <div class="prev" style="margin-top:12px"><span>${t('book')}</span><b class="num" id="bookv">${esc(fmtN(+(D.stock[F.ft] ?? 0)))} L</b></div></section>
-  <section class="step">${stepH(2, t('meas'), reqT())}${numField('meas', 'L', F.meas)}<div class="hint">${t('measHint')}</div><div id="dipg"></div></section>
-  <section class="step">${stepH(3, t('dphoto'), reqT())}<div class="photos one">${photoBox('dp', t('dphoto'), t('needed'))}</div>${emsg('ph')}</section>`;
-  bar(`<button class="btn go" id="save">${I.send}${t('save')}</button>`); dipCalc();
+async function doLogin() {
+  const c = String($('#lc').value || '').replace(/[०-९]/g, x => NE_DIG[x]).trim();
+  if (!c) return vLogin(t('req'));
+  const b = $('#dologin'); b.disabled = true; b.innerHTML = `<span class="spin"></span>`;
+  store.set(KEY + 'auth', {c});
+  try { ME = await call('login'); store.set(KEY + 'me', ME); boot() }
+  catch (e) { store.del(KEY + 'auth'); vLogin(String(e.message || e).replace(/^LOGIN:\s*/, '')) }
 }
-function dipCalc() { const el = $('#dipg'); if (!el) return; const v = $('#meas').value; if (v === '') { el.innerHTML = ''; return } const d = (+v) - (+(D.stock[F.ft] ?? 0)); el.innerHTML = `<div class="calc ${Math.abs(d) > 20 ? 'c-bad' : 'c-ok'}"><span>${t('diff')}</span><b class="num">${d > 0 ? '+' : ''}${d.toFixed(1)} L</b></div>` }
-function vBd() {
-  header(t('bd'), D.pname, true);
-  $('#app').innerHTML = `
-  <section class="step">${stepH(1, t('whichM'))}<div class="field"><select id="bm">${D.machines.map(m => `<option value="${esc(m.id)}" ${F.bm === m.id ? 'selected' : ''}>${esc(m.name)} – ${esc(m.id)}</option>`).join('')}</select></div></section>
-  <section class="step">${stepH(2, t('faultType'), reqT())}${sel('ftype', LISTS.fault, F.ftype, t('choose'))}
-    <label class="lbl" for="fault">${t('faultMore')} <span class="opt" id="fmoreTag">${F.ftype === 'Other' ? t('needed') : t('optional')}</span></label><div class="field" id="f_fault"><textarea id="fault" placeholder="${esc(t('faultPh'))}">${esc(F.fault ?? '')}</textarea></div>${emsg('fault')}</section>
-  <section class="step">${stepH(3, t('eta'), optT())}${sel('etas', LISTS.eta, F.etas, t('choose'))}</section>
-  <section class="step">${stepH(4, t('bdphoto'), optT())}<div class="photos one">${photoBox('bdp', t('bdphoto'), t('optional'))}</div></section>`;
-  bar(`<button class="btn red" id="save">${I.send}${t('save')}</button>`);
+function logout() { store.del(KEY + 'auth'); store.del(KEY + 'me'); ME = null; D = null; R = null; F = {}; siteCode = ''; vLogin() }
+function failed(e) { const m = String(e && e.message || e); if (/^LOGIN:/.test(m)) { logout(); vLogin(m.replace(/^LOGIN:\s*/, '')); return true } return false }
+function errCard(e, retryId) { return `<div class="card done q"><div class="ok">${I.warn.replace('<svg', '<svg style="color:var(--warn)"')}</div><h2>${t('loadErr')}</h2><p class="sub">${esc(e && e.message || e)}</p><button class="btn pri" id="${retryId}" style="width:100%;margin-top:12px">${t('retry')}</button></div>` }
+
+/* ================= site staff ================= */
+async function vStaff() {
+  view = 'staff'; header(ME.pname ? (D ? brief({code: D.project, short: D.short, name: D.pname}) : ME.pname) : 'Contech Site Log', 'User ' + ME.u + ' · ' + dateLine(new Date()));
+  if (!D) { jumpBar(false); $('#app').innerHTML = loading(); try { D = await call('init') } catch (e) { if (!failed(e)) $('#app').innerHTML = errCard(e, 'retryStaff'); return } flush() }
+  drawStaff();
 }
-function vDone(queued, lines) {
-  view = 'done'; header(queued ? t('queued') : t('saved'), D.pname, false);
-  $('#app').innerHTML = `<div class="card done ${queued ? 'q' : ''}"><div class="ok">${queued ? I.warn.replace('<svg', '<svg style="color:var(--warn)"') : I.check.replace('<svg', '<svg style="color:var(--ok)"')}</div>
-   <h2>${queued ? t('queued') : t('saved')}</h2><p class="sub">${queued ? t('queuedS') : t('savedS')}</p>
-   <div class="sum">${(lines || []).map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div></div>`;
-  const more = D.machines.filter(m => !loggedToday(m.id)).length;
-  bar(`<button class="btn sec" data-go="home">${I.home}${t('home')}</button>${lastFn === 'saveLog' && more ? `<button class="btn pri" data-go="pickM">${t('next')}</button>` : ''}`);
+function drawStaff() {
+  header(brief({code: D.project, short: D.short, name: D.pname}), 'User ' + D.u + ' · ' + dateLine(new Date())); jumpBar(true);
+  $('#app').innerHTML = demoHint() + siteBlocks(); afterDraw();
 }
 
-/* ================= CEO views ================= */
+/* ================= CEO: two buttons, CEO / Site ================= */
 const SC = {Red: 'var(--bad)', Amber: '#F59F00', Green: 'var(--ok)', Setup: '#C9BE9E'};
-async function vCeo(d) {
-  view = 'ceo'; ceoDate = d || ceoDate || iso(new Date());
-  header('All sites · equipment & fuel', dateLine(new Date(ceoDate + 'T12:00:00')), false); tabs('ceo');
-  if (!R || R.date !== ceoDate) { loading(); try { R = await call('ceoHome', {date: ceoDate}) } catch (e) { return loadErr(e, () => vCeo(ceoDate)) } if (view !== 'ceo') return }
+async function vCeo() {
+  view = 'ceo';
+  if (!R || R.date !== ceoDate) { drawCeoShell(loading()); try { R = await call('ceoHome', {date: ceoDate}) } catch (e) { if (!failed(e)) drawCeoShell(errCard(e, 'retryCeo')); return } }
+  if (mode === 'site' && siteCode && (!D || D.project !== siteCode || D.day !== ceoDate)) {
+    drawCeoShell(siteCard() + loading());
+    try { D = await call('init', {as: siteCode, date: ceoDate}) } catch (e) { if (!failed(e)) drawCeoShell(errCard(e, 'retryCeo')); return }
+  }
   drawCeo();
 }
+function drawCeoShell(inner) {
+  header(mode === 'ceo' ? 'All sites · equipment & fuel' : (siteCode ? brief((R && R.sites.find(s => s.code === siteCode)) || {code: siteCode}) : 'Site view'), dateLine(new Date(ceoDate + 'T12:00:00')));
+  jumpBar(false);
+  const T = iso(new Date()), Y = isoAdd(T, -1);
+  $('#app').innerHTML = demoHint() + (ME.dev ? '<div class="banner demo">Development mode – no login.</div>' : '')
+   + `<div class="modes"><button data-mode="ceo" class="${mode === 'ceo' ? 'on' : ''}">${I.grid}CEO</button><button data-mode="site" class="${mode === 'site' ? 'on' : ''}">${I.site}Site</button></div>
+   <div class="seg three" style="margin-bottom:12px;grid-template-columns:1fr 1fr 1.2fr"><button data-day="${T}" class="${ceoDate === T ? 'on' : ''}">Today</button><button data-day="${Y}" class="${ceoDate === Y ? 'on' : ''}">Yesterday</button><div class="field"><input id="cday" type="date" value="${esc(ceoDate)}" max="${T}" aria-label="Pick a day" style="min-height:48px;font-size:.85rem;padding:6px"></div></div>` + (inner || '');
+}
+function siteCard() {
+  const list = R ? R.sites : [];
+  return `<div class="card" style="background:var(--brand2);border-color:var(--line2);padding:14px">${lab('psite', 'Select site')}<div class="field"><select id="psite"><option value="">Select site…</option>${list.map(p => `<option value="${esc(p.code)}" ${p.code === siteCode ? 'selected' : ''}>${esc(brief(p))}</option>`).join('')}</select></div></div>`;
+}
 function drawCeo() {
-  const T = R.today || iso(new Date()), Y = isoAdd(T, -1), tt = R.tot, need = tt.red + tt.amber;
+  if (mode === 'site') {
+    if (!siteCode || !D) return drawCeoShell(siteCard() + '<div class="empty">Choose a site to see its status, entries, machine costs and to enter data for it.</div>');
+    const s = R.sites.find(x => x.code === siteCode);
+    drawCeoShell(siteCard() + (s ? statusCard(s) : '') + siteBlocks() + costCard(D.costs, false) + svcCard(D.services) + logoutBtn());
+    jumpBar(true); afterDraw(); return;
+  }
+  const tt = R.tot, need = tt.red + tt.amber, T = R.today || iso(new Date());
   const head = need ? `${tt.red ? tt.red + ' site' + (tt.red > 1 ? 's need' : ' needs') + ' action' : ''}${tt.red && tt.amber ? ', ' : ''}${tt.amber ? tt.amber + ' to watch' : ''}` : (tt.logged ? 'All sites running normally' : 'No entries yet');
   const alerts = []; R.sites.forEach(s => s.alerts.forEach(a => alerts.push({...a, site: s})));
   alerts.sort((a, b) => (a.sev === 'Action' ? 0 : 1) - (b.sev === 'Action' ? 0 : 1));
-  const ai = R.ai;
-  CP = R.sites.map(s => ({code: s.code, name: s.name, short: s.short}));
-  $('#app').innerHTML = demoHint() + `
-   ${ME.dev ? '<div class="banner demo">Development mode – no login. Anyone with the link opens this CEO screen.</div>' : ''}
-   <div class="card" style="background:var(--brand2);border-color:var(--line2);padding:14px"><label class="lbl" for="openp">Project</label><div class="field"><select id="openp">${projOpts(CP, '', 'Select project…')}</select></div></div>
-   <div class="seg three" style="margin-bottom:12px"><button data-day="${T}" class="${ceoDate === T ? 'on' : ''}">Today</button><button data-day="${Y}" class="${ceoDate === Y ? 'on' : ''}">Yesterday</button><div class="field"><input id="cday" type="date" value="${esc(ceoDate)}" max="${T}" aria-label="Pick a day" style="min-height:54px;font-size:.85rem;padding:8px 6px"></div></div>
-   <div class="headline">${esc(head)}</div>
+  const ai = R.ai, sp = R.spend || {total: 0, sites: []};
+  drawCeoShell(`<div class="headline">${esc(head)}</div>
    <div class="lights"><span class="light"><i style="background:var(--bad)"></i>${tt.red} Red</span><span class="light"><i style="background:#F59F00"></i>${tt.amber} Amber</span><span class="light"><i style="background:var(--ok)"></i>${tt.green} Green</span><button class="btn sec sm" id="reload" style="margin-left:auto">Refresh</button></div>
    <div class="kpis">
      <div class="kpi"><span>Sites reported</span><b>${tt.reported}<small> / ${tt.sites}</small></b></div>
@@ -716,107 +750,50 @@ function drawCeo() {
      <div class="kpi ${tt.down ? 'bad' : ''}"><span>Machines down</span><b>${tt.down}<small> · ${fmtN(tt.bdh)} h</small></b></div>
      <div class="kpi"><span>Hours worked</span><b>${fmtN(tt.hrs)}</b></div>
      <div class="kpi"><span>Fuel issued</span><b>${fmtN(tt.fuel)}<small> L</small></b></div>
-     <div class="kpi"><span>Avg fuel use</span><b>${fmtN(tt.lph)}<small> L/hr</small></b></div>
+     <div class="kpi"><span>Service spend this month</span><b>${sp.total ? rs(sp.total).replace('Rs ', '') : '0'}<small> Rs</small></b></div>
    </div>
    <div class="card ai"><h3>${I.spark}${ai ? 'AI summary · ' + esc(ai.date) : 'AI summary'}</h3>${ai ? `<p>${esc(ai.text)}</p>` : '<p class="sub">Written every morning at 07:20 for the previous day.</p>'}
      <h3 style="margin-top:10px">${ceoDate === T ? 'Today so far' : 'This day in numbers'}</h3><ul>${R.auto.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
-   <div class="h">Sites <small>tap a site for its entries</small></div>
-   <div class="list">${R.sites.map(siteCard).join('') || '<div class="card empty">No projects yet – add one under Projects &amp; machines</div>'}</div>
-   <div class="h" style="margin-top:16px">Exceptions <small>${alerts.length}</small></div>
-   <div class="card">${alerts.length ? alerts.map(a => `<div class="alert"><span class="pill ${a.sev === 'Action' ? 'p-bad' : 'p-pend'}">${a.sev}</span><div><b>${esc(a.site.name)}</b><br><span class="sub">${esc(a.text)}</span></div></div>`).join('') : '<div class="empty">✓ No exceptions</div>'}</div>`;
+   <div class="h">Exceptions <small>${alerts.length}</small></div>
+   <div class="card">${alerts.length ? alerts.map(a => `<div class="alert"><span class="pill ${a.sev === 'Action' ? 'p-bad' : 'p-pend'}">${a.sev}</span><div><b>${esc(brief(a.site))}</b><br><span class="sub">${esc(a.text)}</span></div></div>`).join('') : '<div class="empty">✓ No exceptions</div>'}</div>
+   <div class="h">Sites <small>tap to open the site</small></div>
+   <div class="list" style="margin-bottom:16px">${R.sites.map(siteRow).join('') || '<div class="card empty">No projects yet – type them in the PROJECTS tab</div>'}</div>
+   ${costCard(R.costs, true)}
+   <div class="card"><div class="bh"><span class="ico y">${I.money}</span><b>Service &amp; repair spend · ${esc(sp.month || '')}</b><small>${rs(sp.total)}</small></div>
+     ${sp.sites.length ? `<table class="tbl">${sp.sites.map(x => `<tr><td><b>${esc(x.code)}</b> <small style="display:inline">${esc(x.short)}</small></td><td class="n">${rs(x.cost)}</td></tr>`).join('')}</table>` : '<div class="empty">No service bills this month</div>'}</div>
+   ${logoutBtn()}`);
 }
-function siteCard(s) {
-  const chips = [];
-  if (s.down) chips.push(`<span class="pill p-bad">${s.down} down</span>`);
-  if (s.alerts.some(a => a.kind === 'Tank')) chips.push(`<span class="pill p-bad">Tank ${s.dip > 0 ? '+' : ''}${s.dip} L</span>`);
-  if (s.fuelAlerts) chips.push(`<span class="pill p-pend">${s.fuelAlerts} fuel check</span>`);
-  if (s.machines && !s.entries) chips.push(`<span class="pill p-pend">No report</span>`);
-  else if (s.notLogged) chips.push(`<span class="pill p-mute">${s.notLogged} not logged</span>`);
-  if (!s.machines) chips.push(`<span class="pill p-mute">Add machines</span>`);
-  return `<button class="site" data-site="${esc(s.code)}"><span class="st s-${s.status}"></span><span class="bd"><b>${esc(brief(s))}</b><small>${esc(s.name)} · ${s.users ?? 0} staff · last entry ${esc(s.last || '—')}</small>
-    <span class="nums"><span>${s.logged}/${s.machines} logged</span><span>${fmtN(s.hrs)} h</span>${s.km ? `<span>${fmtN(s.km)} km</span>` : ''}<span>${fmtN(s.fuel)} L</span>${s.lph !== '' ? `<span>${s.lph} L/hr</span>` : ''}${s.avail !== '' ? `<span>${s.avail}% avail.</span>` : ''}</span>
-    ${chips.length ? `<span class="chips">${chips.join('')}</span>` : ''}</span><span class="chev">${I.chev}</span></button>`;
+const logoutBtn = () => ME.dev ? '' : `<button class="btn sec" id="lo" style="width:100%;margin:4px 0 20px">${I.out}Log out</button>`;
+function siteRow(s) {
+  const ch = [];
+  if (s.down) ch.push(`<span class="pill p-bad">${s.down} down</span>`);
+  if (s.alerts.some(a => a.kind === 'Tank')) ch.push(`<span class="pill p-bad">Tank ${s.dip > 0 ? '+' : ''}${s.dip} L</span>`);
+  if (s.fuelAlerts) ch.push(`<span class="pill p-pend">${s.fuelAlerts} fuel check</span>`);
+  if (s.machines && !s.entries) ch.push(`<span class="pill p-pend">No report</span>`); else if (s.notLogged) ch.push(`<span class="pill p-mute">${s.notLogged} not logged</span>`);
+  if (!s.machines) ch.push(`<span class="pill p-mute">Add machines</span>`);
+  return `<button class="site" data-site="${esc(s.code)}"><span class="st s-${s.status}"></span><span class="bd"><b>${esc(brief(s))}</b><small>${s.users ?? 0} staff · last entry ${esc(s.last || '—')}</small>
+    <span class="nums"><span>${s.logged}/${s.machines} logged</span><span>${fmtN(s.hrs)} h</span>${s.km ? `<span>${fmtN(s.km)} km</span>` : ''}<span>${fmtN(s.fuel)} L</span>${s.lph !== '' ? `<span>${s.lph} L/hr</span>` : ''}</span>
+    ${ch.length ? `<span class="chips" style="margin-top:6px">${ch.join('')}</span>` : ''}</span><span class="chev">${I.chev}</span></button>`;
 }
-async function vSite(code) {
-  view = 'site'; const s = R.sites.find(x => x.code === code) || {code, name: code};
-  header(brief(s), dateLine(new Date(ceoDate + 'T12:00:00')), true); tabs('ceo'); loading();
-  try { site = await call('projectDay', {code, date: ceoDate}) } catch (e) { return loadErr(e, () => vSite(code)) }
-  if (view !== 'site') return;
-  $('#app').innerHTML = `<div class="kpis">
-     <div class="kpi"><span>Logged</span><b>${s.logged ?? 0}<small> / ${s.machines ?? 0}</small></b></div>
-     <div class="kpi"><span>Hours</span><b>${fmtN(s.hrs)}</b></div><div class="kpi"><span>Fuel issued</span><b>${fmtN(s.fuel)}<small> L</small></b></div>
-     <div class="kpi ${s.down ? 'bad' : ''}"><span>Down</span><b>${s.down ?? 0}<small> · ${fmtN(s.bdh)} h</small></b></div>
-     <div class="kpi"><span>Diesel in store</span><b>${fmtN(site.stock.Diesel)}<small> L</small></b></div><div class="kpi"><span>Petrol in store</span><b>${fmtN(site.stock.Petrol)}<small> L</small></b></div></div>
-   ${s.alerts && s.alerts.length ? `<div class="card">${s.alerts.map(a => `<div class="alert"><span class="pill ${a.sev === 'Action' ? 'p-bad' : 'p-pend'}">${a.sev}</span><span>${esc(a.text)}</span></div>`).join('')}</div>` : ''}
-   ${s.notLoggedNames && s.notLoggedNames.length ? `<p class="sub" style="margin:0 2px 12px">Not logged: ${esc(s.notLoggedNames.join(', '))}</p>` : ''}
-   <div class="h">Entries <small>${site.entries.length}</small></div>
-   <div class="card">${site.entries.length ? site.entries.map(entRow).join('') : '<div class="empty">Nothing sent for this day</div>'}</div>`;
+function statusCard(s) {
+  return `<div class="card" style="border-left:8px solid ${SC[s.status]}"><div class="prjhead"><b>${esc(s.name)}</b><span class="pill ${s.status === 'Red' ? 'p-bad' : s.status === 'Amber' ? 'p-pend' : s.status === 'Green' ? 'p-ok' : 'p-mute'}">${s.status}</span></div>
+   <div class="kpis" style="margin:12px 0 0"><div class="kpi"><span>Logged</span><b>${s.logged}<small> / ${s.machines}</small></b></div><div class="kpi"><span>Hours</span><b>${fmtN(s.hrs)}</b></div><div class="kpi ${s.down ? 'bad' : ''}"><span>Down</span><b>${s.down}<small> · ${fmtN(s.bdh)} h</small></b></div>
+   <div class="kpi"><span>Fuel issued</span><b>${fmtN(s.fuel)}<small> L</small></b></div><div class="kpi"><span>Km run</span><b>${fmtN(s.km)}</b></div><div class="kpi"><span>Avg fuel use</span><b>${fmtN(s.lph)}<small> L/hr</small></b></div></div>
+   ${s.alerts.length ? `<div style="margin-top:10px">${s.alerts.map(a => `<div class="alert"><span class="pill ${a.sev === 'Action' ? 'p-bad' : 'p-pend'}">${a.sev}</span><span>${esc(a.text)}</span></div>`).join('')}</div>` : ''}
+   ${s.notLoggedNames && s.notLoggedNames.length ? `<p class="sub" style="margin-top:8px">Not logged: ${esc(s.notLoggedNames.join(', '))}</p>` : ''}</div>`;
 }
-
-async function openProject(code) {
-  if (!code) return;
-  asP = code; store.set(KEY + 'as', code); store.set(KEY + 'cp', CP);
-  header(brief(CP.find(p => p.code === code) || {code}), 'CEO view', true); bar(''); loading();
-  try { D = await call('init', {as: code}); go('home') } catch (e) { loadErr(e, () => openProject(code)) }
+function costCard(list, withSite) {
+  list = (list || []).filter(c => c.total > 0 || c.work > 0);
+  return `<div class="card"><div class="bh"><span class="ico b">${I.money}</span><b>Machine running cost</b><small>since start</small></div>
+   ${list.length ? `<table class="tbl"><tr><th>Machine</th><th class="n">Total</th><th class="n">Cost per</th></tr>
+   ${list.map(c => `<tr><td><b>${esc(c.name)}</b><small>${esc(c.id)}${withSite ? ' · ' + esc(c.project) + ' ' + esc(c.short || '') : ''}<br>${fmtN(c.work)} ${c.meter === 'Km' ? 'km' : 'h'} · ${fmtN(c.fuel)} L fuel${c.svc ? ' · service ' + rs(c.svc) + ' (' + c.n + ')' : ''}</small></td><td class="n"><b>${c.total ? rs(c.total) : '—'}</b></td><td class="n"><b>${c.per !== '' ? rs(c.per) : '—'}</b><small>/${c.meter === 'Km' ? 'km' : 'hr'}</small></td></tr>`).join('')}</table>
+   <p class="hint">Fuel cost = litres × latest fuel rate. Service = bills entered under "Service / repair cost". Full table: MACHINE_COST tab.</p>` : '<div class="empty">No machine hours or bills yet</div>'}</div>`;
 }
-function toCeo() { asP = null; store.del(KEY + 'as'); D = null; vCeo() }
-async function getAdmin(force) { if (!AD || force) AD = await call('admin'); return AD }
-async function vStaff() {
-  view = 'staff'; header('Staff logins', 'Up to 5 per site · only you can add', false); tabs('staff');
-  if (!AD) { loading(); try { await getAdmin() } catch (e) { return loadErr(e, vStaff) } if (view !== 'staff') return }
-  drawStaff();
+function svcCard(list) {
+  list = list || [];
+  return `<div class="card"><div class="bh"><span class="ico y">${I.svc}</span><b>Recent service &amp; repair bills</b><small>${list.length}</small></div>
+   ${list.length ? `<table class="tbl">${list.map(x => `<tr><td><b>${esc(x.name)}</b><small>${esc(x.sdate)} · ${esc(lbl(LISTS.svc, x.stype))}${x.work ? ' · ' + esc(x.work) : ''}${x.vendor ? ' · ' + esc(x.vendor) : ''}${x.ph1 ? ` · <a href="${esc(x.ph1)}" target="_blank" rel="noopener">bill</a>` : ''}</small></td><td class="n"><b>${rs(x.cost)}</b></td></tr>`).join('')}</table>` : '<div class="empty">No bills yet</div>'}</div>`;
 }
-function shareText(x) { return `Contech Site Log – ${x.pname || x.project}\nOpen: ${APP_LINK}\nUsername: ${x.u}\nPIN: ${x.pin}\nAfter logging in, tap ⋮ → "Add to Home screen".` }
-function drawStaff() {
-  const ps = AD.projects.filter(p => p.active === 'Yes');
-  $('#app').innerHTML = demoHint() + (newU ? `<div class="card newuser"><b>${esc(newU.name)} can log in now</b>
-      <div class="sum"><div><span>Site</span><b>${esc(newU.pname || newU.project)}</b></div><div><span>Username</span><b class="big">${esc(newU.u)}</b></div><div><span>PIN</span><b class="big num">${esc(newU.pin)}</b></div></div>
-      <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap"><a class="btn pri" style="flex:1" href="https://wa.me/?text=${encodeURIComponent(shareText(newU))}" target="_blank" rel="noopener">${I.wa}WhatsApp draft</a><button class="btn sec" style="flex:1" id="cpy">Copy</button></div>
-      <p class="hint">The draft opens in WhatsApp – choose the person and tap send yourself.</p></div>` : '')
-   + `<details class="fold card" ${ps.length && !newU ? 'open' : ''}><summary><span>${I.plus.replace('<svg', '<svg width="20" height="20" style="vertical-align:-4px"')} Add a site user</span></summary>
-      <label class="lbl" for="nup">Site</label><div class="field"><select id="nup">${ps.map(p => `<option value="${esc(p.code)}">${esc(brief(p))} · ${AD.users.filter(u => u.project === p.code && u.active === 'Yes').length}/5</option>`).join('')}</select></div>
-      <label class="lbl" for="nun">Staff full name</label><div class="field"><input id="nun" type="text" placeholder="e.g. Ram Yadav (store keeper)"></div>
-      <p class="hint">Username is made from the project code (PRJ001-1 … PRJ001-5). PIN is made automatically.</p>
-      <button class="btn pri" id="adduser" style="width:100%;margin-top:12px">${I.plus}Create login</button></details>`
-   + ps.map(p => { const us = AD.users.filter(u => u.project === p.code); return `<div class="prjhead"><b>${esc(brief(p))}</b><span class="pill p-y">${us.filter(u => u.active === 'Yes').length}/5</span></div>
-      <div class="card" style="margin-top:8px">${us.length ? us.map(u => `<div class="urow"><span class="avatar" style="width:40px;height:40px;font-size:.9rem">${esc(initials(u.name))}</span><span class="who"><b>${esc(u.u)}</b><small>${esc(u.name)}${u.last ? ' · last in ' + esc(u.last) : ''}</small></span>
-        <button class="pinbox" data-pin="${esc(u.u)}" aria-label="Show PIN">••••</button><button class="sw ${u.active === 'Yes' ? 'on' : 'off'}" data-uact="${esc(u.u)}">${u.active === 'Yes' ? 'On' : 'Off'}</button><button class="sw off" data-npin="${esc(u.u)}">New PIN</button></div>`).join('') : '<div class="empty">No users yet</div>'}</div>` }).join('')
-   + (ME.dev ? '' : `<button class="btn sec" id="lo" style="width:100%;margin:8px 0 20px">${I.out}Log out</button>`);
-}
-async function vSetup() {
-  view = 'setup'; header('Projects & machines', 'Only the CEO can change these', false); tabs('setup');
-  if (!AD) { loading(); try { await getAdmin() } catch (e) { return loadErr(e, vSetup) } if (view !== 'setup') return }
-  drawSetup();
-}
-function drawSetup() {
-  mProj = mProj || (AD.projects[0] && AD.projects[0].code) || '';
-  const ms = AD.machines.filter(m => m.project === mProj);
-  $('#app').innerHTML = demoHint() + `<div class="h">Projects <small>${AD.projects.length}</small></div>
-   <div class="card">${AD.projects.map(p => `<div class="urow"><span class="who"><b>${esc(brief(p))}</b><small>${esc(p.name)} · ${AD.machines.filter(m => m.project === p.code && m.active === 'Yes').length} machines · ${AD.users.filter(u => u.project === p.code && u.active === 'Yes').length} staff · diesel ${fmtN(p.diesel)} L</small></span><button class="sw ${p.active === 'Yes' ? 'on' : 'off'}" data-pact="${esc(p.code)}">${p.active === 'Yes' ? 'Active' : 'Closed'}</button></div>`).join('') || '<div class="empty">No projects yet</div>'}
-    <details class="fold" style="margin-top:6px"><summary><span>${I.plus.replace('<svg', '<svg width="20" height="20" style="vertical-align:-4px"')} Add a project</span></summary>
-      <div class="two"><div><label class="lbl" for="pc">Code</label><div class="field"><input id="pc" class="uname" placeholder="PRJ002" maxlength="8"></div></div><div><label class="lbl" for="pl">Location</label><div class="field"><input id="pl" placeholder="District"></div></div></div>
-      <label class="lbl" for="pn">Project name</label><div class="field"><input id="pn" placeholder="e.g. Suketar–Deurali–Kaphlepati Road"></div>
-      <label class="lbl" for="psh">Short name (shown in brackets)</label><div class="field"><input id="psh" maxlength="24" placeholder="e.g. Suketar Road"></div>
-      <label class="lbl" for="pi">Site in-charge</label><div class="field"><input id="pi"></div>
-      <div class="two"><div><label class="lbl" for="pd">Opening diesel L</label><div class="field"><input id="pd" type="number" inputmode="decimal"></div></div><div><label class="lbl" for="pp">Opening petrol L</label><div class="field"><input id="pp" type="number" inputmode="decimal"></div></div></div>
-      <p class="hint">Code becomes the start of each staff username, e.g. PRJ002-1.</p>
-      <button class="btn pri" id="addprj" style="width:100%;margin-top:12px">${I.plus}Add project</button></details></div>
-   <div class="h" style="margin-top:6px">Machines &amp; vehicles</div>
-   <div class="field" style="margin-bottom:12px"><select id="mp">${projOpts(AD.projects, mProj)}</select></div>
-   <div class="card">${ms.map(m => `<div class="urow"><span class="mic" style="width:42px;height:42px">${micon(m.cat)}</span><span class="who"><b>${esc(m.name)}</b><small>${esc(m.id)} · ${esc(m.fuel)} · ${m.meter === 'Km' ? 'km' : 'hour'} meter · normal ${m.min ?? '—'}–${m.max ?? '—'} ${m.meter === 'Km' ? 'km/L' : 'L/hr'} · last ${fmtN(m.last)}</small></span><button class="sw ${m.active === 'Yes' ? 'on' : 'off'}" data-mact="${esc(m.id)}">${m.active === 'Yes' ? 'On' : 'Off'}</button></div>`).join('') || '<div class="empty">No machines in this project yet</div>'}
-    <details class="fold" style="margin-top:6px"><summary><span>${I.plus.replace('<svg', '<svg width="20" height="20" style="vertical-align:-4px"')} Add a machine or vehicle</span></summary>
-      <div class="two"><div><label class="lbl" for="mi">ID / number</label><div class="field"><input id="mi" class="uname" placeholder="EXC-01"></div></div><div><label class="lbl" for="mc">Type</label><div class="field"><select id="mc">${CATS.map(c => `<option>${c}</option>`).join('')}</select></div></div></div>
-      <label class="lbl" for="mn">Name</label><div class="field"><input id="mn" placeholder="e.g. Excavator PC210 / Tipper Na 3 Kha 4410"></div>
-      <div class="two"><div><label class="lbl" for="mo">Owned / hired</label><div class="field"><select id="mo"><option>Owned</option><option>Hired</option></select></div></div><div><label class="lbl" for="mf">Fuel</label><div class="field"><select id="mf"><option>Diesel</option><option>Petrol</option></select></div></div></div>
-      <div class="two"><div><label class="lbl" for="mm">Meter</label><div class="field"><select id="mm"><option value="Hour">Hour meter</option><option value="Km">Km meter</option></select></div></div><div><label class="lbl" for="ms">Reading now</label><div class="field"><input id="ms" type="number" inputmode="decimal"></div></div></div>
-      <div class="two"><div><label class="lbl" for="mn1" id="mrl">Normal min</label><div class="field"><input id="mn1" type="number" inputmode="decimal" placeholder="12"></div></div><div><label class="lbl" for="mx1">Normal max</label><div class="field"><input id="mx1" type="number" inputmode="decimal" placeholder="17"></div></div></div>
-      <p class="hint" id="mhint">Hour meter: normal fuel use in litres per hour (above max = alert).</p>
-      <button class="btn pri" id="addm" style="width:100%;margin-top:12px">${I.plus}Add machine</button></details></div>
-   ${ME.dev ? '' : `<button class="btn sec" id="lo" style="width:100%;margin:8px 0 20px">${I.out}Log out</button>`}`;
-}
-
-const VIEWS = {home: vHome, pickM: vPick, log: vLog, fuelin: vFuel, dip: vDip, bd: vBd};
-function go(v, keep) { view = v; if (!keep) F = {}; VIEWS[v](); window.scrollTo(0, 0); netLine() }
 
 /* ================= photos + save ================= */
 function shrink(file) {
@@ -824,158 +801,157 @@ function shrink(file) {
     r.onload = () => { img.onload = () => { const k = Math.min(1, 1280 / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); res(c.toDataURL('image/jpeg', 0.7)) }; img.onerror = rej; img.src = r.result };
     r.onerror = rej; r.readAsDataURL(file) });
 }
-let gps = '';
 function grabGps() { try { navigator.geolocation && navigator.geolocation.getCurrentPosition(p => gps = p.coords.latitude.toFixed(5) + ',' + p.coords.longitude.toFixed(5), () => {}, {timeout: 8000, maximumAge: 300000}) } catch (e) {} }
-function clearErr() { document.querySelectorAll('.field.bad').forEach(x => x.classList.remove('bad')); document.querySelectorAll('.emsg.show').forEach(x => x.classList.remove('show')); document.querySelectorAll('.step.err,.ph.bad').forEach(x => x.classList.remove('err', 'bad')) }
+function clearErr(k) { const s = $('#sec_' + k); if (!s) return; s.classList.remove('err'); s.querySelectorAll('.field.bad').forEach(x => x.classList.remove('bad')); s.querySelectorAll('.emsg.show').forEach(x => x.classList.remove('show')); s.querySelectorAll('.ph.bad').forEach(x => x.classList.remove('bad')) }
 function flag(id, msg, boxes) {
-  const f = $('#f_' + id); if (f) f.classList.add('bad');
+  const f = $('#w_' + id); if (f) f.classList.add('bad');
   const e = $('#e_' + id); if (e) { e.querySelector('span').textContent = msg; e.classList.add('show') }
   (boxes || []).forEach(b => $('#box_' + b)?.classList.add('bad'));
-  const s = (f || e)?.closest('.step'); if (s) s.classList.add('err');
-  return s;
+  return f || e;
 }
-async function save() {
-  if (busy) return; clearErr();
-  const num = id => { const el = $('#' + id); return el && el.value !== '' ? parseFloat(el.value) : NaN };
-  const errs = []; let fn, rec, lines;
-  const base = {gps, at: new Date().toISOString()};
-  if (view === 'log') {
-    const m = cur, hasLast = hasLastR(m), {start, end} = readings(), fuel = num('fuel') || 0, ef = F.rmode === 'wk' ? 'wk' : 'end';
-    if (!hasLast && isNaN(start)) errs.push(flag('start', t('req')));
+const COND = {W: 'Working', I: 'Idle', B: 'Breakdown', N: 'Not at site'};
+async function save(k) {
+  if (busy[k]) return; clearErr(k);
+  const errs = []; let fn, rec, local;
+  const base = {gps, at: new Date().toISOString()}, now = new Date().toTimeString().slice(0, 5), by = D.name;
+  if (k === 'log') {
+    const m = curM(), {start, end} = readings(), fuel = numOf(F.lfuel) || 0, ef = F.lrm === 'wk' ? 'lwk' : 'lend';
+    if (!hasLastR(m) && isNaN(start)) errs.push(flag('lstart', t('req')));
     if (isNaN(end)) errs.push(flag(ef, t('req')));
     else if (!isNaN(start) && end < start) errs.push(flag(ef, t('endLess') + ' (' + fmtN(start) + ')'));
     else if (m.meter === 'Hour' && !isNaN(start) && end - start > 24) errs.push(flag(ef, t('tooMany')));
-    if (F.cond === 'B' && !(num('bdh') > 0)) errs.push(flag('bdh', t('req')));
-    const act = $('#act').value, place = $('#place').value.trim(), op = $('#op').value.trim(), iwhy = $('#iwhy') && !$('#idleWrap').classList.contains('hide') ? $('#iwhy').value : '';
-    if (F.cond === 'W' && !act) errs.push(flag('act', t('pickOne')));
+    if (F.lcond === 'B' && !(numOf(F.lbdh) > 0)) errs.push(flag('lbdh', t('req')));
+    const act = F.lact || '', place = String(F.lplace || '').trim(), op = String(F.lop || '').trim(), iwhy = $('#liwhy') ? (F.liwhy || '') : '';
+    if (F.lcond === 'W' && !act) errs.push(flag('lact', t('pickOne')));
     const miss = []; if (!F.mp) miss.push('mp'); if (fuel > 0 && !F.fp) miss.push('fp');
-    if (miss.length) errs.push(flag('ph', t('photoReq') + ': ' + miss.map(x => t(x === 'mp' ? 'mphoto' : 'fphoto')).join(', '), miss));
+    if (miss.length) errs.push(flag('ph_log', t('photoReq') + ': ' + miss.map(x => t(x === 'mp' ? 'mphoto' : 'fphoto')).join(', '), miss));
     if (!errs.length) {
-      const d = new Date(); if (F.day === 'yst') d.setDate(d.getDate() - 1);
-      fn = 'saveLog'; rec = {...base, date: iso(d), id: m.id, start, end, fuel, idle: isNaN(num('idle')) ? '' : num('idle'), bdh: isNaN(num('bdh')) ? '' : num('bdh'), cond: ({W: 'Working', I: 'Idle', B: 'Breakdown', N: 'Not at site'})[F.cond], work: [act, place && 'At ' + place, op && 'Operator ' + op, iwhy && 'Idle: ' + iwhy].filter(Boolean).join(' · '), mp: F.mp, fp: F.fp || ''};
-      if (op) { store.set(KEY + 'op_' + m.id, op); remember('ops', op) }
-      lines = [[t('whichM'), m.name], [t('reading'), fmtN(start) + ' → ' + fmtN(end) + ' ' + unitOf(m)], [t('worked'), fmtN(end - start) + ' ' + unitOf(m)], [t('fuel'), fuel + ' L'], [t('cond'), t(F.cond)]].concat(act ? [[t('activity'), lbl(actList(m), act)]] : []);
+      const d = new Date(); if (F.lday === 'yst') d.setDate(d.getDate() - 1);
+      const idle = $('#lidle') ? numOf(F.lidle) : NaN, bdh = F.lcond === 'B' ? numOf(F.lbdh) : NaN;
+      fn = 'saveLog'; rec = {...base, date: iso(d), id: m.id, start, end, fuel, idle: isNaN(idle) ? '' : idle, bdh: isNaN(bdh) ? '' : bdh, cond: COND[F.lcond], work: [act, place && 'At ' + place, op && 'Operator ' + op, iwhy && 'Idle: ' + iwhy].filter(Boolean).join(' · '), mp: F.mp, fp: F.fp || ''};
+      local = {time: now, type: 'Log', id: m.id, name: m.name, meter: m.meter, worked: +(end - start).toFixed(1), fuel, cond: rec.cond, work: rec.work, by};
     }
-  } else if (view === 'fuelin') {
-    const qty = num('qty'), rate = num('rate');
-    if (!(qty > 0)) errs.push(flag('qty', t('req')));
-    if (!F.bp) errs.push(flag('ph', t('photoReq'), ['bp']));
-    if (!errs.length) { fn = 'saveFuel'; rec = {...base, fuel: F.ft, qty, rate: isNaN(rate) ? '' : rate, supp: $('#supp').value.trim(), bill: $('#bill').value.trim(), bp: F.bp}; remember('supps', rec.supp); if (rate > 0) store.set(KEY + 'rate_' + F.ft, rate); lines = [[t('fueltype'), F.ft], [t('qty'), qty + ' L']].concat(rate > 0 ? [[t('rate'), 'Rs ' + rate]] : []) }
-  } else if (view === 'dip') {
-    const meas = num('meas');
-    if (!(meas >= 0)) errs.push(flag('meas', t('req')));
-    if (!F.dp) errs.push(flag('ph', t('photoReq'), ['dp']));
-    if (!errs.length) { fn = 'saveDip'; rec = {...base, fuel: F.ft, meas, dp: F.dp}; lines = [[t('fueltype'), F.ft], [t('meas'), meas + ' L'], [t('diff'), (meas - (+(D.stock[F.ft] ?? 0))).toFixed(1) + ' L']] }
-  } else if (view === 'bd') {
-    const ft = $('#ftype').value, more = $('#fault').value.trim(), eta = $('#etas').value;
-    if (!ft) errs.push(flag('ftype', t('pickOne')));
-    else if (ft === 'Other' && !more) errs.push(flag('fault', t('req')));
-    const fault = [ft, more].filter(Boolean).join(': ');
-    if (!errs.length) { const m = D.machines.find(x => x.id === $('#bm').value); fn = 'saveBreakdown'; rec = {...base, id: $('#bm').value, fault, eta, bdp: F.bdp || ''}; lines = [[t('whichM'), m ? m.name : rec.id], [t('faultType'), lbl(LISTS.fault, ft)]].concat(more ? [[t('faultMore'), more]] : []).concat(eta ? [[t('eta'), lbl(LISTS.eta, eta)]] : []) }
+  } else if (k === 'fuel') {
+    const qty = numOf(F.fqty), rate = numOf(F.frate);
+    if (!(qty > 0)) errs.push(flag('fqty', t('req')));
+    if (!F.bp) errs.push(flag('ph_fuel', t('photoReq'), ['bp']));
+    if (!errs.length) { fn = 'saveFuel'; rec = {...base, fuel: F.fft, qty, rate: isNaN(rate) ? '' : rate, supp: String(F.fsupp || '').trim(), bill: String(F.fbill || '').trim(), bp: F.bp}; local = {time: now, type: 'Fuel in', ftype: F.fft, recv: qty, by} }
+  } else if (k === 'tank') {
+    const meas = numOf(F.tmeas);
+    if (!(meas >= 0)) errs.push(flag('tmeas', t('req')));
+    if (!F.dp) errs.push(flag('ph_tank', t('photoReq'), ['dp']));
+    if (!errs.length) { fn = 'saveDip'; rec = {...base, fuel: F.tft, meas, dp: F.dp}; local = {time: now, type: 'Tank check', ftype: F.tft, meas, diff: +(meas - (+(D.stock[F.tft] ?? 0))).toFixed(1), by} }
+  } else if (k === 'bd') {
+    const ft = F.bft || '', more = String(F.bfault || '').trim();
+    if (!ft) errs.push(flag('bft', t('pickOne'))); else if (ft === 'Other' && !more) errs.push(flag('bfault', t('req')));
+    if (!errs.length) { const m = D.machines.find(x => x.id === F.bm); fn = 'saveBreakdown'; rec = {...base, id: F.bm, fault: [ft, more].filter(Boolean).join(': '), eta: F.beta || '', bdp: F.bdp || ''}; local = {time: now, type: 'Breakdown', id: m.id, name: m.name, cond: 'Breakdown', work: rec.fault + (rec.eta ? ' · repair expected ' + rec.eta : ''), by} }
+  } else if (k === 'svc') {
+    const cost = numOf(F.scost), mr = numOf(F.smeter);
+    if (!F.sdate) errs.push(flag('sdate', t('req')));
+    if (!F.stype) errs.push(flag('stype', t('pickOne')));
+    if (!(cost > 0)) errs.push(flag('scost', t('req')));
+    if (!F.sp) errs.push(flag('ph_svc', t('photoReq'), ['sp']));
+    if (!errs.length) { const m = D.machines.find(x => x.id === F.sm); fn = 'saveService'; rec = {...base, id: F.sm, date: F.sdate, stype: F.stype, details: String(F.sdet || '').trim(), cost, vendor: String(F.svend || '').trim(), bill: String(F.sbill || '').trim(), meter: isNaN(mr) ? '' : mr, sp: F.sp}; local = {time: now, type: 'Service', id: m.id, name: m.name, stype: rec.stype, work: rec.details, cost, vendor: rec.vendor, sdate: rec.date, by} }
   }
-  if (errs.length) { toast(t('fix')); const s = errs.find(Boolean); if (s) s.scrollIntoView({behavior: 'smooth', block: 'start'}); return }
-  if (isCEO() && asP) rec.as = asP;
-  busy = true; const b = $('#save'); b.disabled = true; b.innerHTML = `<span class="spin"></span>${t('saving')}`; lastFn = fn;
-  try {
-    await call(fn, rec);
-    if (fn === 'saveLog') { D.logged[rec.date + '|' + rec.id] = 1; if (rec.date === iso(new Date())) cur.last = rec.end; D.stock[cur.fuel] = (+D.stock[cur.fuel] || 0) - rec.fuel }
-    if (fn === 'saveFuel') D.stock[rec.fuel] = (+(D.stock[rec.fuel] ?? 0)) + rec.qty;
-    vDone(false, lines); refreshSite();
-  } catch (e) {
+  if (errs.length) { toast(t('fix')); $('#sec_' + k).classList.add('err'); const f = errs.find(Boolean); if (f) f.scrollIntoView({behavior: 'smooth', block: 'center'}); return }
+  busy[k] = true; const b = $(`[data-save="${k}"]`); if (b) { b.disabled = true; b.innerHTML = `<span class="spin"></span>${t('saving')}` }
+  let queued = false;
+  try { await call(fn, rec) }
+  catch (e) {
     const msg = String(e && e.message || e);
-    if (failed(e)) return;
-    if (/already|not in your|less than|missing|cannot|only today|wrong date|more than 24|write what/i.test(msg)) { toast(msg); b.disabled = false; b.innerHTML = `${I.send}${t('save')}` }
-    else { const qq = queue(); qq.push({fn, rec}); store.set(KEY + 'queue', qq); if (fn === 'saveLog') D.logged[rec.date + '|' + rec.id] = 1; vDone(true, lines) }
-  } finally { busy = false }
+    if (failed(e)) { busy[k] = false; return }
+    if (e && e.srv) { toast(msg, 5000); busy[k] = false; if (b) { b.disabled = false; b.innerHTML = `${I.send}${t('save')}` } return }
+    const qq = queue(); qq.push({fn, rec, as: isCEO() ? siteCode : ''}); store.set(KEY + 'queue', qq); queued = true;
+  }
+  busy[k] = false;
+  afterSave(k, rec, local, queued);
 }
-async function refreshSite() { try { const d = await call('init'); D = d } catch (e) {} }
+function afterSave(k, rec, local, queued) {
+  if (k === 'log') {
+    const m = curM(); D.logged[rec.date + '|' + rec.id] = 1; if (rec.date === iso(new Date())) m.last = rec.end;
+    D.stock[m.fuel] = (+D.stock[m.fuel] || 0) - rec.fuel;
+    const op = String(F.lop || '').trim(); if (op) { store.set(KEY + 'op_' + m.id, op); remember('ops', op) }
+  }
+  if (k === 'fuel') { D.stock[rec.fuel] = (+(D.stock[rec.fuel] ?? 0)) + rec.qty; remember('supps', rec.supp); if (rec.rate > 0) store.set(KEY + 'rate_' + rec.fuel, rec.rate) }
+  if (k === 'svc') remember('vends', rec.vendor);
+  SEC_IDS[k].forEach(id => delete F[id]);
+  if (k === 'log') { delete F.lday; F.lm = pendingFirst() }
+  if (k === 'fuel') delete F.frate;
+  if (D.day === iso(new Date())) D.entries.unshift(local);
+  drawHello(); drawSec(k); drawSec('list');
+  if (k === 'svc' && D.services) D.services.unshift({...local, sdate: rec.date});
+  toast(queued ? t('queuedT') : t('savedT') + (local && local.name ? ' · ' + local.name : ''), 3500);
+  const sec = $('#sec_' + k); if (sec) sec.scrollIntoView({behavior: 'smooth', block: 'start'});
+  if (!queued) softRefresh();
+}
+async function softRefresh() {
+  try { const d = await call('init', isCEO() ? {as: siteCode, date: ceoDate} : {}); const keepCosts = D.costs; D = d; if (!D.costs && keepCosts) D.costs = keepCosts; drawHello(); drawSec('list'); if (isCEO()) R = null } catch (e) {}
+}
 async function flush(manual) {
   const qq = queue(); if (!qq.length || !auth()) return; const left = [];
-  for (const it of qq) { try { await call(it.fn, it.rec) } catch (e) { if (!/already/i.test(String(e))) left.push(it) } }
+  for (const it of qq) { try { await call(it.fn, it.as ? {...it.rec, as: it.as} : it.rec) } catch (e) { if (!/already/i.test(String(e))) left.push(it) } }
   store.set(KEY + 'queue', left);
-  if (manual) toast(left.length ? left.length + ' ' + t('waiting') : '✓ ' + t('saved'));
-  if (view === 'home') { await refreshSite(); vHome() }
-}
-
-/* ================= CEO actions ================= */
-async function act(fn, arg, after) {
-  try { const r = await call(fn, arg); if (r && r.admin) AD = r.admin; else if (r && r.projects) AD = r; R = null; after(r) }
-  catch (e) { if (!failed(e)) toast(String(e.message || e)) }
+  if (manual) toast(left.length ? left.length + ' ' + t('waiting') : t('savedT'));
+  if (D) { await softRefresh() }
 }
 
 /* ================= events ================= */
+function redraw() { if (view === 'login') return vLogin(); if (view === 'staff') return D ? drawStaff() : vStaff(); if (view === 'ceo') return R ? drawCeo() : vCeo() }
 document.addEventListener('submit', e => { e.preventDefault(); if (e.target.id === 'lf') doLogin() });
-document.addEventListener('keydown', e => { if (e.key === 'Enter' && view === 'login' && (e.target.id === 'lp' || e.target.id === 'lu')) { e.preventDefault(); doLogin() } });
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.lang) { L = b.dataset.lang; store.set('cl_lang', L); if (view === 'login') return vLogin(); if (isCEO() && !D) return ({ceo: drawCeo, staff: drawStaff, setup: drawSetup})[view]?.() ; return view === 'done' ? go('home') : go(view, true) }
-  if (b.id === 'dologin') return doLogin();
+  if (b.dataset.lang) { L = b.dataset.lang; store.set('cl_lang', L); return redraw() }
   if (b.id === 'lo') return logout();
-  if (b.dataset.tab) { newU = null; if (asP) { asP = null; store.del(KEY + 'as'); D = null } return ({ceo: () => vCeo(), staff: vStaff, setup: vSetup})[b.dataset.tab]() }
-  if (b.dataset.day) { R = null; return vCeo(b.dataset.day) }
-  if (b.id === 'reload') { R = null; return vCeo(ceoDate) }
-  if (b.dataset.site) return vSite(b.dataset.site);
-  if (b.id === 'toceo') return toCeo();
-  if (b.id === 'back') { if (view === 'site') return vCeo(); if (view === 'home' && isCEO()) return toCeo(); if (view === 'log') return go('pickM'); return go('home') }
-  if (b.dataset.pin) { const u = AD.users.find(x => x.u === b.dataset.pin); b.textContent = b.textContent === '••••' ? u.pin : '••••'; return }
-  if (b.dataset.uact) { const u = AD.users.find(x => x.u === b.dataset.uact); return act('setUser', {u: u.u, active: u.active === 'Yes' ? 'No' : 'Yes'}, () => { toast(u.u + (u.active === 'Yes' ? ' switched off' : ' switched on')); drawStaff() }) }
-  if (b.dataset.npin) return act('resetPin', {u: b.dataset.npin}, r => { newU = r; drawStaff(); window.scrollTo(0, 0) });
-  if (b.id === 'adduser') { const name = $('#nun').value.trim(); if (!name) return toast('Write the staff name'); b.disabled = true; return act('addUser', {project: $('#nup').value, name}, r => { newU = r; drawStaff(); window.scrollTo(0, 0) }).finally(() => b.disabled = false) }
-  if (b.id === 'cpy') { try { navigator.clipboard.writeText(shareText(newU)).then(() => toast('Copied'), () => toast('Copy not allowed here')) } catch (er) { toast('Copy not allowed here') } return }
-  if (b.dataset.pact) { const p = AD.projects.find(x => x.code === b.dataset.pact); return act('setProject', {code: p.code, active: p.active === 'Yes' ? 'No' : 'Yes'}, () => drawSetup()) }
-  if (b.dataset.mact) { const m = AD.machines.find(x => x.project === mProj && x.id === b.dataset.mact); return act('setMachine', {project: mProj, id: m.id, active: m.active === 'Yes' ? 'No' : 'Yes'}, () => drawSetup()) }
-  if (b.id === 'addprj') { b.disabled = true; return act('addProject', {code: $('#pc').value, name: $('#pn').value.trim(), short: $('#psh').value.trim(), loc: $('#pl').value.trim(), incharge: $('#pi').value.trim(), diesel: $('#pd').value, petrol: $('#pp').value}, () => { mProj = $('#pc')?.value.trim().toUpperCase() || mProj; toast('Project added'); drawSetup() }).finally(() => { if (b.isConnected) b.disabled = false }) }
-  if (b.id === 'addm') { b.disabled = true; return act('addMachine', {project: mProj, id: $('#mi').value, name: $('#mn').value.trim(), cat: $('#mc').value, own: $('#mo').value, fuel: $('#mf').value, meter: $('#mm').value, start: $('#ms').value, min: $('#mn1').value, max: $('#mx1').value}, () => { toast('Machine added'); drawSetup() }).finally(() => { if (b.isConnected) b.disabled = false }) }
+  if (b.id === 'retryStaff') return vStaff();
+  if (b.id === 'retryCeo') return vCeo();
+  if (b.dataset.mode) { mode = b.dataset.mode; store.set(KEY + 'mode', mode); window.scrollTo(0, 0); return vCeo() }
+  if (b.dataset.day) { ceoDate = b.dataset.day; return vCeo() }
+  if (b.id === 'reload') { R = null; return vCeo() }
+  if (b.dataset.site) { mode = 'site'; siteCode = b.dataset.site; store.set(KEY + 'mode', mode); store.set(KEY + 'site', siteCode); F = {}; D = null; window.scrollTo(0, 0); return vCeo() }
+  if (b.dataset.jump) { const s = $('#sec_' + b.dataset.jump); if (s) s.scrollIntoView({behavior: 'smooth', block: 'start'}); return }
+  if (b.id === 'flush') return flush(true);
   if (!D) return;
-  if (b.dataset.go) return go(b.dataset.go);
-  if (b.dataset.m) { cur = D.machines.find(m => m.id === b.dataset.m); F = {}; grabGps(); view = 'log'; vLog(); window.scrollTo(0, 0); return }
-  if (b.dataset.chip) { const inp = $('#' + b.dataset.chip); if (inp) { inp.value = b.dataset.v; inp.dispatchEvent(new Event('input', {bubbles: true})) } b.parentNode.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === b)); return }
-  if (b.dataset.f) { filter = b.dataset.f; b.parentNode.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); return drawPick() }
+  if (b.dataset.chip) { const id = b.dataset.chip, inp = $('#' + id); F[id] = b.dataset.v; if (inp) { inp.value = b.dataset.v; inp.closest('.field')?.classList.remove('bad'); $('#e_' + id)?.classList.remove('show') } b.parentNode.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === b)); return afterDraw() }
   const s = b.closest('[data-seg]');
   if (s) {
-    F[s.dataset.seg] = b.dataset.v; s.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
-    if (s.dataset.seg === 'cond' || s.dataset.seg === 'rmode') { keepF(); return vLog() }
-    if (s.dataset.seg === 'ft' && view === 'dip') { $('#bookv').textContent = fmtN(+(D.stock[F.ft] ?? 0)) + ' L'; dipCalc() }
-    if (s.dataset.seg === 'ft' && view === 'fuelin') { keepF(); F.rate = store.get(KEY + 'rate_' + F.ft, ''); return vFuel() }
+    const id = s.dataset.seg; F[id] = b.dataset.v; s.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    if (id === 'lcond' || id === 'lrm') drawSec('log');
+    if (id === 'fft') { F.frate = store.get(KEY + 'rate_' + F.fft, ''); drawSec('fuel') }
+    if (id === 'tft') drawSec('tank');
     return;
   }
-  if (b.id === 'save') return save();
-  if (b.id === 'flush') return flush(true);
+  if (b.dataset.save) { grabGps(); return save(b.dataset.save) }
 });
-const NE_DIG = {'०': 0, '१': 1, '२': 2, '३': 3, '४': 4, '५': 5, '६': 6, '७': 7, '८': 8, '९': 9};
-const KEEP = ['start', 'end', 'wk', 'fuel', 'idle', 'bdh', 'place', 'op', 'qty', 'rate', 'supp', 'bill', 'meas', 'fault'];
-const SELS = ['act', 'iwhy', 'ftype', 'etas'];
-function keepF() { KEEP.concat(SELS).forEach(id => { const el = $('#' + id); if (el) F[id] = el.value }) }
 document.addEventListener('input', e => {
-  const id = e.target.id;
-  if (e.target.classList.contains('bignum')) {
-    let v = e.target.value.replace(/[०-९]/g, c => NE_DIG[c]).replace(/,/g, '.').replace(/[^0-9.]/g, '');
+  const el = e.target, id = el.id; if (!id || !el.closest('.blk')) return;
+  if (el.classList.contains('bignum')) {
+    let v = el.value.replace(/[०-९]/g, c => NE_DIG[c]).replace(/,/g, '.').replace(/[^0-9.]/g, '');
     const k = v.indexOf('.'); if (k >= 0) v = v.slice(0, k + 1) + v.slice(k + 1).replace(/\./g, '');
-    if (v !== e.target.value) e.target.value = v;
-    e.target.closest('.step')?.querySelectorAll(`.chip[data-chip="${id}"]`).forEach(x => x.classList.toggle('on', x.dataset.v === v));
+    if (v !== el.value) el.value = v;
+    el.closest('.blk').querySelectorAll(`.chip[data-chip="${id}"]`).forEach(x => x.classList.toggle('on', x.dataset.v === v));
   }
-  if (KEEP.includes(id)) F[id] = e.target.value;
-  if (id === 'q') { q = e.target.value; return drawPick() }
-  const f = e.target.closest('.field.bad'); if (f) { f.classList.remove('bad'); $('#e_' + id)?.classList.remove('show'); const s = f.closest('.step'); if (s && !s.querySelector('.field.bad')) s.classList.remove('err') }
-  if (view === 'log') calc(); if (view === 'fuelin') fuelCalc(); if (view === 'dip' && id === 'meas') dipCalc();
+  F[id] = el.value;
+  const f = el.closest('.field.bad'); if (f) { f.classList.remove('bad'); $('#e_' + id)?.classList.remove('show') }
+  afterDraw();
 });
 document.addEventListener('change', async e => {
-  const id = e.target.id;
-  if (id === 'bm') F.bm = e.target.value;
-  if (SELS.includes(id)) { F[id] = e.target.value; const f = $('#f_' + id); if (f) { f.classList.remove('bad'); $('#e_' + id)?.classList.remove('show'); f.closest('.step')?.classList.remove('err') } }
-  if (id === 'ftype') { const tg = $('#fmoreTag'); if (tg) tg.textContent = e.target.value === 'Other' ? t('needed') : t('optional') }
-  if (id === 'msel') { const m = D.machines.find(x => x.id === e.target.value); if (m) { cur = m; F = {}; vLog(); window.scrollTo(0, 0) } return }
-  if (id === 'cday' && e.target.value) { R = null; return vCeo(e.target.value) }
-  if (id === 'mp') { mProj = e.target.value; return drawSetup() }
-  if (id === 'openp') return openProject(e.target.value);
-  if (id === 'mm') { const km = e.target.value === 'Km'; $('#mhint').textContent = km ? 'Km meter: normal kilometres per litre (below min = alert).' : 'Hour meter: normal fuel use in litres per hour (above max = alert).'; $('#mn1').placeholder = km ? '2.5' : '12'; $('#mx1').placeholder = km ? '4' : '17'; return }
-  const n = e.target.dataset.ph; if (!n || !e.target.files[0]) return;
+  const el = e.target, id = el.id;
+  if (id === 'cday' && el.value) { ceoDate = el.value; return vCeo() }
+  if (id === 'psite') { siteCode = el.value; store.set(KEY + 'site', siteCode); F = {}; D = null; return vCeo() }
+  if (!D) return;
+  if (id === 'lm') { SEC_IDS.log.forEach(x => delete F[x]); F.lm = el.value; return drawSec('log') }
+  if (id && el.closest('.blk') && !el.dataset.ph) {
+    F[id] = el.value; const f = $('#w_' + id); if (f) { f.classList.remove('bad'); $('#e_' + id)?.classList.remove('show') }
+    if (id === 'bft') { const tg = $('#bmoreTag'); if (tg) tg.textContent = el.value === 'Other' ? t('needed') : t('optional') }
+    return;
+  }
+  const n = el.dataset.ph; if (!n || !el.files[0]) return;
   const box = $('#box_' + n);
   try {
-    F[n] = await shrink(e.target.files[0]);
+    F[n] = await shrink(el.files[0]);
     box.classList.remove('bad'); box.classList.add('has');
     box.innerHTML = `<img src="${F[n]}" alt=""><span class="tick">${I.check}</span><span class="retake">${t('retake')}</span><input type="file" accept="image/*" capture="environment" data-ph="${n}">`;
-    const em = $('#e_ph'); if (em && !document.querySelector('.ph.bad')) { em.classList.remove('show'); em.closest('.step')?.classList.remove('err') }
+    const blk = box.closest('.blk'), em = blk && blk.querySelector('.emsg[id^="e_ph_"]'); if (em && !blk.querySelector('.ph.bad')) em.classList.remove('show');
   } catch (er) { toast('Photo could not be read – try again') }
 });
 document.addEventListener('focusin', e => { if (e.target.classList && e.target.classList.contains('bignum')) setTimeout(() => { try { e.target.select() } catch (er) {} }, 0) });
@@ -985,12 +961,12 @@ window.addEventListener('offline', netLine);
 /* ================= start ================= */
 async function boot() {
   if (!auth() || !ME) {
-    header('Contech Site Log', '', false); bar(''); loading();
+    header('Contech Site Log'); $('#app').innerHTML = loading();
     try { const m = await call('login'); if (!m.dev) throw new Error('LOGIN:'); ME = m } catch (e) { ME = null; store.del(KEY + 'me'); return vLogin() }
   }
-  if (isCEO()) return asP ? openProject(asP) : vCeo(iso(new Date()));
-  header(ME.pname || 'Contech Site Log', '', false); bar(''); loading();
-  try { D = await call('init'); flush(); go('home') } catch (e) { loadErr(e, boot) }
+  grabGps();
+  if (isCEO()) return vCeo();
+  return vStaff();
 }
 boot(); netLine();
 }
